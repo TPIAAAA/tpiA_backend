@@ -120,6 +120,39 @@ def test_invalid_scenario_arguments_rejected():
         Sandbox(demo_model(), lead_in_min=-1)
 
 
+@pytest.mark.parametrize("dt", [0, -1, float("nan"), float("inf")])
+def test_invalid_dt_rejected(dt):
+    with pytest.raises(ValueError, match="dt"):
+        Sandbox(demo_model(), dt=dt)
+
+
+@pytest.mark.parametrize("max_minutes", [float("nan"), float("inf")])
+def test_non_finite_max_minutes_rejected(max_minutes):
+    with pytest.raises(ValueError, match="max_minutes"):
+        Sandbox(demo_model(), max_minutes=max_minutes)
+
+
+def test_rerun_on_same_sandbox_starts_fresh():
+    """第二次 run() 不可沿用前一次的 phase、queue、attendance、等候統計等。"""
+    sb = Sandbox(_model(participant=120, staff=8), seed=1, seats={"workshop_A": 20}, delays={"keynote": 10})
+    first = sb.run().model_dump()
+    assert sb.run().model_dump() == first
+
+
+def test_rerun_after_interrupted_run_starts_fresh():
+    """前一次在時間上限中斷、隊伍裡還有人時，下一次也要從頭開始。"""
+    sb = Sandbox(demo_model(), seed=1, max_minutes=60)
+    first = sb.run()
+    assert any(a.queue for a in sb.acts.values())
+    assert sb.run().model_dump() == first.model_dump()
+
+
+def test_empty_profiles_is_not_treated_as_missing():
+    r = Sandbox(demo_model(), seed=1).run(profiles=[])
+    assert r.agents == {} and r.participants["total"] == 0
+    assert all(a.attendance == 0 for a in r.activities.values())
+
+
 def test_cli_prints_summary(capsys):
     main(["--seed", "1"])
     out = capsys.readouterr().out

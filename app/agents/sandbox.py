@@ -149,6 +149,11 @@ class Sandbox:
     ):
         if lead_in_min < 0:
             raise ValueError("lead_in_min 不可為負")
+        # dt ≤ 0 時時間不會前進；NaN／無限大的 dt 或 max_minutes 也會讓迴圈失去正常的終止條件
+        if not (math.isfinite(dt) and dt > 0):
+            raise ValueError(f"dt 需為大於 0 的有限數值，收到 {dt!r}")
+        if max_minutes is not None and not math.isfinite(max_minutes):
+            raise ValueError(f"max_minutes 需為有限數值，收到 {max_minutes!r}")
         self.lead_in = lead_in_min
         # 議程整體往後平移，讓提早到的人也落在 sim_time_min ≥ 0
         model = model.model_copy(update={"activities": [
@@ -166,10 +171,8 @@ class Sandbox:
         unknown = (set(seats) | set(delays) | service) - {a.id for a in model.activities}
         if unknown:
             raise ValueError(f"seats / delays / service_activities 有未定義的活動：{sorted(unknown)}")
-        self.acts = {a.id: _Activity(a.id, SERVICE if a.id in service else SESSION,
-                                     a.planned_start_min, a.duration_min, list(a.depends_on),
-                                     delay=float(delays.get(a.id, 0.0)), seats=seats.get(a.id))
-                     for a in model.activities}
+        self._service, self._seats, self._delays = service, dict(seats), dict(delays)
+        self.acts = self._new_activities()
         self.order = [a.id for s in slots for a in s.activities]
         self.extend_service = extend_service_until_empty
         self.max_extension = max_service_extension_min
@@ -182,9 +185,23 @@ class Sandbox:
         self.grant_late = grant_late_required
         self.validator = ActionValidator()
 
+    def _new_activities(self) -> dict[str, _Activity]:
+        """全新的活動狀態（phase、queue、attendance、credit 與統計都歸零）。"""
+        return {a.id: _Activity(a.id, SERVICE if a.id in self._service else SESSION,
+                                a.planned_start_min, a.duration_min, list(a.depends_on),
+                                delay=float(self._delays.get(a.id, 0.0)), seats=self._seats.get(a.id))
+                for a in self.model.activities}
+
     # ================================================================== 執行
     def run(self, profiles: list[AgentProfile] | None = None) -> SandboxResult:
-        self.profiles = {p.agent_id: p for p in (profiles or self.runtime.generate_population())}
+        """跑完一整場；可重複呼叫，每次都從全新的活動與 agent 狀態開始。
+
+        profiles 為 None 時依 model.agents 產生人口；傳空清單代表沒有任何 agent。
+        """
+        self.acts = self._new_activities()
+        if profiles is None:
+            profiles = self.runtime.generate_population()
+        self.profiles = {p.agent_id: p for p in profiles}
         self.states = {aid: AgentState(agent_id=aid) for aid in self.profiles}
         self.behavior = {aid: self.runtime.behaviors[self.runtime.role_of(p)] for aid, p in self.profiles.items()}
         self.arrive_at: dict[str, float] = {}
