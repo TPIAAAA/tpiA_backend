@@ -17,7 +17,8 @@ import os
 import modal
 
 MODEL_NAME = os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
-GPU = os.environ.get("LLM_GPU", "L4")  # 7B 用 L4（約 $0.8/小時）即可；14B 以上改 "L40S"、"A100-80GB" 或 "H100"
+# 依序嘗試，前面的缺貨就用後面的（以逗號分隔）；14B 以上改 "L40S"、"A100-80GB" 或 "H100"
+GPU = os.environ.get("LLM_GPU", "L4,A10,L40S").split(",")
 MAX_MODEL_LEN = 8192
 PORT = 8000
 
@@ -48,7 +49,7 @@ app = modal.App("tpia-llm")
     timeout=60 * 20,
 )
 @modal.concurrent(max_inputs=32)
-@modal.web_server(port=PORT, startup_timeout=60 * 10)
+@modal.web_server(port=PORT, startup_timeout=60 * 20)
 def serve():
     import subprocess
 
