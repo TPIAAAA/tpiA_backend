@@ -6,7 +6,7 @@
 |---|---|---|
 | Agent 入口 | [runtime.py](../app/agents/runtime.py) | `AgentRuntime`：依角色把 `decide()` 分派給對應的 policy，引擎只要呼叫它 |
 | 人口產生器 | [population.py](../app/agents/population.py) | 依 `AgentTemplate` 產生可重現的 `AgentProfile` |
-| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、族群、角色與其行為；內建 conference / accompanying_children / mobility_assistance / campus_open_day |
+| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、族群、角色與其行為；內建 conference / camp / accompanying_children / mobility_assistance / campus_open_day |
 | 參與者策略 | [student_participant_policy.py](../app/agents/student_participant_policy.py) | 參與者每個時間點要做什麼（FSM + utility） |
 | 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員、保全、志工的 SOP、求助與調度 |
 | 排程型角色策略 | [scheduled_policy.py](../app/agents/scheduled_policy.py) | 講者、表演者：提早到場、上場、結束後離開 |
@@ -151,6 +151,7 @@ gen = PopulationGenerator(config=cfg)
 | preset | 適用情境 | 和 conference 的主要差異 |
 |---|---|---|
 | `conference`（預設） | 研討會、講座、校園活動 | — |
+| `camp` | 營隊等全程參加的活動 | 不會自行離開、休息或因等太久離開；另外認得「小隊員、隊員、學員、營員」（參與者）和「隊輔、小隊輔、輔導員」（工作人員） |
 | `accompanying_children` | 帶小孩同行 | 步速 1.10 m/s（配合小孩或推嬰兒車）、3–4 人一組最多、同行者的步速與抵達時間更一致 |
 | `mobility_assistance` | 需要行動協助 | 步速 0.80 m/s（使用助行器、輪椅或行動較不便）、多半有一位同行者 |
 | `campus_open_day` | 校園開放日（混合族群） | 參與者分成學生 60%、帶小孩同行 30%、需要行動協助 10%，見 [2.6 族群分層](#26-族群分層) |
@@ -243,12 +244,13 @@ cfg = PopulationConfig.preset("conference").with_overrides({"roles": {"participa
 ## 3. 參與者策略 `ParticipantPolicy`
 
 ```python
-ParticipantPolicy(activities, activity_topics=None, required_activities=None, seed=0)
+ParticipantPolicy(activities, activity_topics=None, required_activities=None, seed=0, **決策參數)
 ParticipantPolicy.from_model(model, **kwargs)
 ```
 
 - `activity_topics`：指定活動的主題，例如 `{"workshop_B": "social"}`。沒指定時依活動 id 推測（含 workshop → workshop；keynote/lecture/talk/session → lecture；social/lunch/break → social）。
 - `required_activities`：必要活動，預設為議程第一個時段（demo 中是 `checkin`）。
+- 決策參數：見 [3.4](#34-可調整的決策參數)。
 
 ### 3.1 決策流程（依序檢查）
 
@@ -262,7 +264,7 @@ ParticipantPolicy.from_model(model, **kwargs)
 | 5a | 必要活動實際已結束、此人沒完成 | 先 ASK 一次（`request: "late_required"`），之後 LEAVE | `required_closed_ask` → `required_closed` |
 | 6 | 沒有剩下的活動 | LEAVE | `agenda_finished` |
 | 7 | 正在排隊 | 見 3.2 | |
-| 8 | 剛完成一個活動 | 依參與意願可能 LEAVE 或 REST 5–15 分鐘 | `low_willingness` / `short_break` |
+| 8 | 剛完成一個活動 | 依參與意願與活動時長，可能 LEAVE 或 REST（見 3.4） | `low_willingness` / `short_break` |
 | 9 | 選下一個活動 | MOVE，到了就 JOIN | 見下 |
 
 選擇平行活動（例如 workshop_A / workshop_B）時：
@@ -272,7 +274,7 @@ ParticipantPolicy.from_model(model, **kwargs)
 - 其他人計算 utility，選最高的（`best_utility`）：
 
   ```
-  utility = 主題偏好 + goals 加分(0.5) − 0.5 × 感知等候分鐘 / patience_min + 小擾動
+  utility = 主題偏好 + goal_bonus − wait_penalty × 感知等候分鐘 / patience_min + 小擾動
   ```
 
   `AgentProfile.goals` 可放活動 id 或主題，符合就加分。
@@ -284,16 +286,44 @@ ParticipantPolicy.from_model(model, **kwargs)
 | 情況 | 行動 | `reason` |
 |---|---|---|
 | 等候時間 ≤ `patience_min` | WAIT | `queuing` |
-| 超過耐心，且平行活動至少少等 2 分鐘 | MOVE 到該活動 | `switch_queue` |
+| 超過耐心，且平行活動少等超過 `switch_margin_min`（預設 2 分鐘） | MOVE 到該活動 | `switch_queue` |
 | 超過耐心，依 `info_seeking` 機率（每個活動只問一次） | ASK | `impatient_ask` |
 | 超過耐心，但是必要活動 | WAIT（不會離開） | `impatient_but_required` |
-| 超過耐心，依 1 − 參與意願 的機率 | LEAVE | `impatient_leave` |
+| 超過耐心，依 `impatient_leave_scale` ×（1 − 參與意願）的機率 | LEAVE | `impatient_leave` |
 | 其他 | WAIT | `impatient_but_staying` |
 
 ### 3.3 可重現與可追溯
 
 - 隨機決定以 `(policy seed, agent_id, 決策點)` 產生亂數。同一個決策點不管引擎問幾次，答案都一樣，不受 tick 頻率影響。
 - 每個 `ActionProposal.payload` 都有 `reason`、`sim_time_min` 和 `trace`（當時用到的數值），目標活動放在 `target`。
+
+### 3.4 可調整的決策參數
+
+可用建構子參數指定，或寫在設定的 `roles.participant.behavior_params`。超出範圍或名稱打錯，會在建立 `AgentRuntime` 時報錯。
+
+| 參數 | 預設 | 說明 |
+|---|---|---|
+| `leave_rate_per_hour` | 0.3 | 提早離開的每小時發生率；0 代表不會因意願低而離開 |
+| `rest_rate_per_hour` | 0.3 | 自行休息的每小時發生率；0 代表不會自行休息 |
+| `rest_duration_min` | [5, 15] | 休息分鐘數的範圍 |
+| `impatient_leave_scale` | 1.0 | 等太久時離開的機率倍數（0–1）；0 代表不會因等候離開 |
+| `wait_penalty` | 0.5 | 選活動時，等候時間的權重 |
+| `choice_noise` | 0.05 | 選活動時的個人隨機擾動 |
+| `goal_bonus` | 0.5 | 活動符合 `goals` 時的加分 |
+| `switch_margin_min` | 2 | 另一個選項要少等超過這麼多分鐘才換隊 |
+
+**離開與休息的機率**：每完成一個活動，依該活動的**預定時長**換算一次：
+
+```
+p = 1 − exp(−每小時發生率 × (1 − 參與意願) × 活動小時數)
+```
+
+所以總時長相同時，累積的離開機率和活動切成幾段無關。但**長時間的活動累積起來仍然很高**：用預設的 0.3，14 小時的活動大部分人都會離開。全程參加的活動請用 `camp`，或自行調低：
+
+```python
+cfg = PopulationConfig.preset("conference").with_overrides(
+    {"roles": {"participant": {"behavior_params": {"leave_rate_per_hour": 0.02}}}})
+```
 
 ## 4. 工作人員策略 `StaffPolicy`
 
@@ -380,7 +410,7 @@ AgentRuntime(model, config="conference", seed=0)
 
 | `behavior` | policy | 可用參數 |
 |---|---|---|
-| `participant` | `ParticipantPolicy` | `activity_topics`、`required_activities` |
+| `participant` | `ParticipantPolicy` | `activity_topics`、`required_activities`，以及 3.4 節的決策參數 |
 | `staff` | `StaffPolicy` | `shift_end_min`、`overload_wait_min`、`break_after_min`、`stations` |
 | `scheduled` | `ScheduledRolePolicy` | `activities`、`assignment`、`arrive_before_min` |
 | `idle` | `NoOpPolicy` | 無，永遠 WAIT |
@@ -533,6 +563,8 @@ print(result.summary())
 
 不處理 `resources` 的互斥容量，那是教學引擎 `WorldEngine` 的部分。
 
+`dt` 必須是大於 0 的有限數值，`max_minutes` 也必須有限。同一個 `Sandbox` 可以重複 `run()`，每次都從全新的狀態開始。`run(profiles=[])` 代表沒有任何 agent；不傳 `profiles` 才會依 `model.agents` 產生人口。
+
 ### 8.3 報告內容
 
 - 每個活動：預定和實際的開始／結束時間、延誤、人數、最長隊伍、額滿時排不進去的人數、報到平均排隊時間、講者超時。
@@ -549,6 +581,7 @@ print(result.summary())
 | 提早去排 keynote 的人，活動還沒到預定時間就已經不耐煩 | 耐心改從「預定開始」之後才起算（見 3.2） |
 | 排報到時不耐煩問過一次（`asked_about`），報到結束後就不會再請求補辦，直接離開 | 補辦請求改看獨立的 `late_requested` |
 | `Observation.sim_time_min` 不能為負，提早到的時間無法表示 | 時鐘從第一個活動之前開始（見第 7 節） |
+| 營隊有 19 個活動，每完成一個就抽一次離開，大部分人中途離場（組員回報） | 改成每小時發生率、參數可設定，並新增 `camp` preset（見 3.4） |
 
 ### 8.5 demo 的實測結果
 
@@ -556,10 +589,10 @@ print(result.summary())
 
 | 情境 | 報到（預定 0–20） | keynote（預定 15–45） | 因等太久離開 | 平均參加活動數 |
 |---|---|---|---|---|
-| demo 原設定：8 名工作人員 | 0–68，平均排隊 29.7 分 | 68–98 | 59 人 | 2.12 |
-| 20 名工作人員 | 0–21，平均排隊 12.0 分 | 21–51 | 2 人 | 2.63 |
+| demo 原設定：8 名工作人員 | 0–68，平均排隊 29.7 分 | 68–98 | 68 人 | 2.23 |
+| 20 名工作人員 | 0–21，平均排隊 12.0 分 | 21–51 | 4 人 | 2.84 |
 
-demo 原本的人力明顯不足：報到拖了 48 分鐘，延誤一路傳到後面所有活動。這是活動設計本身的問題，正好是這個平台要幫企劃者發現的。
+在這組**未校準**的服務時間假設下，8 名工作人員會讓報到多拖 48 分鐘，延誤再傳到後面所有活動。這是單一 seed 的模型結果，不能直接當成真實活動的人力結論。
 
 ## 9. LLM 連線
 
@@ -572,7 +605,7 @@ demo 原本的人力明顯不足：報到拖了 48 分鐘，延誤一路傳到�
 ## 10. 測試
 
 ```powershell
-python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py tests/test_agent_runtime.py tests/test_sandbox.py -q
+python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_participant_params.py tests/test_staff_policy.py tests/test_agent_review_fixes.py tests/test_agent_runtime.py tests/test_sandbox.py -q
 ```
 
 | 測試檔 | 涵蓋內容 |
@@ -581,15 +614,17 @@ python -m pytest tests/test_population.py tests/test_population_config.py tests/
 | `test_population_config.py` | preset、JSON 檔、覆蓋設定、自訂角色、設定驗證 |
 | `test_population_segments.py` | 族群人數比例、各族群特徵、同組同族群、個人層級分層、族群設定驗證 |
 | `test_participant_policy.py` | 參與者各種決策情境、可重現、不修改輸入 |
+| `test_participant_params.py` | 每小時離開模型、決策參數設定與驗證、營隊全員留到最後 |
 | `test_staff_policy.py` | 輪值、求助、調度權限、休息、下班 |
 | `test_agent_review_fixes.py` | 活動延遲、遲到與報到、depends_on、時段重疊、中文角色名、組內相關係數、隊長增援、goals |
 | `test_agent_runtime.py` | 依角色分派、講者行為、保全限定站點、只改設定新增角色、行為設定驗證、註冊自訂行為 |
-| `test_sandbox.py` | 整場模擬：不變量、可重現、延誤傳遞、座位上限、講者超時、遲到補報到、混合族群，以及 sandbox 找到的 policy 問題 |
+| `test_sandbox.py` | 整場模擬：不變量、可重現、延誤傳遞、座位上限、講者超時、遲到補報到、混合族群、參數驗證、重複執行、空的人口，以及 sandbox 找到的 policy 問題 |
 
 ## 11. 已知限制與待辦
 
 - **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`。校準後可以存成新的設定檔，並填上 `calibrated: true` 和 `source`。
-- **部分行為門檻還寫死在程式裡**：工作人員的過載門檻、休息時間、下班時間，以及講者的到場時間，已經可以用 `behavior_params` 設定；但參與者的決策門檻（例如完成活動後離開的機率、換隊至少要少等幾分鐘）還是程式裡的常數。
+- **部分行為門檻還寫死在程式裡**：參與者的決策參數、工作人員的過載門檻和值勤多久後休息、下班時間、講者的到場時間，都可以用 `behavior_params` 設定；但工作人員每次休息的長度、可休息的等候門檻（3 分鐘）還是程式裡的常數。
+- **離開機率用預定時長計算**：活動實際延長或縮短時，不會跟著調整。
 - **講者預設會被分到所有活動**：`scheduled` 行為沒指定 `activities` 時，可分配的是議程中的所有活動，包含報到。實際使用時要記得指定。
 - **超時要由引擎處理**：講者的 `talk_overrun_min` 只是人口特徵，要由引擎據此延後活動的實際結束時間才會有效果（sandbox 已示範做法）。
 - **sandbox 是簡化的世界**：沒有空間動線、沒有局部資訊（所有人都看得到全場等候時間），總控的派遣規則也很簡單。它用來驗證 agent 行為和約定，不能當作真實活動的預測。

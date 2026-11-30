@@ -124,10 +124,10 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 
 - `AgentPolicy` Protocol、`NoOpPolicy`、`ActionValidator`（agent ID 檢查）與共用 Agent 契約。
 - **Synthetic Population**（`population.py`）：依 `AgentTemplate` 產生可重現的 `AgentProfile`，每個特徵都有 `provenance` 來源紀錄。
-- **人口設定**（`population_config.py`）：分布參數、小組人數、組內相關、角色對照都是設定；內建 `conference`、`accompanying_children`、`mobility_assistance`、`campus_open_day`，也可讀 JSON 或只覆蓋部分值。
+- **人口設定**（`population_config.py`）：分布參數、小組人數、組內相關、角色對照都是設定；內建 `conference`、`camp`、`accompanying_children`、`mobility_assistance`、`campus_open_day`，也可讀 JSON 或只覆蓋部分值。
   - 族群分層：同一角色可混合多個族群，以小組為單位分配，人數比例符合設定。
   - 需求型族群只調整可及性與情境需求（步速、同行人數），不依身分假設個性，符合 [研究界線](docs/RESEARCH_GUARDRAILS.md) 第 3 條。
-- **ParticipantPolicy**：抵達、必要活動（報到）、依偏好與等候時間選場次、排隊耐心、換隊、求助、休息、離開、跟隨小組。
+- **ParticipantPolicy**：抵達、必要活動（報到）、依偏好與等候時間選場次、排隊耐心、換隊、求助、休息、離開、跟隨小組；決策參數可用設定調整，離開與休息依活動時長計算。
 - **StaffPolicy**：依議程輪值、過載時求助／增援／調度（只有隊長可調度）、不忙時休息、下班；可限定站點。
 - **ScheduledRolePolicy**：講者、表演者提早到場、待命、上場、離開。
 - **AgentRuntime**：依角色分派到對應 policy；角色的行為與參數寫在設定裡，新增角色（講者、保全、志工、引導員……）不用改程式。
@@ -139,7 +139,6 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - Agent action 與 WorldEngine 的 validate／execute／state update 閉環（WorldEngine 需依 `docs/AGENTS.md` 第 7 節更新 `AgentState`）。
 - 局部 Observation（目前所有人看得到全場等候時間）、空間與導航。
 - Social Graph、Communication Graph、公告與資訊延遲／誤解。
-- 參與者的決策門檻改成可設定。
 - 參數資料來源與微觀校準（目前都是示意值，`calibrated: False`）、消融實驗、公平性與無障礙驗證。
 - LLM 決策的對照實驗（目前所有 policy 都是規則式）。
 
@@ -345,7 +344,7 @@ python -m app.agents.sandbox --config campus_open_day --seed 1    # 混合族群
 python -m app.agents.sandbox --seed 1 --json                      # 完整 JSON 報告
 ```
 
-摘要會列出每個活動預定與實際的開始／結束時間、人數、最長隊伍、參與者離開原因、工作人員求助與派遣次數，以及異常警告。以 demo 原設定（200 位參與者、8 名工作人員）為例，報到會從預定的 20 分鐘拖到 68 分鐘，後面所有活動跟著延後；把工作人員增加到 20 名後，報到在 21 分結束。座位上限、指定延誤、講者等情境的用法見 [`docs/AGENTS.md`](docs/AGENTS.md) 第 8 節。
+摘要會列出每個活動預定與實際的開始／結束時間、人數、最長隊伍、參與者離開原因、工作人員求助與派遣次數，以及異常警告。以 demo 原設定（200 位參與者、8 名工作人員、seed 1）為例，在未校準的參數假設下，報到會從預定的 20 分鐘拖到 68 分鐘，後面所有活動跟著延後；把工作人員增加到 20 名後，報到在 21 分結束。營隊等全程參加的活動請用 `--config camp`，否則長時間累積下來會有很多人提早離開。座位上限、指定延誤、講者等情境的用法見 [`docs/AGENTS.md`](docs/AGENTS.md) 第 8 節。
 
 ## 8. 非同步 Experiment 範例
 
@@ -388,7 +387,7 @@ API 回傳 Experiment ID 後，以 `GET /api/v1/experiments/{id}` 輪詢。現�
 - EventSim-IR 循環依賴拒絕。
 - Agent contract 與 NoOpPolicy。
 - Synthetic Population：可重現、數值範圍、分組、組內相關、preset／JSON／覆蓋設定、族群分層、自訂角色。
-- Participant／Staff／Scheduled policy 的決策情境、活動延遲、depends_on、時段重疊。
+- Participant／Staff／Scheduled policy 的決策情境與參數設定、活動延遲、depends_on、時段重疊。
 - `AgentRuntime` 依角色分派與行為設定驗證。
 - Sandbox 整場模擬：不變量（無人卡住、不超過座位、沒報到不進場、所有人最後離開）、可重現、延誤傳遞、座位上限、講者超時、遲到補報到。
 - MySQL 8.4 DDL、connection recycle、Project persistence、Experiment JSON round-trip。
@@ -531,6 +530,6 @@ CORS_ORIGINS=http://localhost:3000
 
 ## 15. 目前最重要的事實
 
-現在可以展示的是：**一個有 API、MySQL、Redis/Celery、最小 EventSim-IR 與可重現 activity/resource demo 的後端骨架；以及可設定的異質 Agent 人口與規則式行為策略，能在 sandbox 中讓數百位 agent 走完整場活動，呈現人力不足等設計問題造成的延誤連鎖。**
+現在可以展示的是：**一個有 API、MySQL、Redis/Celery、最小 EventSim-IR 與可重現 activity/resource demo 的後端骨架；以及可設定的異質 Agent 人口與規則式行為策略，能在 sandbox 中讓約 200 位 agent 走完整場活動，呈現模型假設下報到延誤如何傳到後續活動。**
 
 現在還不能宣稱的是：**已能從真實企劃自動建立完整活動數位分身、以經過校準的人因行為模擬 200–1000 位 Agent、發現可信的湧現風險，或自動提出並驗證最佳改善方案。** Agent 參數目前都是未校準的示意值，sandbox 也是簡化的世界，結果只能解讀為「在指定模型與假設下」的模擬。
