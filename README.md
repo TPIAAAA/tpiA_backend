@@ -552,6 +552,10 @@ CORS_ORIGINS=http://localhost:3000
 - 真實個資、企劃內部文件與密鑰不得提交 Git 或傳給未核准的模型。
 - digiRunner 與應用層各自負責不同安全邊界；Gateway 不取代資料授權。
 - 真實部署前必須更換 `.env` 範例密碼、使用 TLS、最小權限、密鑰輪替與映像掃描。
+- `POST /api/v1/documents/knowledge` 會在 HTTP 請求內同步呼叫 LLM（單次呼叫 timeout 預設 600 秒），目前沒有授權與請求限制。對外部署前必須確認：
+  - **授權**：呼叫端需經驗證，並能追溯是誰上傳、誰可讀取結果。
+  - **請求限制**：每位使用者的頻率、同時執行數與 LLM 用量上限；上傳大小目前只有應用層 20 MB 檢查。
+  - **背景任務**：改為回傳 202 與任務 id，由 Celery worker 執行並提供狀態查詢（可比照 `/experiments`）、逾時、重試與取消；結果含企劃書原文，需訂保存期限。
 
 更多細節請閱讀：
 
@@ -657,7 +661,9 @@ curl -F "file=@my_plan.knowledge.md" \
 | `[p.N]` | 企劃書第 N 頁明確寫出（confirmed） |
 | `[推算：…]` | 由文件數字或名單推算，需人工確認（inferred） |
 | `[待補]` | 文件未提供；編譯時必須以 assumption 補上 |
-| `[待查證]` | LLM 給的引文在原文中找不到，需人工核對 |
+| `[待查證]` | LLM 給的引文在原文中找不到，需人工核對（unverified） |
+
+標記（`Source` 欄，或寫在值後面）會傳到編譯結果：`[推算]` 最多為 inferred，`[待查證]` 為 unverified，重新解析不會變成 confirmed。只有 unverified 的值時編譯失敗（API 回 422，issue code 為 `unverified`，選填欄位也一樣）。處理方式：核對原文後把標記改成 `[p.N]`、刪除錯誤的列，或以 assumption 逐欄指定。
 
 知識庫的時程表（`Start | End | Activity | Venue | …`）與場地表（`Venue | Usage | Capacity | …`）可直接被規則編譯器讀取。若人工修改，請保留這兩張表的表頭。
 

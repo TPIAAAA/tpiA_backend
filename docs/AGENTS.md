@@ -254,7 +254,7 @@ ParticipantPolicy.from_model(model, **kwargs)
 | 3 | 正在參加活動 | ATTEND | `attending` |
 | 4 | 休息中 | REST | `resting` |
 | 5 | 必要活動還沒完成 | MOVE / JOIN 必要活動 | `required_first` |
-| 5a | 必要活動實際已結束、此人沒完成 | 先 ASK 一次（`request: "late_required"`），之後 LEAVE | `required_closed_ask` → `required_closed` |
+| 5a | 必要活動實際已結束、此人沒完成 | 先 ASK 一次（`request: "late_required"`，以 `late_requested` 判斷，與排隊詢問的 `asked_about` 無關），之後 LEAVE | `required_closed_ask` → `required_closed` |
 | 6 | 沒有剩下的活動 | LEAVE | `agenda_finished` |
 | 7 | 正在排隊 | 見 3.2 | |
 | 8 | 剛完成一個活動 | 依參與意願可能 LEAVE 或 REST 5–15 分鐘 | `low_willingness` / `short_break` |
@@ -455,6 +455,7 @@ register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**param
 | `rests_taken` | int | 工作人員 | 每次休息 +1 |
 | `on_duty_since_min` | float | 工作人員 | 開始值勤時 |
 | `asked_about` | str | 參與者 | 執行 ASK 時，取 `payload.target` |
+| `late_requested` | str | 參與者 | 執行 ASK 且 `payload.trace.request == "late_required"` 時，取 `payload.target`；若受理補辦，另把該活動加進 `completed` |
 | `escalated_about` | str | 工作人員 | 執行 ASK 時，取 `payload.target` |
 | `group_target` | str | 參與者 | 小組 leader 選定活動後，寫給同組成員 |
 | `dispatched_to` | str | 工作人員 | 收到 DISPATCH 訊息後 |

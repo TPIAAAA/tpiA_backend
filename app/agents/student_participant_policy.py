@@ -20,6 +20,7 @@ beliefs（由引擎依行動結果更新）：
     rest_until           float      休息結束時間（REST payload 的 until_min）
     rest_after           str        是在完成哪個活動後休息（REST payload 的 after_activity）
     asked_about          str        已經針對哪個活動 ASK 過（ASK payload 的 target）
+    late_requested       str        已針對哪個必要活動請求補辦（request = "late_required" 的 target）
     group_target         str        小組 leader 選擇的活動（由引擎或通訊模組提供）
 
 必要活動（預設為議程第一個時段，例如報到）
@@ -28,6 +29,7 @@ beliefs（由引擎依行動結果更新）：
 - 只有在引擎回報該活動「實際已結束」且此人沒完成時，才算錯過：
   先 ASK 一次請求補辦（payload.request = "late_required"，引擎可把它加進 completed），
   之後仍未補辦就 LEAVE（reason = required_closed）。
+  是否請求過看 late_requested，不看 asked_about（排隊時不耐煩問過，不代表請求過補辦）。
 
 goals
 -----
@@ -131,7 +133,7 @@ class ParticipantPolicy:
             phase = activity_phase(pending_required, beliefs, now)
             rid = pending_required.id
             if has_actual_status(beliefs) and phase == FINISHED:
-                if beliefs.get("asked_about") != rid:
+                if beliefs.get("late_requested") != rid:
                     return propose(ActionType.ASK, "required_closed_ask", rid, request="late_required")
                 return propose(ActionType.LEAVE, "required_closed", rid)
             slot = Slot(pending_required.planned_start_min,

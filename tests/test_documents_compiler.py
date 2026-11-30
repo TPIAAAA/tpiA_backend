@@ -322,3 +322,142 @@ def test_export_report_roundtrips_to_json(tmp_path):
     assert "resources.main_hall.capacity" in ok["compilation"]["needs_review"]
     fact = next(f for f in ok["extraction"]["facts"] if f["field_path"] == "activities.keynote.duration_min")
     assert fact["source"]["source_text"].startswith("keynote")
+
+
+# ------------------------------------------------------------ 知識庫來源狀態不可在重新解析後升級
+
+KB_MD = """---
+title: 科學營
+---
+
+# Activity Knowledge Base
+
+- **Event Name**：{event_name}
+
+| Start | End | Activity | Venue | Source |
+|---|---|---|---|---|
+| 08:00 | 08:25 | 報到 | 中廊 | [p.1] |
+| 08:25 | 08:45 | 始業式 | 崙暉樓 | [推算：依名單比對；p.3] |
+| 09:00 | 09:30 | 闖關 | 操場 | [待查證] |
+
+| Venue | Usage | Capacity | Source |
+|---|---|---|---|
+| 中廊 | 報到 | 1 | [p.1] |
+| 崙暉樓 | 始業式 | 2 | [推算] |
+| 操場 | 闖關 | 3 | [待查證] |
+"""
+
+
+def _kb_facts(tmp_path, event_name="科學營 [p.1]", md=KB_MD):
+    path = _write(tmp_path, "kb.md", md.replace("{event_name}", event_name))
+    return {f.field_path: f for f in DocumentParser().parse(str(path))}
+
+
+def test_source_column_status_survives_reparse(tmp_path):
+    facts = _kb_facts(tmp_path)
+    got = {p: f.status for p, f in facts.items()}
+    assert got["resources.中廊.capacity"] == got["activities.報到.resource_id"] == "confirmed"
+    assert got["activities.報到.planned_start_min"] == "inferred"  # HH:MM 換算，不會因為 [p.1] 升級
+    assert got["resources.崙暉樓.capacity"] == got["activities.始業式.resource_id"] == "inferred"
+    assert {got[f"activities.闖關.{a}"] for a in ("planned_start_min", "duration_min", "resource_id")} == {"unverified"}
+    assert got["resources.操場.capacity"] == "unverified"
+    assert (facts["resources.操場.capacity"].value, facts["activities.闖關.resource_id"].value) == (3, "操場")
+    assert "[待查證]" in facts["resources.操場.capacity"].source.source_text  # 證據保留原文
+
+
+KB_UNVERIFIED = {"activities.闖關.planned_start_min", "activities.闖關.duration_min",
+                 "activities.闖關.resource_id", "resources.操場.capacity"}
+
+
+def test_unverified_values_block_compilation(tmp_path):
+    with pytest.raises(CompilationError) as exc:
+        SimulationModelCompiler().compile(list(_kb_facts(tmp_path).values()))
+    # 選填的 resource_id 也擋；每個欄位只報一次；[推算] 不擋
+    assert sorted((i.field_path, i.code) for i in exc.value.issues) == sorted((p, "unverified") for p in KB_UNVERIFIED)
+    assert all("[待查證]" in i.sources[0].source_text for i in exc.value.issues)
+
+
+def test_unverified_name_blocks_compilation(tmp_path):
+    md = KB_MD.replace("[待查證]", "[p.4]")
+    with pytest.raises(CompilationError) as exc:
+        SimulationModelCompiler().compile(list(_kb_facts(tmp_path, "科學營 [待查證]", md).values()))
+    assert [(i.field_path, i.code) for i in exc.value.issues] == [("name", "unverified")]
+
+
+def test_unverified_is_resolved_by_page_tag_or_assumption(tmp_path):
+    fixed = _kb_facts(tmp_path, md=KB_MD.replace("[待查證]", "[p.4]"))
+    result = SimulationModelCompiler().compile_with_report(list(fixed.values()))
+    assert result.resolutions["resources.操場.capacity"].status == "confirmed"
+    assert "resources.崙暉樓.capacity" in {r.field_path for r in result.needs_review}
+
+    facts = _kb_facts(tmp_path)
+    result = SimulationModelCompiler().compile_with_report(
+        list(facts.values()), [Assumption(p, facts[p].value, "對照原文確認") for p in KB_UNVERIFIED])
+    assert {result.resolutions[p].status for p in KB_UNVERIFIED} == {"assumed"}
+
+
+def test_unverified_optional_list_is_not_replaced_by_default():
+    facts = [_fact("name", "x"), _fact("activities.A.planned_start_min", 0), _fact("activities.A.duration_min", 5),
+             _fact("activities.B.planned_start_min", 5), _fact("activities.B.duration_min", 5),
+             _fact("activities.B.depends_on", ["A"], "unverified")]
+    with pytest.raises(CompilationError) as exc:
+        SimulationModelCompiler().compile(facts)
+    assert [(i.field_path, i.code) for i in exc.value.issues] == [("activities.B.depends_on", "unverified")]
+
+
+def test_confirmed_source_beats_unverified():
+    result = SimulationModelCompiler().compile_with_report([
+        _fact("name", "x"), _fact("activities.A.planned_start_min", 0),
+        _fact("activities.A.duration_min", 30, "unverified"), _fact("activities.A.duration_min", 10)])
+    res = result.resolutions["activities.A.duration_min"]
+    assert (res.value, res.status) == (10, "confirmed")
+    assert [w.code for w in result.warnings] == ["superseded"]
+
+
+@pytest.mark.parametrize("cell,value,status", [
+    ("5 [推算：8 隊 × [附件] 人；p.3]", 5, "inferred"),
+    ("5 [待查證]", 5, "unverified"),
+    ("約 5 [推算]", 5, "estimated"),
+    ("約 5 [待查證]", 5, "unverified"),
+    ("5 [p.2]", 5, "confirmed"),
+    ("[待查證]", None, "missing"),
+    ("[待補]（文件只寫 5 隊）", None, "missing"),
+])
+def test_inline_marker_keeps_value_and_caps_status(tmp_path, cell, value, status):
+    md = f"| 資源 | 容量 |\n|---|---|\n| 操場 | {cell} |\n"
+    fact = _kb_facts(tmp_path, md=md)["resources.操場.capacity"]
+    assert (fact.value, fact.status) == (value, status)
+
+
+def test_marker_on_roles_dependencies_and_ids(tmp_path):
+    md = ("| 角色 | 人數 | 行為 | 來源 |\n|---|---|---|---|\n| staff | 8 | service | 推算 |\n\n"
+          "| 活動 | 開始 | 時長 | 場地 | 前置 |\n|---|---|---|---|---|\n"
+          "| A [待查證] | 0 | 10 | [待補]（未定） | - |\n| B | 10 | 10 | 教室 | A [推算] |\n")
+    facts = _kb_facts(tmp_path, md=md)
+    assert facts["agents.staff.count"].status == facts["agents.staff.behavior_modules"].status == "inferred"
+    assert facts["activities.A.duration_min"].status == "unverified"
+    assert "activities.A.resource_id" not in facts
+    dep = facts["activities.B.depends_on"]
+    assert (dep.value, dep.status) == (["A"], "inferred")
+    assert facts["activities.B.duration_min"].status == "confirmed"
+
+
+@pytest.mark.parametrize("event_name,status", [
+    ("科學營 [p.1]", "confirmed"), ("科學營 [推算：依標題]", "inferred"), ("科學營 [待查證]", "unverified"),
+    ("英語營 [待查證]", "inferred"), ("[待補]", "inferred"),  # title 不是 Event Name，只是文件第一行
+])
+def test_front_matter_title_does_not_confirm_event_name(tmp_path, event_name, status):
+    name = _kb_facts(tmp_path, event_name)["name"]
+    assert (name.value, name.status) == ("科學營", status)
+
+
+def test_llm_cannot_upgrade_unverified_line(tmp_path):
+    class LLM:
+        def generate_json(self, purpose, context, schema_name):
+            ref = next(p["ref"] for p in context["untrusted_document"] if "人數" in p["text"])
+            return {"facts": [{"field_path": "agents.staff.count", "value": 8, "status": "inferred",
+                               "source_ref": ref, "quote": "人數：8"}]}
+
+    path = _write(tmp_path, "kb.md", "人數：8 [待查證]\n")
+    facts = DocumentParser([LLMFactExtractor(LLM())]).parse(str(path))
+    assert [f.status for f in facts if f.field_path == "agents.staff.count"] == ["unverified"]

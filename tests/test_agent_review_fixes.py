@@ -116,9 +116,17 @@ def test_closed_required_activity_asks_then_leaves():
     st = AgentState(agent_id=PID, location="checkin", status="IDLE", beliefs=dict(AT_46))
     out = _pp().decide(_participant(), st, _obs(30))
     assert out.action_type == ActionType.ASK and out.payload["trace"]["request"] == "late_required"
-    st2 = st.model_copy(update={"beliefs": {**AT_46, "asked_about": "checkin"}})
+    st2 = st.model_copy(update={"beliefs": {**AT_46, "late_requested": "checkin"}})
     out2 = _pp().decide(_participant(), st2, _obs(31))
     assert out2.action_type == ActionType.LEAVE and out2.payload["reason"] == "required_closed"
+
+
+def test_queue_question_is_not_a_late_request():
+    """排隊時問過（asked_about）不代表請求過補報到，仍要先 ASK 一次。"""
+    st = AgentState(agent_id=PID, location="checkin", status="IDLE",
+                    beliefs={**AT_46, "asked_about": "checkin"})
+    out = _pp().decide(_participant(), st, _obs(30))
+    assert out.action_type == ActionType.ASK and out.payload["trace"]["request"] == "late_required"
 
 
 # ======================================================== A3 depends_on

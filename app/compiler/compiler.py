@@ -1,7 +1,8 @@
 """學生 A：抽取結果 -> IR；不得自動把未知值冒充確定事實。
 
 規則：
-1. 每個欄位依 status 優先序挑值：confirmed > inferred > estimated；``missing`` 不提供值。
+1. 每個欄位依 status 優先序挑值：confirmed > inferred > estimated > unverified；``missing`` 不提供值。
+   只有 unverified（知識庫標 [待查證]）的值時編譯失敗，選填欄位也一樣，不會默默用預設值代替。
 2. 同一優先序出現不同值 → 衝突，編譯失敗（不替使用者選）。
 3. 必填欄位（name、資源容量、活動開始／時長、角色人數）沒有值時，
    只能由使用者明確提供的 ``Assumption`` 補上，否則編譯失敗並列出全部缺漏。
@@ -25,7 +26,7 @@ from app.compiler.fields import (OPTIONAL_DEFAULTS, REQUIRED_FIELDS, FIELD_TYPES
 from app.contracts.schemas import EventSimIR
 from app.documents.parser import EvidenceSpan, ExtractedFact
 
-STATUS_RANK = {"confirmed": 0, "inferred": 1, "estimated": 2}
+STATUS_RANK = {"confirmed": 0, "inferred": 1, "estimated": 2, "unverified": 3}
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,7 @@ class FieldResolution:
 @dataclass
 class CompilationIssue:
     field_path: str
-    code: str  # missing / marked_missing / conflict / invalid_value / unknown_field / undefined_reference / ir_invalid / superseded / overridden
+    code: str  # missing / marked_missing / conflict / invalid_value / unknown_field / undefined_reference / ir_invalid / superseded / overridden / unverified
     message: str
     sources: list[EvidenceSpan] = field(default_factory=list)
 
@@ -117,11 +118,13 @@ class SimulationModelCompiler:
                 return picked.value
             if required:
                 marked = [f for f, _ in ref_facts if f.status == "missing"]
-                if marked:
+                if any(e.field_path == path for e in errors):
+                    pass  # 已回報更具體的問題（衝突、待查證、值不合法）
+                elif marked:
                     errors.append(CompilationIssue(path, "marked_missing",
                                                    "文件標示待定或無法解析，請補上 Assumption",
                                                    [f.source for f in marked]))
-                elif not any(e.field_path == path for e in errors):
+                else:
                     errors.append(CompilationIssue(path, "missing", "文件中找不到此必填欄位，請補上 Assumption"))
                 return None
             resolutions[path] = FieldResolution(path, default, "default", "default")
@@ -231,6 +234,12 @@ class SimulationModelCompiler:
             warnings.append(CompilationIssue(path, "superseded",
                                              f"較低可信度的不同數值被忽略：{', '.join(_canonical(v) for _, v in lower)}",
                                              [f.source for f, _ in lower]))
+        if best[0][0].status == "unverified":
+            errors.append(CompilationIssue(path, "unverified",
+                                           f"值 {_canonical(value)} 標示待查證，不可直接採用；請對照原文後把標記改成 [p.N]、"
+                                           "刪除該列，或以 Assumption 指定",
+                                           [f.source for f, _ in best]))
+            return None
         return FieldResolution(path, value, "fact", best[0][0].status,
                                sources=_dedupe([f.source for f, _ in best]))
 

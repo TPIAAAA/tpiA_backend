@@ -195,6 +195,8 @@ class AgentWorld:
                 s.beliefs["rests_taken"] = int(s.beliefs.get("rests_taken", 0)) + 1
         elif kind == ActionType.ASK:
             s.beliefs["asked_about" if agent.is_participant else "escalated_about"] = target
+            if agent.is_participant and trace.get("request") == "late_required":
+                s.beliefs["late_requested"] = target
         elif kind == ActionType.LEAVE:
             s.status, s.location, s.active_goal = LEFT, None, None
             self.leaving[str(payload.get("reason"))] += 1

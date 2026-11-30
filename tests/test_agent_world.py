@@ -4,8 +4,8 @@ import pytest
 
 from app.agents.archetypes import Archetype, ArchetypeSet, assign_goals
 from app.agents.runtime import AgentRuntime
-from app.contracts.schemas import AgentProfile, EventSimIR
-from app.simulation.agent_world import AgentWorld, main
+from app.contracts.schemas import ActionProposal, ActionType, AgentProfile, AgentState, EventSimIR
+from app.simulation.agent_world import AgentWorld, _Agent, main
 from app.simulation.engine import WorldEngine
 from app.simulation.examples import demo_model
 
@@ -152,3 +152,21 @@ def test_bad_arguments():
 def test_cli(capsys):
     assert main(["--seed", "1"]) == 0
     assert "208 位 Agent" in capsys.readouterr().out
+
+
+def test_late_request_is_recorded_separately_from_questions():
+    r = _run(profiles=[_participant(arrival_offset_min=600.0)], horizon_after_min=700.0)
+    asks = [e for e in r.events if e.action == "ASK"]
+    assert [e.reason for e in asks] == ["required_closed_ask"]
+    assert r.states["participant_0001"].beliefs["late_requested"] == "checkin"
+    assert r.leave_reasons == {"required_closed": 1}
+
+
+def test_queue_question_does_not_set_late_requested():
+    model = demo_model()
+    world = AgentWorld(model)
+    world.run([])
+    agent = _Agent(_participant(), AgentState(agent_id="participant_0001"), True)
+    world._apply(agent, ActionProposal(agent_id="participant_0001", action_type=ActionType.ASK, payload={
+        "target": "checkin", "reason": "impatient_ask", "trace": {"waited_min": 9}}), 5.0, set())
+    assert agent.state.beliefs == {"asked_about": "checkin"}

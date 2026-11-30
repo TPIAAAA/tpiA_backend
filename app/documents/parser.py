@@ -14,7 +14,13 @@ from typing import TYPE_CHECKING, Iterable, Protocol
 if TYPE_CHECKING:
     from app.documents.loaders import LoadedDocument
 
-FACT_STATUSES = ("confirmed", "inferred", "estimated", "missing")
+# 可信度由高到低；missing 不提供值
+FACT_STATUSES = ("confirmed", "inferred", "estimated", "unverified", "missing")
+
+
+def weakest_status(*statuses: str) -> str:
+    """同一個值有多個來源狀態時，取可信度最低的。"""
+    return max(statuses, key=FACT_STATUSES.index)
 
 
 @dataclass(frozen=True)
@@ -31,7 +37,7 @@ class ExtractedFact:
     field_path: str
     value: object
     source: EvidenceSpan
-    status: str = "inferred"  # confirmed/inferred/estimated/missing
+    status: str = "inferred"  # 見 FACT_STATUSES
 
     def __post_init__(self):
         if self.status not in FACT_STATUSES:

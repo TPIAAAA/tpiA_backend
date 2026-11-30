@@ -259,3 +259,15 @@ def test_invalid_llm_output_raises():
             return {"rows": "oops"}
     with pytest.raises(LLMError, match="schema"):
         generate_knowledge_base(load_bytes(PLAN.encode(), "camp.txt"), Bad())
+
+
+def test_unverified_timeline_row_stays_unverified_after_render_and_reparse(tmp_path):
+    _, _, result = _generate(timeline={**TIMELINE, "08:25": ("捏造的典禮", ["崙暉樓"], None)})
+    assert next(r for r in result.kb.timeline if r.start == "08:25").status == "unverified"
+    md_path = tmp_path / "camp.knowledge.md"
+    md_path.write_text(render_markdown(result.kb, source_name="camp.txt"), encoding="utf-8")
+    facts = {f.field_path: f.status for f in DocumentParser().parse(str(md_path))}
+    assert facts["activities.捏造的典禮.duration_min"] == "unverified"
+    assert facts["activities.捏造的典禮.resource_id"] == "unverified"
+    assert facts["activities.報到.resource_id"] == "confirmed"
+    assert facts["name"] == "confirmed"

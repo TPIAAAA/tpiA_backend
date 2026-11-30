@@ -9,7 +9,11 @@ status 語意：
 - confirmed：文件明確寫出，規則逐字解析
 - inferred：經過推論或換算（例如把 09:00 換算成相對分鐘、以檔名作為名稱、LLM 抽取）
 - estimated：文件本身寫的是估計值（「約 20 分鐘」「~30」「左右」）
+- unverified：有值，但知識庫標示 [待查證]（引文無法在原文找到）
 - missing：文件提到這個欄位，但標示待定／空白
+
+知識庫 Markdown 的來源標記（Source 欄、或值後面的 [推算]／[待查證]）會傳到 fact 的 status：
+取解析狀態與來源狀態中可信度較低者，所以重新解析不會把它們升級成 confirmed。
 """
 from __future__ import annotations
 
@@ -22,7 +26,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from app.compiler.fields import coerce_value, make_path, parse_path
 from app.documents.loaders import LoadedDocument, Table
-from app.documents.parser import EvidenceSpan, ExtractedFact
+from app.documents.parser import EvidenceSpan, ExtractedFact, weakest_status
 from app.llm.adapter import StructuredLLM
 
 # ------------------------------------------------------------ 值的解析
@@ -111,6 +115,47 @@ def split_list(text: str) -> list[str]:
     return [x.strip() for x in _LIST_SPLIT.split(text) if x.strip()]
 
 
+# ------------------------------------------------------------ 來源標記（見 app/knowledge/render.py 的 tag）
+
+_MARKER_STATUS = {"推算": "inferred", "待查證": "unverified", "待補": "unverified"}
+_MARKER = re.compile(r"[\[［【]\s*(推算|待查證|待補)")
+_SOURCE_MARKER = re.compile(r"(?:^|[\[［【(（,，、;；\s])\s*(推算|待查證|待補)")  # Source 欄可不加括號
+# 標記本身；note 裡可再有一層方括號，例如 [推算：見 [附件]；p.3]
+_TAG = re.compile(r"[\[［【]\s*(?:推算|待查證|文件\s*[\]］】]|p\.\s*\d)(?:[^\[\]［］【】]|[\[［【][^\[\]［］【】]*[\]］】])*[\]］】]?")
+
+
+def _marker_status(text: str, pattern: re.Pattern = _MARKER) -> str:
+    """文字中可信度最低的來源標記；沒有標記時不設限（confirmed）。"""
+    return weakest_status("confirmed", *(_MARKER_STATUS[m] for m in pattern.findall(text)))
+
+
+def _strip_marker(text: str) -> str:
+    """去掉來源標記，只留值；「[待補]（說明）」沒有值。"""
+    if re.match(r"\s*[\[［【]\s*待補", text):
+        return ""
+    return _TAG.sub("", text).strip()
+
+
+def _capped(facts: list[ExtractedFact], *statuses: str) -> list[ExtractedFact]:
+    for f in facts:
+        f.status = weakest_status(f.status, *statuses)
+    return facts
+
+
+class _Row:
+    """一列的值（已去掉標記）與來源狀態；證據仍保留原文。"""
+
+    def __init__(self, raw: list[str], cols: dict[str, int], id_column: str):
+        self.cells = [_strip_marker(c) for c in raw]
+        self._raw, self._cols = raw, cols
+        source = _marker_status(raw[cols["source"]], _SOURCE_MARKER) if "source" in cols else "confirmed"
+        self.status = weakest_status(source, _marker_status(raw[cols[id_column]]))  # 整列的上限
+
+    def status_of(self, *columns: str) -> str:
+        return weakest_status(self.status, *(_marker_status(self._raw[self._cols[c]])
+                                             for c in columns if c in self._cols))
+
+
 # ------------------------------------------------------------ 表頭辨識
 
 def _norm_header(text: str) -> str:
@@ -134,6 +179,7 @@ HEADER_ALIASES: dict[str, set[str]] = {
     "role": {"角色", "身分", "身份", "role"},
     "count": {"人數", "數量", "count", "headcount"},
     "behaviors": {"行為", "行為模組", "behaviormodules", "behaviors"},
+    "source": {"source", "來源", "資料來源", "來源狀態"},
 }
 
 
@@ -154,23 +200,38 @@ class KeyValueFactExtractor:
     """「名稱：XXX」→ name（confirmed）；找不到時用第一個 Markdown 標題（inferred）。
 
     都找不到時不輸出；由 DocumentParser 在所有抽取器都沒有名稱時才退回檔名。
+
+    知識庫的 front matter ``title`` 沒有來源標記，且 Event Name 未確認時只是文件第一行，
+    所以要和 Event Name 相同才沿用它的狀態，否則最多 inferred。
     """
+
+    EVENT_NAME = re.compile(r"^\s*[-*]\s*\*\*Event Name\*\*\s*[:：]\s*(.+?)\s*$", re.I)
 
     NAME_LINE = re.compile(
         r"^\s*(?:活動名稱|專案名稱|模型名稱|名稱|name|title|標題)\s*[:：]\s*(.+?)\s*$", re.I)
 
     def extract(self, document: LoadedDocument) -> list[ExtractedFact]:
+        event = next(((s, m.group(1)) for s in document.segments if (m := self.EVENT_NAME.match(s.text))), None)
+        event_value = _strip_marker(event[1]) if event else ""
         for seg in document.segments:
             m = self.NAME_LINE.match(seg.text)
-            if m and not _is_missing(m.group(1)):
-                return [ExtractedFact("name", m.group(1), _span(document, seg.page, seg.text, seg.locator),
-                                      status="confirmed")]
+            value = _strip_marker(m.group(1)) if m else ""
+            if not _is_missing(value):
+                status = _marker_status(m.group(1))
+                if event:
+                    status = weakest_status(
+                        status, _marker_status(event[1]) if value == event_value else "inferred")
+                return [ExtractedFact("name", value, _span(document, seg.page, seg.text, seg.locator), status)]
+        if not _is_missing(event_value):
+            seg = event[0]
+            return [ExtractedFact("name", event_value, _span(document, seg.page, seg.text, seg.locator),
+                                  _marker_status(event[1]))]
         for seg in document.segments:
             if seg.text.startswith("#"):
-                title = seg.text.lstrip("#").strip()
+                title = _strip_marker(seg.text.lstrip("#"))
                 if title:
                     return [ExtractedFact("name", title, _span(document, seg.page, seg.text, seg.locator),
-                                          status="inferred")]
+                                          weakest_status("inferred", _marker_status(seg.text)))]
         return []
 
 
@@ -201,37 +262,44 @@ class TableFactExtractor:
     # -- resources
     def _resources(self, doc, table: Table, cols) -> list[ExtractedFact]:
         out = []
-        for i, row in enumerate(table.rows):
+        for i, raw in enumerate(table.rows):
+            parsed = _Row(raw, cols, "resource")
+            row = parsed.cells
             rid = row[cols["resource"]]
             if not rid or _is_none(rid):
                 continue
             span = _row_span(doc, table, i)
             path = make_path("resources", rid, "capacity")
-            out.append(_numeric_fact(path, row[cols["capacity"]], span, parse_number))
+            out += _capped([_numeric_fact(path, row[cols["capacity"]], span, parse_number)],
+                           parsed.status_of("capacity"))
         return out
 
     # -- agents
     def _agents(self, doc, table: Table, cols) -> list[ExtractedFact]:
         out = []
-        for i, row in enumerate(table.rows):
+        for i, raw in enumerate(table.rows):
+            parsed = _Row(raw, cols, "role")
+            row = parsed.cells
             role = row[cols["role"]]
             if not role or _is_none(role):
                 continue
             span = _row_span(doc, table, i)
-            out.append(_numeric_fact(make_path("agents", role, "count"), row[cols["count"]], span, parse_number))
+            out += _capped([_numeric_fact(make_path("agents", role, "count"), row[cols["count"]], span, parse_number)],
+                           parsed.status_of("count"))
             if "behaviors" in cols and row[cols["behaviors"]] and not _is_missing(row[cols["behaviors"]]):
                 out.append(ExtractedFact(make_path("agents", role, "behavior_modules"),
-                                         split_list(row[cols["behaviors"]]), span, "confirmed"))
+                                         split_list(row[cols["behaviors"]]), span, parsed.status_of("behaviors")))
         return out
 
     # -- activities
-    def _activities(self, doc, tables) -> list[ExtractedFact]:
+    def _activities(self, doc, raw_tables) -> list[ExtractedFact]:
+        tables = [(table, cols, [_Row(r, cols, "activity_id") for r in table.rows]) for table, cols in raw_tables]
         clock_values = []
-        for table, cols in tables:
+        for _, cols, rows in tables:
             if "start" not in cols:
                 continue
-            for row in table.rows:
-                cell = row[cols["start"]]
+            for row in rows:
+                cell = row.cells[cols["start"]]
                 rng = parse_clock_range(cell)
                 clock = rng[0] if rng else parse_clock(cell)
                 if clock is not None:
@@ -240,14 +308,16 @@ class TableFactExtractor:
 
         # 同名活動（例如多次「休息」）以開始時間區分：HHMM_名稱
         name_counts: dict[str, int] = {}
-        for table, cols in tables:
-            for row in table.rows:
-                name_counts[row[cols["activity_id"]]] = name_counts.get(row[cols["activity_id"]], 0) + 1
+        for _, cols, rows in tables:
+            for row in rows:
+                aid = row.cells[cols["activity_id"]]
+                name_counts[aid] = name_counts.get(aid, 0) + 1
 
         out = []
-        for table, cols in tables:
+        for table, cols, rows in tables:
             unit = _header_unit(table.header[cols["duration"]]) if "duration" in cols else 1.0
-            for i, row in enumerate(table.rows):
+            for i, parsed in enumerate(rows):
+                row = parsed.cells
                 aid = row[cols["activity_id"]]
                 if not aid or _is_none(aid):
                     continue
@@ -257,11 +327,11 @@ class TableFactExtractor:
                     if clock is not None:
                         aid = f"{int(clock) // 60:02d}{int(clock) % 60:02d}_{aid}"
                 span = _row_span(doc, table, i)
-                out.extend(self._activity_row(aid, row, cols, span, origin, unit))
+                out.extend(self._activity_row(aid, parsed, cols, span, origin, unit))
         return out
 
-    def _activity_row(self, aid, row, cols, span, origin, unit) -> list[ExtractedFact]:
-        out = []
+    def _activity_row(self, aid, parsed: _Row, cols, span, origin, unit) -> list[ExtractedFact]:
+        row, out = parsed.cells, []
         start_path = make_path("activities", aid, "planned_start_min")
         duration_path = make_path("activities", aid, "duration_min")
         start_cell = row[cols["start"]] if "start" in cols else None
@@ -277,27 +347,36 @@ class TableFactExtractor:
             else:
                 out.append(_numeric_fact(start_path, start_cell, span, parse_number))
 
+        _capped(out, parsed.status_of("start"))
+
         end_cell = row[cols["end"]] if "end" in cols else None
+        duration: list[ExtractedFact] = []
         if duration_cell is not None and not (_is_missing(duration_cell) and (rng or end_cell)):
-            out.append(_numeric_fact(duration_path, duration_cell, span,
-                                     lambda t: parse_duration_minutes(t, unit)))
+            duration = _capped([_numeric_fact(duration_path, duration_cell, span,
+                                              lambda t: parse_duration_minutes(t, unit))],
+                               parsed.status_of("duration"))
         elif rng:
-            out.append(ExtractedFact(duration_path, rng[1] - rng[0], span, "inferred"))
+            duration = _capped([ExtractedFact(duration_path, rng[1] - rng[0], span, "inferred")],
+                               parsed.status_of("start"))
         elif end_cell is not None:
             start_clock = parse_clock(start_cell) if start_cell else None
             end_clock = parse_clock(end_cell)
             if start_clock is not None and end_clock is not None and end_clock > start_clock:
-                out.append(ExtractedFact(duration_path, end_clock - start_clock, span, "inferred"))
+                duration = _capped([ExtractedFact(duration_path, end_clock - start_clock, span, "inferred")],
+                                   parsed.status_of("start", "end"))
             else:
-                out.append(ExtractedFact(duration_path, None, span, "missing"))
+                duration = [ExtractedFact(duration_path, None, span, "missing")]
+        out += duration
 
         if "resource" in cols:
             res = row[cols["resource"]]
             if res and not _is_none(res) and not _is_missing(res):
-                out.append(ExtractedFact(make_path("activities", aid, "resource_id"), res, span, "confirmed"))
+                out.append(ExtractedFact(make_path("activities", aid, "resource_id"), res, span,
+                                         parsed.status_of("resource")))
         if "depends" in cols and not _is_missing(row[cols["depends"]]):
             out.append(ExtractedFact(make_path("activities", aid, "depends_on"),
-                                     split_list(row[cols["depends"]]), span, "confirmed"))
+                                     split_list(row[cols["depends"]]), span,
+                                     parsed.status_of("depends")))
         return out
 
 
@@ -412,7 +491,7 @@ field_path 只能是：
             if item.source_ref not in refs_in_chunk:
                 self.rejections.append(LLMRejection("source_ref 不在本次提供的片段中", raw_item))
                 continue
-            page, locator, _ = pieces[item.source_ref]
+            page, locator, source_text = pieces[item.source_ref]
             window = [p[2] for p in pieces[item.source_ref:item.source_ref + self.quote_window]]
             if not _quote_supported(item.quote, window):
                 self.rejections.append(LLMRejection("引文未出現在來源片段（可能是幻覺）", raw_item))
@@ -423,7 +502,9 @@ field_path 只能是：
             except ValueError as exc:
                 self.rejections.append(LLMRejection(str(exc), raw_item))
                 continue
-            out.append(ExtractedFact(ref.path, value, _span(document, page, item.quote, locator), item.status))
+            # 來源行標 [待查證] 時，LLM 不可把它升級成 inferred
+            status = weakest_status(item.status, _marker_status(source_text), _marker_status(item.quote))
+            out.append(ExtractedFact(ref.path, value, _span(document, page, item.quote, locator), status))
         return out
 
     @staticmethod

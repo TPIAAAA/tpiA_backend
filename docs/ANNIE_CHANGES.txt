@@ -2,9 +2,10 @@ Annie 分支改動紀錄
 ==================
 
 比較基準：origin/main（ed99f98，2026-11-18）
-記錄到　：Annie 463a0c3（2026-11-30），另加本次 README 與本檔的更新
-規模　　：62 個檔案，新增 40 個、修改 22 個（8675 行新增、134 行刪除；不含本次文件更新）
-測試　　：264 個，Python 3.11 與 3.14 皆通過（SQLite）。MySQL 整合測試與 CI 結果未確認。
+記錄到　：Annie 0b0155c（2026-11-30），另加本次修改（第二節第 9 項）與本檔的更新
+規模　　：63 個檔案，新增 41 個、修改 22 個（9341 行新增、190 行刪除；含本檔）
+測試　　：288 個，Python 3.14 通過（SQLite）；本次未重跑 Python 3.11（463a0c3 的 264 個時曾通過）。
+          MySQL 整合測試與 CI 結果未確認。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
 114306064 的部分 commit 以 Claude Code 協助完成，commit 訊息有標註。
@@ -20,6 +21,7 @@ Annie 分支改動紀錄
 6. 情境、Monte Carlo、KPI、風險、最佳化（分工 D，以 JennieTien 的情境程式為基礎）
 7. Agent 世界第一版、統一行動欄位
 8. 文件、CI 設定、測試
+9. 知識庫來源狀態、補報到判斷（審查意見修正）
 
 沒有改動：app/contracts/schemas.py（共用 schema）、app/api/routes.py、app/db.py、app/workers/
 
@@ -117,6 +119,24 @@ Annie 分支改動紀錄
      GitHub 不會執行。本分支併回 main 時會讓 CI 恢復。
    - README 改為描述本分支現況；新增本檔。
 
+9. 審查意見修正（0b0155c 之後）
+   檔案：app/documents/（extractors、parser）、app/compiler/compiler.py
+         app/agents/student_participant_policy.py、app/simulation/agent_world.py
+         README.md、docs/AGENTS.md、tests/（4 個檔案）
+   來源狀態
+   - 知識庫的標記（Source 欄，或寫在值後面）會傳到 fact 的 status，重新解析不會升級。
+     [推算] 最多為 inferred；[待查證]（及 Source 欄的 [待補]）為新狀態 unverified。
+   - front matter 的 title 不再一律算 confirmed，要與 Event Name 相同才沿用其狀態。
+   - 來源行標 [待查證] 時，LLM 抽取不能把它升級成 inferred。
+   - 欄位只有 unverified 的值時編譯失敗（issue code：unverified），選填欄位也一樣；
+     核對後改標 [p.N]、刪除該列，或以 assumption 指定。API 回 422。
+   補報到
+   - 改用獨立的 beliefs["late_requested"]，不再看 asked_about；agent_world 會寫入。
+   - 做法與 PR #1（Helen 的 7323d20）相同；沒有帶入它的排隊耐心修改與 sandbox。
+     目前只記錄申請，引擎還不會受理補報到。
+   知識庫 API
+   - 未修改程式；README 第 14 節列出部署前要確認的授權、請求限制、背景任務。
+
 
 三、完整 commit 清單（由舊到新）
 --------------------------------
@@ -145,6 +165,8 @@ d437012  11-30  114306064      時程報錯與多項修正
 f11701a  11-30  114306064      合併 Helen
 c5b3043  11-30  114306064      興趣影響選擇、角色對照
 463a0c3  11-30  114306064      統一 target、Agent 世界第一版
+0b0155c  11-30  114306064      README 與本檔
+（本次）  11-30  114306064      知識庫來源狀態、補報到判斷
 
 
 四、檔案清單（相對 main；A 新增、M 修改）
@@ -186,6 +208,7 @@ A  app/simulation/agent_world.py
 M  app/simulation/engine.py
 M  docker-compose.yml
 A  docs/AGENTS.md
+A  docs/ANNIE_CHANGES.txt
 M  docs/CONTRACTS.md
 M  docs/DECISIONS.md
 M  docs/MODAL_LLM.md
@@ -213,18 +236,18 @@ A  tests/test_staff_policy.py
 A  tests/test_student_d.py
 
 
-五、測試（264 個）
+五、測試（288 個）
 ------------------
   7  tests/test_action_validator.py
- 22  tests/test_agent_review_fixes.py
+ 23  tests/test_agent_review_fixes.py
  14  tests/test_agent_runtime.py
- 17  tests/test_agent_world.py
+ 19  tests/test_agent_world.py
   1  tests/test_api.py
  16  tests/test_archetypes.py
   9  tests/test_documents_api.py
- 25  tests/test_documents_compiler.py
+ 45  tests/test_documents_compiler.py
   6  tests/test_engine.py
- 25  tests/test_knowledge.py
+ 26  tests/test_knowledge.py
  21  tests/test_llm_adapter.py
   4  tests/test_mysql_schema.py
  14  tests/test_participant_policy.py
@@ -253,6 +276,8 @@ A  tests/test_student_d.py
 - 參與者每完成一個活動就可能離場，活動多的營隊會離場過多
   （19 個活動的企劃書模型中，32 人只有 8 人待到最後）；門檻是程式常數。
 - Agent 不影響活動時間；沒有每人容量、人龍、空間、DISPATCH。
+- 知識庫 [待查證] 的值會擋下編譯；待查證的場地若不在場地表，確認後可能再要求補容量。
+- POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權與請求限制。
 - 文件中的角色人數不會自動帶入模型的 agents；一個活動只能對應一個場地。
 - 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
@@ -267,6 +292,7 @@ A  tests/test_student_d.py
 - Helen 分支在 930aef2 之後的 3 個 commit：
   dd12b67 合併 main、7323d20 Add sandbox simulation loop and fix issues it found、
   3c3f04b Update README for agent work; make presets need-based per guardrails。
+  其中 late_requested 的修正已在本分支另行套用（第二節第 9 項），合併時可能有小衝突。
   其中的模擬迴圈可能與 app/simulation/agent_world.py 重複，需先比較再決定保留哪一個。
 - JennieTien 分支的 f72a631（README）。
 - Lele 分支（只有 README 的 Docker 測試指令）。
