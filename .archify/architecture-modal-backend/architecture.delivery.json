@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "814ed004-2b7b-4814-9e1d-3e5add96b077",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\GitHub\\tpiA_backend\\.archify\\architecture-current-main-20261119-161054\\candidate.json",
+  "output": "C:\\GitHub\\tpiA_backend\\.archify\\architecture-current-main-20261119-161054\\architecture.html",
+  "specification": {
+    "sha256": "d2a1c80a7cbf415c9963eba7867bc4e0189768584ce14e799d5081750fa37096",
+    "bytes": 7872
+  },
+  "artifact": {
+    "sha256": "8e00da9f5ed01553890c1a48912f150c71593f083ef0266b51f6f4b44ae7e524",
+    "bytes": 871519
+  }
+}

@@ -1,3 +1,4 @@
+
 # 用 Modal 的 GPU 跑 Qwen 模型
 
 在雲端 GPU 上架一台 Qwen 模型（`Qwen/Qwen2.5-7B-Instruct`），讓後端的 `StudentLLMAdapter`（[app/llm/adapter.py](../app/llm/adapter.py)）呼叫它。
