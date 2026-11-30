@@ -1,6 +1,7 @@
 """Small, reproducible scenario variations for paired simulation runs."""
 
 from copy import deepcopy
+import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -41,42 +42,131 @@ class ScenarioGenerator:
             Scenario(
                 name=f"{baseline.name}-capacity-plus-one",
                 seed=baseline.seed,
-                overrides={**baseline.overrides, "resource_capacity_delta": 1},
+                overrides={**baseline.overrides, "resource_capacity_delta":
+                           baseline.overrides.get("resource_capacity_delta", 0) + 1},
                 injected_events=deepcopy(baseline.injected_events),
             ),
             Scenario(
                 name=f"{baseline.name}-start-plus-five-minutes",
                 seed=baseline.seed,
-                overrides={**baseline.overrides, "activity_start_shift_min": 5},
+                overrides={**baseline.overrides, "activity_start_shift_min":
+                           baseline.overrides.get("activity_start_shift_min", 0) + 5},
                 injected_events=deepcopy(baseline.injected_events),
             ),
         ]
 
 
-def apply_scenario(ir: EventSimIR, scenario: Scenario) -> EventSimIR:
-    """Apply supported, deterministic scenario overrides to an IR copy.
+_OVERRIDES = {
+    "resource_capacity_delta", "activity_start_shift_min", "resource_capacity_deltas", "duration_scale",
+}
 
-    Supported overrides:
+
+def _number(value: Any, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{name} must be a number")
+    return value
+
+
+def _integer(value: Any, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{name} must be an integer")
+    return value
+
+
+def _lookup(items: dict[str, dict], item_id: Any, kind: str) -> dict:
+    if item_id not in items:
+        raise ValueError(f"Unknown {kind}: {item_id!r}")
+    return items[item_id]
+
+
+def apply_scenario(ir: EventSimIR, scenario: Scenario) -> EventSimIR:
+    """Apply deterministic scenario changes to an IR copy; unknown keys raise ValueError.
+
+    Overrides:
       * ``resource_capacity_delta``: integer added to every resource capacity.
+      * ``resource_capacity_deltas``: {resource_id: integer} added per resource.
       * ``activity_start_shift_min``: minutes added to every planned start.
+      * ``duration_scale``: factor applied to every duration.
+
+    Injected events (they hold for the whole run; the engine has no mid-run changes yet):
+      * ``{"type": "ACTIVITY_DELAY", "activity_id", "minutes"}``
+      * ``{"type": "DURATION_SCALE", "activity_id", "factor"}``
+      * ``{"type": "CAPACITY_LOSS", "resource_id", "amount"}``
     """
+    unknown = set(scenario.overrides) - _OVERRIDES
+    if unknown:
+        raise ValueError(f"Unsupported overrides: {sorted(unknown)}")
     model = ir.model_dump(mode="python")
-    capacity_delta = scenario.overrides.get("resource_capacity_delta", 0)
-    start_shift = scenario.overrides.get("activity_start_shift_min", 0)
-    if isinstance(capacity_delta, bool) or not isinstance(capacity_delta, int):
-        raise ValueError("resource_capacity_delta must be an integer")
-    if isinstance(start_shift, bool) or not isinstance(start_shift, (int, float)):
-        raise ValueError("activity_start_shift_min must be a number")
+    resources = {r["id"]: r for r in model["resources"]}
+    activities = {a["id"]: a for a in model["activities"]}
+
+    capacity_delta = _integer(scenario.overrides.get("resource_capacity_delta", 0), "resource_capacity_delta")
+    start_shift = _number(scenario.overrides.get("activity_start_shift_min", 0), "activity_start_shift_min")
+    scale = _number(scenario.overrides.get("duration_scale", 1), "duration_scale")
     if start_shift < 0:
         raise ValueError("activity_start_shift_min cannot be negative")
-
-    for resource in model["resources"]:
+    if scale <= 0:
+        raise ValueError("duration_scale must be positive")
+    for resource in resources.values():
         resource["capacity"] += capacity_delta
+    for resource_id, delta in scenario.overrides.get("resource_capacity_deltas", {}).items():
+        _lookup(resources, resource_id, "resource")["capacity"] += _integer(delta, "resource_capacity_deltas")
+    for activity in activities.values():
+        activity["planned_start_min"] += start_shift
+        activity["duration_min"] *= scale
+
+    for event in scenario.injected_events:
+        kind = event.get("type")
+        if kind == "ACTIVITY_DELAY":
+            minutes = _number(event.get("minutes"), "minutes")
+            if minutes < 0:
+                raise ValueError("minutes cannot be negative")
+            _lookup(activities, event.get("activity_id"), "activity")["planned_start_min"] += minutes
+        elif kind == "DURATION_SCALE":
+            factor = _number(event.get("factor"), "factor")
+            if factor <= 0:
+                raise ValueError("factor must be positive")
+            _lookup(activities, event.get("activity_id"), "activity")["duration_min"] *= factor
+        elif kind == "CAPACITY_LOSS":
+            amount = _integer(event.get("amount"), "amount")
+            if amount < 1:
+                raise ValueError("amount must be at least 1")
+            _lookup(resources, event.get("resource_id"), "resource")["capacity"] -= amount
+        else:
+            raise ValueError(f"Unsupported injected event type: {kind!r}")
+
+    for resource in resources.values():
         if resource["capacity"] < 1:
             raise ValueError(f"Scenario makes resource {resource['id']} capacity less than 1")
-    for activity in model["activities"]:
-        activity["planned_start_min"] += start_shift
     return EventSimIR.model_validate(model)
+
+
+def study_scenarios(ir: EventSimIR, baseline: Scenario) -> list[Scenario]:
+    """Baseline, stress and alternative scenarios; all share the baseline seed."""
+
+    def variant(name: str, overrides: dict | None = None, events: list[dict] | None = None) -> Scenario:
+        return Scenario(f"{baseline.name}-{name}", baseline.seed,
+                        {**deepcopy(baseline.overrides), **(overrides or {})},
+                        deepcopy(baseline.injected_events) + (events or []))
+
+    out = [baseline, variant("stress-duration-x1.25",
+                             {"duration_scale": baseline.overrides.get("duration_scale", 1) * 1.25})]
+    current = apply_scenario(ir, baseline)
+    for activity in current.activities:
+        if not activity.depends_on:
+            out.append(variant(f"stress-late-{activity.id}",
+                               events=[{"type": "ACTIVITY_DELAY", "activity_id": activity.id, "minutes": 15}]))
+    used = {a.resource_id for a in current.activities if a.resource_id}
+    for resource in current.resources:
+        if resource.id not in used:
+            continue
+        if resource.capacity > 1:
+            out.append(variant(f"stress-lose-{resource.id}",
+                               events=[{"type": "CAPACITY_LOSS", "resource_id": resource.id, "amount": 1}]))
+        deltas = dict(baseline.overrides.get("resource_capacity_deltas", {}))
+        deltas[resource.id] = deltas.get(resource.id, 0) + 1
+        out.append(variant(f"alternative-add-{resource.id}", {"resource_capacity_deltas": deltas}))
+    return out
 
 
 class ScenarioRunner:
