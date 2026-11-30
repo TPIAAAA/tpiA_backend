@@ -2,7 +2,7 @@
 
 用法（在專案根目錄）：
     python scripts/try_compile.py my_plan.pdf                # 只用規則抽取（不連網）
-    python scripts/try_compile.py my_plan.pdf --llm          # 加上 Gemini 抽取（會把文件內容送到 Google）
+    python scripts/try_compile.py my_plan.pdf --llm          # 加上 LLM 抽取（會把文件內容送到 Modal）
     python scripts/try_compile.py my_plan.pdf --llm --default-capacity 1
         # 文件沒寫場地容量時，用「每個場地同時 1 個活動」當 Assumption（會標成 assumed）
 """
@@ -41,7 +41,7 @@ from app.simulation.engine import WorldEngine  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("file")
-    ap.add_argument("--llm", action="store_true", help="使用 Gemini 抽取（需要 .env 的 LLM_API_KEY）")
+    ap.add_argument("--llm", action="store_true", help="使用 LLM 抽取（需要 .env 的 LLM_API_KEY）")
     ap.add_argument("--default-capacity", type=int, help="缺少場地容量時使用的假設值")
     ap.add_argument("--assume", action="append", default=[], metavar="FIELD=VALUE",
                     help="補缺漏的假設值，可重複，例如 --assume activities.1615_歸賦.duration_min=15")
@@ -55,11 +55,11 @@ def main():
     extractors = [KeyValueFactExtractor(), TableFactExtractor()]
     llm_extractor = adapter = None
     if args.llm:
-        from app.llm.adapter import GeminiLLMAdapter
-        adapter = GeminiLLMAdapter()
+        from app.llm.adapter import ModalLLMAdapter
+        adapter = ModalLLMAdapter()
         llm_extractor = LLMFactExtractor(adapter)
         extractors.append(llm_extractor)
-        print(f"=== 呼叫 {adapter.model}（文件內容會送到 Google Gemini API）…")
+        print(f"=== 呼叫 {adapter.model}（文件內容會送到 Modal 上的 LLM）…")
 
     facts = DocumentParser(extractors).parse(args.file)
     if llm_extractor:

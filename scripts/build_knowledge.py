@@ -8,7 +8,7 @@
 產出的 markdown 可人工修改後，直接編譯成模擬模型（不再呼叫 LLM）：
     python scripts/try_compile.py my_plan.knowledge.md --default-capacity 1
 
-注意：會把企劃書內容送到 .env 設定的 LLM（Google Gemini）。
+注意：會把企劃書內容送到 .env 設定的 LLM（Modal）。
 """
 import argparse
 import json
@@ -27,7 +27,7 @@ load_dotenv(ROOT / ".env")
 from app.documents.loaders import load_document  # noqa: E402
 from app.knowledge.generator import generate_knowledge_base  # noqa: E402
 from app.knowledge.render import render_markdown  # noqa: E402
-from app.llm.adapter import PROMPT_VERSION, GeminiLLMAdapter, LLMError  # noqa: E402
+from app.llm.adapter import PROMPT_VERSION, LLMError, ModalLLMAdapter  # noqa: E402
 
 
 def main():
@@ -45,9 +45,9 @@ def main():
         return 1
 
     doc = load_document(src)
-    adapter = GeminiLLMAdapter()
+    adapter = ModalLLMAdapter()
     print(f"=== 讀到 {len(doc.segments)} 行文字、{len(doc.tables)} 張表格")
-    print(f"=== 呼叫 {adapter.model} 整理知識庫（文件內容會送到 Google Gemini API）…")
+    print(f"=== 呼叫 {adapter.model} 整理知識庫（文件內容會送到 Modal 上的 LLM）…")
     try:
         result = generate_knowledge_base(doc, adapter)
     except LLMError as exc:

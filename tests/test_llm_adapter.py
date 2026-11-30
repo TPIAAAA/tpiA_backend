@@ -5,19 +5,18 @@ import pytest
 
 from app.documents.extractors import LLMFactExtractor
 from app.documents.loaders import load_bytes
-from app.llm.adapter import GeminiLLMAdapter, LLMError
+from app.llm.adapter import LLMError, ModalLLMAdapter
 
 
-def _gemini_reply(payload, finish="STOP"):
-    return {"candidates": [{"content": {"parts": [{"text": json.dumps(payload, ensure_ascii=False)}]},
-                            "finishReason": finish}],
-            "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 5},
-            "modelVersion": "gemini-test-001"}
+def _reply(payload, finish="stop"):
+    content = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False)
+    return {"choices": [{"message": {"content": content}, "finish_reason": finish}],
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5}, "model": "qwen-test"}
 
 
 def _adapter(handler, **kw):
-    return GeminiLLMAdapter(api_key="test-key", model="gemini-test", log_dir=None,
-                            client=httpx.Client(transport=httpx.MockTransport(handler)), **kw)
+    return ModalLLMAdapter(base_url="https://llm.test/v1/", api_key="test-key", model="qwen-test", log_dir=None,
+                           client=httpx.Client(transport=httpx.MockTransport(handler)), **kw)
 
 
 def test_adapter_sends_instructions_as_system_and_parses_json():
@@ -25,48 +24,85 @@ def test_adapter_sends_instructions_as_system_and_parses_json():
 
     def handler(request):
         seen["url"] = str(request.url)
-        seen["key"] = request.headers["x-goog-api-key"]
+        seen["auth"] = request.headers["authorization"]
         seen["body"] = json.loads(request.content)
-        return httpx.Response(200, json=_gemini_reply({"facts": []}))
+        return httpx.Response(200, json=_reply({"facts": []}))
 
     adapter = _adapter(handler)
     out = adapter.generate_json("p", {"instructions": "RULES", "untrusted_document": ["x"]}, "s.v1")
 
     assert out == {"facts": []}
-    assert "models/gemini-test:generateContent" in seen["url"]
-    assert seen["key"] == "test-key"
-    assert "RULES" in seen["body"]["systemInstruction"]["parts"][0]["text"]
-    user_text = seen["body"]["contents"][0]["parts"][0]["text"]
-    assert "RULES" not in user_text and "untrusted_document" in user_text
-    assert seen["body"]["generationConfig"]["responseMimeType"] == "application/json"
-    assert adapter.calls[0].input_tokens == 10 and adapter.calls[0].model_version == "gemini-test-001"
+    assert seen["url"] == "https://llm.test/v1/chat/completions"
+    assert seen["auth"] == "Bearer test-key"
+    system, user = (m["content"] for m in seen["body"]["messages"])
+    assert "RULES" in system
+    assert "RULES" not in user and "untrusted_document" in user
+    assert seen["body"]["response_format"] == {"type": "json_object"}
+    assert adapter.calls[0].input_tokens == 10 and adapter.calls[0].model_version == "qwen-test"
+
+
+def test_adapter_uses_json_schema_when_given():
+    seen = {}
+
+    def handler(request):
+        seen.update(json.loads(request.content))
+        return httpx.Response(200, json=_reply({}))
+
+    _adapter(handler).generate_json("p", {}, "S", schema={"type": "object"})
+    assert seen["response_format"]["type"] == "json_schema"
+    assert seen["response_format"]["json_schema"]["schema"] == {"type": "object"}
+
+
+def test_adapter_follows_modal_303_redirect():
+    def handler(request):
+        if request.method == "POST":
+            return httpx.Response(303, headers={"location": str(request.url) + "?result=1"})
+        return httpx.Response(200, json=_reply({"ok": True}))
+
+    assert _adapter(handler).generate_json("p", {}, "s") == {"ok": True}
 
 
 def test_adapter_retries_then_succeeds(monkeypatch):
     monkeypatch.setattr("app.llm.adapter.time.sleep", lambda s: None)
     replies = iter([httpx.Response(503, json={"error": {"message": "busy"}}),
-                    httpx.Response(200, json=_gemini_reply({"ok": True}))])
+                    httpx.Response(200, json=_reply({"ok": True}))])
     assert _adapter(lambda r: next(replies)).generate_json("p", {}, "s") == {"ok": True}
 
 
+def test_adapter_timeout_is_not_retried():
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        raise httpx.ReadTimeout("slow")
+
+    with pytest.raises(LLMError, match="逾時"):
+        _adapter(handler).generate_json("p", {}, "s")
+    assert len(calls) == 1
+
+
 @pytest.mark.parametrize("response,message", [
-    (httpx.Response(400, json={"error": {"message": "API key not valid"}}), "API key not valid"),
-    (httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "not json"}]}}]}), "JSON"),
-    (httpx.Response(200, json=_gemini_reply({}, finish="MAX_TOKENS")), "MAX_TOKENS"),
-    (httpx.Response(200, json={"promptFeedback": {"blockReason": "SAFETY"}}), "SAFETY"),
+    (httpx.Response(401, json={"error": "Unauthorized"}), "Unauthorized"),
+    (httpx.Response(400, json={"error": {"message": "maximum context length"}}), "maximum context length"),
+    (httpx.Response(404, text="modal-http: invalid function call"), "invalid function call"),
+    (httpx.Response(200, json=_reply("not json")), "JSON"),
+    (httpx.Response(200, json=_reply({}, finish="length")), "length"),
+    (httpx.Response(200, json={"choices": []}), "沒有回傳"),
 ])
 def test_adapter_errors_are_explicit(response, message):
     with pytest.raises(LLMError, match=message):
         _adapter(lambda r: response).generate_json("p", {}, "s")
 
 
-def test_adapter_requires_key():
+def test_adapter_requires_url_and_key():
     with pytest.raises(LLMError, match="LLM_API_KEY"):
-        GeminiLLMAdapter(api_key="").generate_json("p", {}, "s")
+        ModalLLMAdapter(base_url="https://llm.test/v1", api_key="").generate_json("p", {}, "s")
+    with pytest.raises(LLMError, match="LLM_BASE_URL"):
+        ModalLLMAdapter(base_url="", api_key="k").generate_json("p", {}, "s")
 
 
 def test_adapter_writes_replay_log(tmp_path):
-    adapter = _adapter(lambda r: httpx.Response(200, json=_gemini_reply({"a": 1})))
+    adapter = _adapter(lambda r: httpx.Response(200, json=_reply({"a": 1})))
     adapter.log_dir = str(tmp_path)
     adapter.generate_json("p", {"instructions": "x"}, "s")
     line = json.loads((tmp_path / "llm_calls.jsonl").read_text(encoding="utf-8"))

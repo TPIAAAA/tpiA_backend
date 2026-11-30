@@ -1,6 +1,6 @@
 """學生 A：企劃書 → Activity Knowledge Base → EventSimIR 的 API（同步處理）。
 
-- POST /api/v1/documents/knowledge  上傳企劃書，以 LLM 整理成知識庫 markdown＋JSON（約 30–60 秒）
+- POST /api/v1/documents/knowledge  上傳企劃書，以 LLM 整理成知識庫 markdown＋JSON
 - POST /api/v1/documents/compile    上傳知識庫 markdown（或任何支援格式），以規則編譯成 EventSimIR
 
 compile 成功後，前端可把回傳的 ``ir`` 直接送到 ``POST /api/v1/experiments`` 執行模擬。
@@ -22,14 +22,14 @@ from app.documents.loaders import (MAX_FILE_BYTES, SUPPORTED_SUFFIXES, DocumentL
 from app.documents.parser import DocumentParser
 from app.knowledge.generator import generate_knowledge_base
 from app.knowledge.render import render_markdown
-from app.llm.adapter import PROMPT_VERSION, GeminiLLMAdapter, LLMError, StructuredLLM
+from app.llm.adapter import PROMPT_VERSION, LLMError, ModalLLMAdapter, StructuredLLM
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 
 
 def get_llm() -> StructuredLLM:
     """可在測試中以 app.dependency_overrides 換成假的 LLM。"""
-    return GeminiLLMAdapter()
+    return ModalLLMAdapter()
 
 
 class AssumptionIn(BaseModel):

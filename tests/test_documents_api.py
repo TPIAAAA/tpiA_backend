@@ -75,7 +75,7 @@ def test_compile_rejects_bad_input(client, files, data, status):
 def test_knowledge_endpoint_reports_llm_failure(client):
     class Broken:
         def generate_json(self, *a):
-            raise LLMError("Gemini API 錯誤 503：busy")
+            raise LLMError("LLM API 錯誤 503：busy")
     _use_llm(Broken())
     r = client.post("/api/v1/documents/knowledge", files={"file": ("camp.txt", PLAN.encode(), "text/plain")})
     assert r.status_code == 502 and "503" in r.json()["detail"]

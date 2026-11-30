@@ -7,7 +7,8 @@ CELERY_ALWAYS_EAGER = os.getenv("CELERY_ALWAYS_EAGER", "0") == "1"
 CORS_ORIGINS = [x.strip() for x in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")]
 
 # LLM（學生 A/C/E 共用）。金鑰只放 .env，不可 commit。
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "")  # 需包含 /v1
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
-LLM_MODEL = os.getenv("LLM_MODEL") or "gemini-3.5-flash"
-LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "120"))
+LLM_MODEL = os.getenv("LLM_MODEL") or "Qwen/Qwen2.5-7B-Instruct"
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or "600")
 LLM_LOG_DIR = os.getenv("LLM_LOG_DIR") or None

@@ -336,7 +336,7 @@ class LLMFactExtractor:
     """
 
     llm: StructuredLLM
-    max_chars_per_call: int = 30000
+    max_chars_per_call: int = 2500  # 模型上限 8192 token（含指令與輸出）
     quote_window: int = 8  # 引文可跨越的行數（PDF 表格中一格常被拆成多行）
     schema_name: str = "plan2sim.extracted_facts.v2"
     rejections: list[LLMRejection] = field(default_factory=list)
