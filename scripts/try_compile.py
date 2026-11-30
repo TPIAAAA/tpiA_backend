@@ -47,6 +47,7 @@ def main():
                     help="補缺漏的假設值，可重複，例如 --assume activities.1615_歸賦.duration_min=15")
     ap.add_argument("--json", help="另外把編譯出的 IR 單獨存成 JSON 檔")
     ap.add_argument("--save", help="完整讀取結果的 JSON 路徑（預設：<檔名>.extraction.json，放在企劃書旁邊）")
+    ap.add_argument("--allow-incomplete", action="store_true", help="活動少於 2 個時仍繼續模擬")
     args = ap.parse_args()
 
     doc = load_document(args.file)
@@ -121,6 +122,10 @@ def main():
                      for s in ("inferred", "estimated", "assumed")) + "）")
     for w in result.warnings:
         print(f"  警告 [{w.code}] {w.field_path}：{w.message}")
+
+    if len(ir.activities) < 2 and not args.allow_incomplete:
+        print(f"\n=== 只有 {len(ir.activities)} 個活動，模擬沒有意義，已停止（要繼續請加 --allow-incomplete）")
+        return 1
 
     sim = WorldEngine().run(ir)
     print(f"\n=== 模擬完成 {sim.completed_activities}/{sim.total_activities} 個活動，總時長 {sim.makespan_min:.0f} 分鐘")

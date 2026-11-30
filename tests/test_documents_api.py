@@ -81,6 +81,12 @@ def test_knowledge_endpoint_reports_llm_failure(client):
     assert r.status_code == 502 and "503" in r.json()["detail"]
 
 
+def test_knowledge_endpoint_rejects_unreadable_schedule(client):
+    _use_llm(FakeLLM())
+    r = client.post("/api/v1/documents/knowledge", files={"file": ("x.txt", "只有標題".encode(), "text/plain")})
+    assert r.status_code == 422 and "有時間的活動" in r.json()["detail"]
+
+
 def test_openapi_lists_document_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert "/api/v1/documents/knowledge" in paths and "/api/v1/documents/compile" in paths

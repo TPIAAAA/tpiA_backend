@@ -25,7 +25,7 @@ from try_compile import load_dotenv  # noqa: E402
 load_dotenv(ROOT / ".env")
 
 from app.documents.loaders import load_document  # noqa: E402
-from app.knowledge.generator import generate_knowledge_base  # noqa: E402
+from app.knowledge.generator import ScheduleError, generate_knowledge_base  # noqa: E402
 from app.knowledge.render import render_markdown  # noqa: E402
 from app.llm.adapter import PROMPT_VERSION, LLMError, ModalLLMAdapter  # noqa: E402
 
@@ -35,6 +35,7 @@ def main():
     ap.add_argument("file")
     ap.add_argument("--out", help="markdown 輸出路徑（預設 <檔名>.knowledge.md）")
     ap.add_argument("--overwrite", action="store_true", help="輸出檔已存在時覆蓋")
+    ap.add_argument("--allow-incomplete", action="store_true", help="時程讀不出來時仍產生知識庫，之後自行補上")
     args = ap.parse_args()
 
     src = Path(args.file)
@@ -49,8 +50,8 @@ def main():
     print(f"=== 讀到 {len(doc.segments)} 行文字、{len(doc.tables)} 張表格")
     print(f"=== 呼叫 {adapter.model} 整理知識庫（文件內容會送到 Modal 上的 LLM）…")
     try:
-        result = generate_knowledge_base(doc, adapter)
-    except LLMError as exc:
+        result = generate_knowledge_base(doc, adapter, allow_incomplete=args.allow_incomplete)
+    except (LLMError, ScheduleError) as exc:
         print(f"失敗：{exc}")
         return 1
     for c in adapter.calls:

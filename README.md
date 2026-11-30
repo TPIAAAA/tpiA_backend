@@ -611,7 +611,7 @@ curl -F "file=@my_plan.knowledge.md" \
   - 415：不支援的檔案格式
   - 413：檔案超過 20 MB
   - 400：空檔或 assumptions 格式錯誤
-  - 422：編譯失敗
+  - 422：編譯失敗，或時程讀不出來（多日矩陣課表、時段太少）
   - 503：未設定 LLM 網址或金鑰
   - 502：LLM 呼叫失敗
 - knowledge 端點為同步處理，前端的 HTTP timeout 建議設定 600 秒以上（Modal 冷啟動）。

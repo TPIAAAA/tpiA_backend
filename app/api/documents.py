@@ -20,7 +20,7 @@ from app.documents.export import build_report
 from app.documents.loaders import (MAX_FILE_BYTES, SUPPORTED_SUFFIXES, DocumentLoadError,
                                    LoadedDocument, load_bytes)
 from app.documents.parser import DocumentParser
-from app.knowledge.generator import generate_knowledge_base
+from app.knowledge.generator import ScheduleError, generate_knowledge_base
 from app.knowledge.render import render_markdown
 from app.llm.adapter import PROMPT_VERSION, LLMError, ModalLLMAdapter, StructuredLLM
 
@@ -48,6 +48,8 @@ def build_knowledge(file: UploadFile = File(..., description=f"支援 {', '.join
     document = _load_upload(file)
     try:
         result = generate_knowledge_base(document, llm)
+    except ScheduleError as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
     except LLMError as exc:
         status = 503 if "LLM_API_KEY" in str(exc) else 502
         raise HTTPException(status, detail=f"LLM 處理失敗：{exc}") from exc

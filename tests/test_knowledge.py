@@ -6,7 +6,8 @@ import pytest
 from app.compiler.compiler import Assumption, CompilationError, SimulationModelCompiler
 from app.documents.loaders import load_bytes
 from app.documents.parser import DocumentParser
-from app.knowledge.generator import document_lines, generate_knowledge_base, timeline_blocks
+from app.knowledge.generator import (ScheduleError, document_lines, generate_knowledge_base,
+                                     is_multi_day_grid, person_names, timeline_blocks)
 from app.knowledge.render import render_markdown
 from app.knowledge.schema import TEMPLATE_LABELS
 from app.llm.adapter import LLMError
@@ -64,10 +65,10 @@ class FakeLLM:
         return out
 
 
-def _generate(plan=PLAN, **kw):
+def _generate(plan=PLAN, allow_incomplete=False, **kw):
     doc = load_bytes(plan.encode(), "camp.txt")
     llm = FakeLLM(**kw)
-    return doc, llm, generate_knowledge_base(doc, llm)
+    return doc, llm, generate_knowledge_base(doc, llm, allow_incomplete)
 
 
 def _label(items, label):
@@ -145,12 +146,12 @@ def test_fallback_only_accepts_times_present_in_the_document():
              "activity": "討論", "venues": []},
             {"line": "我們在早上 9:00 開始討論", "start_text": "11:00", "end_text": None,
              "activity": "捏造", "venues": []}]
-    _, _, result = _generate(plan, fallback=rows)
+    _, _, result = _generate(plan, True, fallback=rows)
     assert [(r.start, r.end, r.activity) for r in result.kb.timeline] == [("09:00", None, "討論")]
 
 
 def test_document_without_schedule_is_reported():
-    _, _, result = _generate("只有標題\n沒有時程\n")
+    _, _, result = _generate("只有標題\n沒有時程\n", True)
     assert result.kb.timeline == []
     assert "找不到任何帶有時間的活動" in result.kb.data_issues[0].description
 
@@ -196,6 +197,60 @@ def test_rendered_markdown_compiles_without_llm(tmp_path):
     assert ir.activities[1].planned_start_min == 25 and ir.activities[1].duration_min == 20
     assert ir.activities[1].resource_id == "崙暉樓"
     assert WorldEngine().run(ir).completed_activities == 5
+
+
+GRID = "\n".join([
+    "營隊流程表", "時間   8/10   8/11   8/12   8/13", "(一)   (二)   (三)   (四)",
+    "0720-0   早餐", "800", "0800-0 集合   晨間活動   溯溪", "830   上車", "0920-1000   英語教學", "1110-11   依進度", "50", "23:00   睡 覺"])
+
+
+def _lines(text):
+    return document_lines(load_bytes(text.encode(), "x.txt"))
+
+
+def test_times_without_colon_and_split_lines():
+    assert [(b.start, b.end) for b in timeline_blocks(_lines(GRID))] == [
+        ("07:20", "08:00"), ("08:00", "08:30"), ("09:20", "10:00"), ("11:10", "11:50"), ("23:00", None)]
+    assert timeline_blocks(_lines("沿革\n2010-2015 第一階段\n")) == []  # 單獨一列可能是年份
+
+
+def test_multi_day_grid_is_rejected_before_calling_the_model():
+    llm = FakeLLM()
+    with pytest.raises(ScheduleError, match="矩陣"):
+        generate_knowledge_base(load_bytes(GRID.encode(), "x.txt"), llm)
+    assert llm.requests == []
+    assert not is_multi_day_grid(_lines(PLAN))
+
+
+def test_grid_with_allow_incomplete_leaves_timeline_empty():
+    _, _, result = _generate(GRID, True)
+    assert result.kb.timeline == [] and "矩陣" in result.kb.data_issues[0].description
+
+
+def test_too_few_rows_is_an_error_after_trying_fallback():
+    doc, llm = load_bytes("標題\n23:00 睡覺\n".encode(), "x.txt"), FakeLLM()
+    with pytest.raises(ScheduleError, match="只找到"):
+        generate_knowledge_base(doc, llm)
+    assert [r[2] for r in llm.requests][0] == "plan2sim_timeline_fallback"
+
+
+def test_equipment_lists_are_not_names():
+    names = person_names(_lines("1. 簽到   簽到表、投影設備、筆電\n植有椪柑、咖啡、麻竹\n器材組：投影機、相機\n"
+                                "主持人：王小明、李大華\n姓名：陳美麗\n"))
+    assert names == {"王小明", "李大華", "陳美麗"}
+
+
+def test_roc_year_is_converted_by_rule():
+    plan = PLAN + "\n時間：115年08月10日至115年08月16日\n"
+    _, _, result = _generate(plan, items={"活動日期，寫成 YYYY-MM-DD": (
+        "2015-08-10", "時間：115年08月10日至115年08月16日", False)})
+    date_item = _label(result.kb.overview, "Event Date")
+    assert date_item.value == "2026-08-10～2026-08-16" and date_item.status == "inferred"
+
+
+def test_null_text_is_treated_as_missing():
+    _, _, result = _generate(items={**ITEMS, "活動地點": ("null", "科學營", False)})
+    assert _label(result.kb.overview, "Event Location").status == "missing"
 
 
 def test_invalid_llm_output_raises():
