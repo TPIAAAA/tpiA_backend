@@ -101,7 +101,7 @@ def test_topics_parameter_still_overrides_config():
 @pytest.mark.parametrize("overrides,match", [
     ({"roles": {"participant": {"attributes": {"walking_speed_mps": {"sd": None}}}}}, "sd"),
     ({"group_member_corr": {"info_seeking": 0.5}}, "beta"),
-    ({"role_aliases": {"講者": "speaker"}}, "speaker"),
+    ({"role_aliases": {"吉祥物": "ghost"}}, "ghost"),
     ({"group_member_corr": {"walking_speed_mps": 1.5}}, "0~1"),
     ({"group_size_weights": {0: 1.0}}, "人數"),
     ({"roles": {"staff": {"attributes": {"experience_level": None}}}}, "median_by"),

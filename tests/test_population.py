@@ -36,9 +36,9 @@ def test_different_seed_changes_traits():
 def test_adding_other_role_does_not_change_existing_agents():
     gen = PopulationGenerator()
     base = gen.generate([AgentTemplate(role="staff", count=5)], 3)
-    with pytest.warns(UserWarning, match="volunteer"):
+    with pytest.warns(UserWarning, match="mascot"):
         more = gen.generate([AgentTemplate(role="staff", count=5),
-                             AgentTemplate(role="volunteer", count=10)], 3)
+                             AgentTemplate(role="mascot", count=10)], 3)
     assert [p.model_dump() for p in base] == [p.model_dump() for p in more[:5]]
 
 

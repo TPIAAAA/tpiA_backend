@@ -122,6 +122,11 @@ class RoleSpec(BaseModel):
     grouping: Literal["groups", "teams"] | None = None  # groups：結伴小組；teams：依序分隊
     # 族群分層：grouping="groups" 時以小組為單位分配（同組同族群），否則以個人為單位
     segments: dict[str, SegmentSpec] | None = None
+    # 行為：participant / staff / scheduled / idle，或用 register_behavior() 註冊的名稱。
+    # None 時依角色名稱推定（participant → participant、staff → staff、其他 → idle）。
+    # 名稱與參數在建立 AgentRuntime 時檢查（見 app/agents/runtime.py）。
+    behavior: str | None = None
+    behavior_params: dict[str, Any] = Field(default_factory=dict)
 
     _resolved: dict[str, dict[str, AttrSpec]] = PrivateAttr(default_factory=dict)
 
@@ -237,6 +242,14 @@ class PopulationConfig(BaseModel):
         Path(path).write_text(self.model_dump_json(indent=2), encoding="utf-8")
 
     # ------------------------------------------------------------ 查詢
+    def behavior_of(self, role_key: str | None) -> tuple[str, dict[str, Any]]:
+        """角色的 (行為名稱, 行為參數)；不認得的角色用 generic 的設定。"""
+        spec = self.roles[role_key] if role_key in self.roles else self.generic
+        if spec.behavior:
+            return spec.behavior, dict(spec.behavior_params)
+        default = role_key if role_key in ("participant", "staff") else "idle"
+        return default, dict(spec.behavior_params)
+
     def resolve_role(self, role: str) -> str | None:
         key = normalize_role(role)
         if key in self.role_aliases:
@@ -246,10 +259,11 @@ class PopulationConfig(BaseModel):
     def fingerprint(self) -> str:
         """設定內容的雜湊，寫進 population_meta 以追蹤用了哪一版參數。"""
         data = self.model_dump(mode="json")
-        # 沒有分層的角色不列出 segments，讓加入族群功能前後、同樣內容的設定雜湊不變
+        # 沒有用到的新欄位不列出，讓加入族群／行為功能前後、同樣內容的設定雜湊不變
         for role in [*data["roles"].values(), data["generic"]]:
-            if role.get("segments") is None:
-                role.pop("segments", None)
+            for key, empty in (("segments", None), ("behavior", None), ("behavior_params", {})):
+                if role.get(key, empty) == empty:
+                    role.pop(key, None)
         raw = json.dumps(data, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
@@ -279,6 +293,12 @@ _PARTICIPANT_ALIASES = [
 _STAFF_ALIASES = [
     "staff", "staffs", "staff member", "staff members", "worker", "workers", "工作人員", "職員",
 ]
+_SPEAKER_ALIASES = [
+    "speaker", "speakers", "lecturer", "lecturers", "presenter", "presenters",
+    "performer", "performers", "講者", "講師", "主講人", "表演者",
+]
+_SECURITY_ALIASES = ["security", "security guard", "security guards", "guard", "guards", "保全", "警衛"]
+_VOLUNTEER_ALIASES = ["volunteer", "volunteers", "志工", "義工"]
 
 _CONFERENCE: dict[str, Any] = {
     "name": "conference",
@@ -287,7 +307,10 @@ _CONFERENCE: dict[str, Any] = {
     "source": None,
     "topics": ["lecture", "workshop", "social"],
     "role_aliases": {**{a: "participant" for a in _PARTICIPANT_ALIASES},
-                     **{a: "staff" for a in _STAFF_ALIASES}},
+                     **{a: "staff" for a in _STAFF_ALIASES},
+                     **{a: "speaker" for a in _SPEAKER_ALIASES},
+                     **{a: "security" for a in _SECURITY_ALIASES},
+                     **{a: "volunteer" for a in _VOLUNTEER_ALIASES}},
     "group_size_weights": {1: 0.40, 2: 0.30, 3: 0.15, 4: 0.10, 5: 0.05},
     "group_member_corr": {
         "walking_speed_mps": 0.6,         # 結伴同行，速度相近
@@ -308,6 +331,7 @@ _CONFERENCE: dict[str, Any] = {
                 "info_seeking": {"dist": "beta", "a": 2.0, "b": 5.0, "note": "遇到問題時詢問的傾向"},
                 "topic_preferences": {"dist": "dirichlet", "alpha": 2.0},
             },
+            "behavior": "participant",
         },
         "staff": {
             "grouping": "teams",
@@ -321,6 +345,48 @@ _CONFERENCE: dict[str, Any] = {
                                                         {"novice": 3.0, "regular": 2.0, "senior": 1.5}}},
                 "responsiveness": {"dist": "beta", "a": 5.0, "b": 2.0},
             },
+            "behavior": "staff",
+        },
+        "speaker": {
+            "attributes": {
+                "walking_speed_mps": {"dist": "normal", "mean": 1.30, "sd": 0.15, "clip": [0.6, 2.0]},
+                "arrive_before_min": {"dist": "normal", "mean": 15.0, "sd": 5.0, "clip": [0.0, 45.0],
+                                      "round": 1, "note": "在負責的活動開始前幾分鐘到場待命"},
+                "talk_overrun_min": {"dist": "lognormal", "median": 2.0, "sigma": 0.6, "clip": [0.0, 20.0],
+                                     "round": 1, "note": "超時分鐘數；供引擎決定活動實際結束時間"},
+            },
+            "behavior": "scheduled",
+            "behavior_params": {"assignment": "round_robin"},
+        },
+        "security": {
+            "grouping": "teams",
+            "attributes": {
+                "walking_speed_mps": {"dist": "normal", "mean": 1.40, "sd": 0.15, "clip": [0.6, 2.0]},
+                "experience_level": {"dist": "categorical",
+                                     "weights": {"novice": 0.2, "regular": 0.5, "senior": 0.3}},
+                "service_time_mean_min": {"dist": "lognormal", "sigma": 0.25, "clip": [0.3, 5.0],
+                                          "round": 2, "note": "處理一件事（查驗、指引）的平均分鐘數",
+                                          "median_by": {"experience_level":
+                                                        {"novice": 1.5, "regular": 1.0, "senior": 0.8}}},
+                "responsiveness": {"dist": "beta", "a": 6.0, "b": 2.0},
+            },
+            "behavior": "staff",
+            "behavior_params": {"overload_wait_min": 8.0},
+        },
+        "volunteer": {
+            "grouping": "teams",
+            "attributes": {
+                "walking_speed_mps": {"dist": "normal", "mean": 1.35, "sd": 0.20, "clip": [0.6, 2.0]},
+                "experience_level": {"dist": "categorical",
+                                     "weights": {"novice": 0.7, "regular": 0.3, "senior": 0.0}},
+                "service_time_mean_min": {"dist": "lognormal", "sigma": 0.3, "clip": [0.5, 12.0],
+                                          "round": 2, "note": "服務一位參與者的平均分鐘數",
+                                          "median_by": {"experience_level":
+                                                        {"novice": 3.5, "regular": 2.5, "senior": 2.0}}},
+                "responsiveness": {"dist": "beta", "a": 4.0, "b": 3.0},
+            },
+            "behavior": "staff",
+            "behavior_params": {"break_after_min": 60.0},
         },
     },
     "generic": {
@@ -328,6 +394,7 @@ _CONFERENCE: dict[str, Any] = {
             "walking_speed_mps": {"dist": "normal", "mean": 1.34, "sd": 0.20, "clip": [0.6, 2.0]},
             "participation_willingness": {"dist": "beta", "a": 4.0, "b": 2.0},
         },
+        "behavior": "idle",
     },
 }
 

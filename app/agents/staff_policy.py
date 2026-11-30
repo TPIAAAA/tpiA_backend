@@ -66,9 +66,18 @@ class StaffPolicy:
         shift_end_min: float | None = None,
         overload_wait_min: float = OVERLOAD_WAIT_MIN,
         break_after_min: float = BREAK_AFTER_MIN,
+        stations: Iterable[str] | None = None,
     ):
+        """stations：只在這些站點輪值（例如保全只守主會場）；None 代表所有活動。
+        收到 DISPATCH 時仍可被調度到其他站點。"""
         self.slots = build_slots(activities)
         self.activities = {a.id: a for s in self.slots for a in s.activities}
+        if stations is not None:
+            stations = list(stations)
+            unknown = set(stations) - set(self.activities)
+            if unknown or not stations:
+                raise ValueError(f"stations 需為已定義的活動 id，不認得：{sorted(unknown)}")
+        self.stations = set(stations) if stations is not None else set(self.activities)
         last_end = max((s.end for s in self.slots), default=0.0)
         self.shift_end = shift_end_min if shift_end_min is not None else last_end + SHIFT_CLEANUP_MIN
         self.overload = overload_wait_min
@@ -168,11 +177,12 @@ class StaffPolicy:
         if dispatched in self.activities and self._phase(dispatched, beliefs, now) != FINISHED:
             return dispatched, "dispatched"
         # 3. 依議程輪值：所有進行中的站點；沒有的話，下一個尚未結束的時段
-        running = [aid for s in self.slots for aid in s.ids if self._phase(aid, beliefs, now) == RUNNING]
+        mine = [[aid for aid in s.ids if aid in self.stations] for s in self.slots]
+        running = [aid for ids in mine for aid in ids if self._phase(aid, beliefs, now) == RUNNING]
         if not running:
-            nxt = next((s for s in self.slots
-                        if any(self._phase(a, beliefs, now) != FINISHED for a in s.ids)), None)
+            nxt = next((ids for ids in mine
+                        if any(self._phase(a, beliefs, now) != FINISHED for a in ids)), None)
             if nxt is None:
                 return None, "no_station"
-            running = [a for a in nxt.ids if self._phase(a, beliefs, now) != FINISHED]
+            running = [a for a in nxt if self._phase(a, beliefs, now) != FINISHED]
         return running[_staff_index(profile.agent_id) % len(running)], "rotation"

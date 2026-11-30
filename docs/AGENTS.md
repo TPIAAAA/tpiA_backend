@@ -1,44 +1,44 @@
 # Agent 人口模型與行為策略
 
-這份文件說明 `app/agents/` 裡已實作的三個部分，以及引擎要怎麼接上它們：
+這份文件說明 `app/agents/` 裡已實作的模組，以及引擎要怎麼接上它們：
 
 | 模組 | 檔案 | 做什麼 |
 |---|---|---|
+| Agent 入口 | [runtime.py](../app/agents/runtime.py) | `AgentRuntime`：依角色把 `decide()` 分派給對應的 policy，引擎只要呼叫它 |
 | 人口產生器 | [population.py](../app/agents/population.py) | 依 `AgentTemplate` 產生可重現的 `AgentProfile` |
-| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、角色對照；內建 conference / family / senior |
+| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、族群、角色與其行為；內建 conference / family / senior / campus_open_day |
 | 參與者策略 | [student_participant_policy.py](../app/agents/student_participant_policy.py) | 參與者每個時間點要做什麼（FSM + utility） |
-| 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員的 SOP、求助與調度 |
+| 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員、保全、志工的 SOP、求助與調度 |
+| 排程型角色策略 | [scheduled_policy.py](../app/agents/scheduled_policy.py) | 講者、表演者：提早到場、上場、結束後離開 |
 | 共用議程工具 | [agenda.py](../app/agents/agenda.py) | 時段分組、依賴排序、活動實際狀態判斷 |
 
-> ⚠️ **目前還沒接進 `WorldEngine`。** 三個模組都能獨立使用和測試，但引擎還不會呼叫 policy，也還不會更新 `AgentState`。接上之前要先照第 5 節的約定實作狀態更新。
+> ⚠️ **目前還沒接進 `WorldEngine`。** 這些模組都能獨立使用和測試，但引擎還不會呼叫 policy，也還不會更新 `AgentState`。接上之前要先照第 7 節的約定實作狀態更新。
 
 共用 schema（`app/contracts/schemas.py`）**沒有修改**，所有新資料都放在既有欄位裡：`AgentProfile.attributes`、`AgentState.beliefs`、`ActionProposal.payload`。
 
 ## 1. 快速使用
 
 ```python
-from app.agents.population import PopulationGenerator
-from app.agents.student_participant_policy import ParticipantPolicy
-from app.agents.staff_policy import StaffPolicy
+from app.agents.runtime import AgentRuntime
 from app.contracts.schemas import AgentState, Observation
 from app.simulation.examples import demo_model
 
 model = demo_model()
-profiles = PopulationGenerator().generate(model.agents, seed=42)   # 200 參與者 + 8 工作人員
-
-participant_policy = ParticipantPolicy.from_model(model, seed=42)
-staff_policy = StaffPolicy.from_model(model)
+runtime = AgentRuntime(model, config="conference", seed=42)
+profiles = runtime.generate_population()          # 200 參與者 + 8 工作人員
 
 p = profiles[0]
-action = participant_policy.decide(
+action = runtime.decide(
     p,
     AgentState(agent_id=p.agent_id),
     Observation(agent_id=p.agent_id, sim_time_min=0),
 )
-print(action.action_type, action.payload["reason"])
+print(action.action_type, action.payload["reason"], action.payload["behavior"])
 ```
 
-兩個 policy 都是**無狀態**的：只根據輸入的 profile、state、observation 提出一個 `ActionProposal`，不會修改任何輸入。真正的狀態由引擎維護。
+`AgentRuntime` 會依每個人的角色找到對應的 policy（見第 6 節）。也可以直接使用個別的 policy，例如 `ParticipantPolicy.from_model(model, seed=42)`。
+
+所有 policy 都是**無狀態**的：只根據輸入的 profile、state、observation 提出一個 `ActionProposal`，不會修改任何輸入。真正的狀態由引擎維護。
 
 ## 2. 人口產生器 `PopulationGenerator`
 
@@ -65,9 +65,12 @@ PopulationGenerator(config="conference", topics=None, strict_roles=False)
 |---|---|
 | `participant` | participant(s)、attendee(s)、student(s)、audience、visitor(s)、參與者、參加者、與會者、學生、觀眾、聽眾、來賓、訪客 |
 | `staff` | staff、staffs、staff member(s)、worker(s)、工作人員、職員 |
+| `speaker` | speaker(s)、lecturer(s)、presenter(s)、performer(s)、講者、講師、主講人、表演者 |
+| `security` | security、security guard(s)、guard(s)、保全、警衛 |
+| `volunteer` | volunteer(s)、志工、義工 |
 
 - `agent_id` 前綴使用標準角色，例如 `role="參與者"` → `participant_0001`；`AgentProfile.role` 保留原本的字串。
-- 不認得的角色（例如 `volunteer`、`志工`）只會產生設定中 `generic` 的特徵（預設是步速和參與意願），並發出 `UserWarning`。要讓它們有完整特徵，請在設定的 `role_aliases` 對應到既有角色，或在 `roles` 新增一種角色（見 2.5）。
+- 不認得的角色（例如 `吉祥物`）只會產生設定中 `generic` 的特徵（預設是步速和參與意願），並發出 `UserWarning`。要讓它們有完整特徵，請在設定的 `role_aliases` 對應到既有角色，或在 `roles` 新增一種角色（見 2.5）。
 - `strict_roles=True` 時，不認得的角色直接丟出 `ValueError`。
 
 ### 2.3 產生的特徵（`AgentProfile.attributes`）
@@ -93,6 +96,14 @@ PopulationGenerator(config="conference", topics=None, strict_roles=False)
 | `service_time_mean_min` | 服務一位參與者的平均分鐘數 | 依資歷，中位數 3.0 / 2.0 / 1.5 |
 | `responsiveness` | 反應度（0–1），越高越早求助 | Beta(5, 2) |
 | `team_id` / `team_role` | 所屬隊伍（每 4 人一隊）、`lead` / `member` | 依序分配 |
+
+**講者、保全、志工**
+
+| 角色 | 特徵 | 和工作人員的差異 |
+|---|---|---|
+| `speaker` | `walking_speed_mps`、`arrive_before_min`（開始前幾分鐘到場，平均 15）、`talk_overrun_min`（超時分鐘數，中位數 2） | 不分隊 |
+| `security` | 和工作人員相同的四項特徵，並分隊 | 資深比例較高、處理一件事較快（中位數 1.5 / 1.0 / 0.8 分）、反應度較高 Beta(6, 2) |
+| `volunteer` | 和工作人員相同的四項特徵，並分隊 | 70% 新手、沒有資深、服務較慢（中位數 3.5 / 2.5 分）、反應度 Beta(4, 3) |
 
 **所有角色都有**
 
@@ -177,19 +188,7 @@ gen = PopulationGenerator(config=cfg)
 - 值設成 `None` 代表刪除該欄位。
 - 設定不合法時（缺參數、相關係數超出 0–1、對 beta 分布設組內相關、對照到不存在的角色等），會在載入時就丟出 `ValidationError`。
 
-**新增角色**：不用改程式，在設定裡加一個角色就好。例如講者：
-
-```python
-cfg = PopulationConfig.preset("conference").with_overrides({
-    "roles": {"speaker": {"attributes": {
-        "walking_speed_mps": {"dist": "normal", "mean": 1.3, "sd": 0.1, "clip": [0.6, 2.0]},
-        "talk_overrun_min": {"dist": "lognormal", "median": 3.0, "sigma": 0.6, "round": 1},
-    }}},
-    "role_aliases": {"講者": "speaker"},
-})
-```
-
-注意：新角色只會有人口特徵，還沒有對應的行為策略。
+**新增角色**：不用改程式，在設定裡加一個角色，連同它的特徵和行為。範例見 [6.2 新增角色](#62-只改設定就新增角色)。
 
 **可重現**：相同的設定 + templates + seed 一定得到相同結果。設定內容改變時，`config_fingerprint` 也會跟著變，可以用它確認兩次模擬用的是不是同一份參數。
 
@@ -292,11 +291,13 @@ ParticipantPolicy.from_model(model, **kwargs)
 ## 4. 工作人員策略 `StaffPolicy`
 
 ```python
-StaffPolicy(activities, shift_end_min=None, overload_wait_min=10, break_after_min=90)
+StaffPolicy(activities, shift_end_min=None, overload_wait_min=10, break_after_min=90, stations=None)
 StaffPolicy.from_model(model, **kwargs)
 ```
 
-完全確定性，沒有隨機成分。
+完全確定性，沒有隨機成分。內建的保全、志工也是用這個 policy，只是參數不同（見第 6 節）。
+
+- `stations`：只在這些站點輪值，例如保全只守主會場；`None` 代表所有活動。收到調度訊息時，仍然可以被調到其他站點。
 
 | 順序 | 情況 | 行動 | `reason` |
 |---|---|---|---|
@@ -317,9 +318,118 @@ StaffPolicy.from_model(model, **kwargs)
 - 下班時間預設為最後一個時段結束後 15 分鐘。活動延遲時，不會在活動還在進行時下班。
 - 共用的 `ActionType` 沒有 DISPATCH，所以求助、增援、調度都用 ASK，再用 `payload.trace.request` 區分。若要新增正式的行動類型，需要修改共用 schema 並經全組審查。
 
-## 5. 與引擎的約定（接上 `WorldEngine` 前必讀）
+## 5. 排程型角色策略 `ScheduledRolePolicy`
 
-### 5.1 `AgentState.status`
+給講者、表演者這類「有固定負責活動」的角色使用。
+
+```python
+ScheduledRolePolicy(activities, assigned=None, assignment="round_robin", arrive_before_min=15)
+ScheduledRolePolicy.from_model(model, **kwargs)
+```
+
+依議程順序處理每個分配到、還沒結束的活動：
+
+| 順序 | 情況 | 行動 | `reason` |
+|---|---|---|---|
+| 1 | 已離場 | WAIT | `already_left` |
+| 2 | 分配到的活動都結束了 | LEAVE | `schedule_done` |
+| 3 | 離活動開始還早（早於 `arrive_before_min`） | WAIT | `before_call_time` |
+| 4 | 不在活動地點 | MOVE | `go_to_assignment` |
+| 5 | 在地點、活動還沒開始 | WAIT | `standby` |
+| 6 | 活動進行中 | ATTEND | `on_stage` |
+
+**分配方式**
+
+- 如果 profile 有 `attributes["assigned_activities"]`（活動 id 的 list），就以它為準。
+- 否則依 `assignment`：
+  - `round_robin`：依編號輪流分配一個活動，講者 1 → 第 1 個、講者 2 → 第 2 個……
+  - `all`：負責所有活動。
+- `assigned` 是可分配的活動，預設是議程中的**所有**活動，所以 demo 的講者 1 會被分到 checkin。實際使用時，請在設定的 `behavior_params.activities` 指定講者負責的活動，例如 `["keynote", "workshop_A", "workshop_B"]`。
+
+**其他規則**
+
+- 到場時間用 profile 的 `arrive_before_min`，沒有的話才用 policy 的預設值。
+- 活動開始和結束以引擎回報的實際狀態為準，跟其他 policy 一樣。
+- `talk_overrun_min`（超時）是給引擎用的：policy 只會持續 ATTEND，活動實際何時結束由引擎決定。
+
+## 6. `AgentRuntime`：依角色分派行為
+
+```python
+AgentRuntime(model, config="conference", seed=0)
+    .generate_population(seed=None, strict_roles=False) -> list[AgentProfile]
+    .decide(profile, state, observation) -> ActionProposal
+    .policy_for(profile) -> AgentPolicy
+```
+
+`AgentRuntime` 是引擎呼叫 Agent 的單一入口：
+
+- 依 profile 的角色（`population_meta.role_kind`）找到對應的 policy 並呼叫它。
+- 回傳的 `payload` 會多一個 `behavior`，記錄是哪種行為做出的決定。
+- **建立時就檢查**所有角色的行為名稱和參數，設定寫錯會立刻報錯，不會等到模擬跑到一半才失敗。
+
+### 6.1 行為類型
+
+每個角色在人口設定裡用 `behavior` 指定行為、`behavior_params` 指定參數：
+
+| `behavior` | policy | 可用參數 |
+|---|---|---|
+| `participant` | `ParticipantPolicy` | `activity_topics`、`required_activities` |
+| `staff` | `StaffPolicy` | `shift_end_min`、`overload_wait_min`、`break_after_min`、`stations` |
+| `scheduled` | `ScheduledRolePolicy` | `activities`、`assignment`、`arrive_before_min` |
+| `idle` | `NoOpPolicy` | 無，永遠 WAIT |
+
+沒寫 `behavior` 時，`participant` 和 `staff` 角色用同名的行為，其他角色用 `idle`。
+
+**內建角色的行為**
+
+| 角色 | 行為 | 參數 |
+|---|---|---|
+| `participant` | `participant` | — |
+| `staff` | `staff` | — |
+| `speaker` | `scheduled` | `assignment: "round_robin"` |
+| `security` | `staff` | `overload_wait_min: 8`（較早求援） |
+| `volunteer` | `staff` | `break_after_min: 60`（較早休息） |
+| 不認得的角色 | `idle` | — |
+
+### 6.2 只改設定就新增角色
+
+例如新增「引導員」：用工作人員的行為，只守工作坊，等候 5 分鐘就求助：
+
+```python
+cfg = PopulationConfig.preset("conference").with_overrides({
+    "roles": {"usher": {
+        "grouping": "teams",
+        "attributes": {"walking_speed_mps": {"dist": "normal", "mean": 1.4, "sd": 0.1}},
+        "behavior": "staff",
+        "behavior_params": {"stations": ["workshop_A", "workshop_B"], "overload_wait_min": 5},
+    }},
+    "role_aliases": {"引導員": "usher"},
+})
+runtime = AgentRuntime(model, config=cfg)
+```
+
+調整既有角色也一樣，例如讓保全只守 keynote：
+
+```python
+cfg = PopulationConfig.preset("conference").with_overrides(
+    {"roles": {"security": {"behavior_params": {"stations": ["keynote"]}}}})
+```
+
+### 6.3 需要全新行為時
+
+如果既有的四種行為都不適用，才需要寫程式。寫一個有 `decide()` 的 policy，再註冊成新的行為名稱，之後設定裡就能用這個名稱：
+
+```python
+from app.agents.runtime import register_behavior
+
+register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**params))
+```
+
+`factory(model, params, seed)` 會收到活動模型、設定中的 `behavior_params` 和 seed。同名的行為不能重複註冊，除非傳 `replace=True`。
+
+## 7. 與引擎的約定（接上 `WorldEngine` 前必讀）
+
+### 7.1 `AgentState.status`
 
 | 值 | 意義 |
 |---|---|
@@ -332,12 +442,12 @@ StaffPolicy.from_model(model, **kwargs)
 
 `location` 是目前所在的活動 id，`active_goal` 是目前的目標活動（工作人員則是負責的站點）。
 
-### 5.2 引擎要寫入的 `AgentState.beliefs`
+### 7.2 引擎要寫入的 `AgentState.beliefs`
 
 | key | 型別 | 誰用 | 何時更新 |
 |---|---|---|---|
-| `started_activities` | list[str] | 兩者 | 活動實際開始時 |
-| `finished_activities` | list[str] | 兩者 | 活動實際結束時 |
+| `started_activities` | list[str] | 全部 | 活動實際開始時 |
+| `finished_activities` | list[str] | 全部 | 活動實際結束時 |
 | `completed` | list[str] | 參與者 | 此人參加完一個活動時（依完成順序） |
 | `queue_since_min` | float | 參與者 | 開始排隊時 |
 | `rest_until` | float | 兩者 | 執行 REST 時，取 `payload.trace.until_min` |
@@ -349,11 +459,11 @@ StaffPolicy.from_model(model, **kwargs)
 | `group_target` | str | 參與者 | 小組 leader 選定活動後，寫給同組成員 |
 | `dispatched_to` | str | 工作人員 | 收到 DISPATCH 訊息後 |
 
-> **活動實際狀態很重要。** 有 `started_activities` / `finished_activities` 時，兩個 policy 一律以實際狀態為準；沒有時才退回用預定時間推估。活動延遲時，只有提供實際狀態才會判斷正確。
+> **活動實際狀態很重要。** 有 `started_activities` / `finished_activities` 時，所有 policy 一律以實際狀態為準；沒有時才退回用預定時間推估。活動延遲時，只有提供實際狀態才會判斷正確。
 
 `Observation.perceived_waits` 的 key 是活動 id，值是感知到的等候分鐘數。
 
-### 5.3 時段與依賴
+### 7.3 時段與依賴
 
 `agenda.build_slots()` 依「最早可能開始時間」把活動分成時段：
 
@@ -369,18 +479,18 @@ StaffPolicy.from_model(model, **kwargs)
 | 20–50 | keynote |
 | 50–75 | workshop_A、workshop_B（擇一） |
 
-## 6. LLM 連線
+## 8. LLM 連線
 
 `app/llm/adapter.py` 的 `StudentLLMAdapter` 已能呼叫部署在 Modal 上的 Qwen 模型，設定與部署步驟見 [MODAL_LLM.md](MODAL_LLM.md)。
 
 這裡做的一個修正：Modal 對超過約 150 秒的請求（例如 GPU 冷啟動）會回 `303` 轉址，adapter 現在會自動跟隨（`follow_redirects=True`），不然冷啟動時一定會失敗。
 
-目前兩個 policy **都沒有使用 LLM**，全部是規則式決策。
+目前所有 policy **都沒有使用 LLM**，全部是規則式決策。
 
-## 7. 測試
+## 9. 測試
 
 ```powershell
-python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py -q
+python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py tests/test_agent_runtime.py -q
 ```
 
 | 測試檔 | 涵蓋內容 |
@@ -391,15 +501,19 @@ python -m pytest tests/test_population.py tests/test_population_config.py tests/
 | `test_participant_policy.py` | 參與者各種決策情境、可重現、不修改輸入 |
 | `test_staff_policy.py` | 輪值、求助、調度權限、休息、下班 |
 | `test_agent_review_fixes.py` | 活動延遲、遲到與報到、depends_on、時段重疊、中文角色名、組內相關係數、隊長增援、goals |
+| `test_agent_runtime.py` | 依角色分派、講者行為、保全限定站點、只改設定新增角色、行為設定驗證、註冊自訂行為 |
 
-## 8. 已知限制與待辦
+## 10. 已知限制與待辦
 
 - **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`。校準後可以存成新的設定檔，並填上 `calibrated: true` 和 `source`。
-- **行為策略的門檻還寫死在程式裡**：人口參數已經可以設定，但 policy 的門檻（例如等候超過 10 分鐘算過載、完成活動後離開的機率）還是程式裡的常數。
+- **部分行為門檻還寫死在程式裡**：工作人員的過載門檻、休息時間、下班時間，以及講者的到場時間，已經可以用 `behavior_params` 設定；但參與者的決策門檻（例如完成活動後離開的機率、換隊至少要少等幾分鐘）還是程式裡的常數。
+- **講者預設會被分到所有活動**：`scheduled` 行為沒指定 `activities` 時，可分配的是議程中的所有活動，包含報到。實際使用時要記得指定。
+- **超時要由引擎處理**：講者的 `talk_overrun_min` 只是人口特徵，要由引擎據此延後活動的實際結束時間才會有效果。
+- **全新的行為還是要寫程式**：只改設定能組合出的行為，只限於四種內建行為加上參數；完全不同的決策邏輯要寫 policy 再用 `register_behavior()` 註冊。
 - **同一組裡不能混合族群**：族群以小組為單位分配，所以「一位家長帶一個小孩」這種組內不同族群的情況，目前只能用整組同一個族群來近似。
 - **行為策略還不看族群**：policy 讀的是步速、耐心等特徵，不會直接依 `segment` 改變決策規則。
 - **選設定不經過 API**：`AgentTemplate` 沒有欄位可以指定設定，目前要在建立 `PopulationGenerator` 時傳入。若要從 API 或 IR 選設定，需要修改共用 schema 並經全組審查。
 - **goals 沒有自動產生**：policy 會讀 `goals`，但產生器不會填，因為 `AgentTemplate` 沒有活動資訊。需要決定由情境設定還是其他模組指定。
-- **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 5 節實作狀態更新與訊息轉送。
+- **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 7 節實作狀態更新與訊息轉送。
 - **下班不含收場時間**：活動延遲並在預定下班時間之後才結束時，工作人員會在活動結束後立刻離開。
 - 產生亂數的 `_rng` 目前放在 `population.py`，被 `student_participant_policy.py` 共用。之後可以搬到共用工具模組。
