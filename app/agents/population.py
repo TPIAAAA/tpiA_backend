@@ -167,10 +167,11 @@ class PopulationGenerator:
             "behavior_modules": list(template.behavior_modules),
         }
 
-    def _provenance(self, role_spec: RoleSpec) -> dict[str, dict[str, Any]]:
+    def _provenance(self, role_spec: RoleSpec, kind: str | None,
+                    segment: str | None = None) -> dict[str, dict[str, Any]]:
         cfg = self.config
         out: dict[str, dict[str, Any]] = {}
-        for name, spec in role_spec.attributes.items():
+        for name, spec in role_spec.attributes_for(segment).items():
             entry: dict[str, Any] = {"distribution": spec.dist, "params": spec.params(),
                                      "calibrated": cfg.calibrated}
             if spec.clip is not None:
@@ -187,33 +188,52 @@ class PopulationGenerator:
                 entry["source"] = cfg.source
             out[name] = entry
         if role_spec.grouping == "groups":
+            sizes = cfg.group_size_weights_for(kind, segment) if kind else cfg.group_size_weights
             out["group_id"] = {"distribution": "categorical_group_sizes",
-                               "params": {"weights": dict(cfg.group_size_weights)},
+                               "params": {"weights": dict(sizes)},
                                "calibrated": cfg.calibrated}
         elif role_spec.grouping == "teams":
             out["team_id"] = {"distribution": "sequential", "params": {"team_size": cfg.team_size}}
+        if segment is not None:
+            out["segment"] = {
+                "distribution": "categorical",
+                "params": {"weights": role_spec.segment_weights(),
+                           "assigned_by": "group" if role_spec.grouping == "groups" else "individual"},
+                "value": segment,
+                "description": role_spec.segments[segment].description,
+                "calibrated": cfg.calibrated,
+            }
         return out
 
-    def _assign_groups(self, n: int, seed: int, prefix: str, t_index: int) -> list[tuple[int, int]]:
-        """回傳每位 agent 的 (group_index, group_size)。只依 seed、人數與設定決定。"""
+    def _assign_groups(self, n: int, seed: int, prefix: str, t_index: int,
+                       kind: str | None, role_spec: RoleSpec) -> list[tuple[int, int, str | None]]:
+        """回傳每位 agent 的 (group_index, group_size, segment)。只依 seed、人數與設定決定。
+
+        有族群分層時，先為每個小組抽族群（依人數比例校正過的比例），再依該族群的小組人數分布抽人數。
+        沒有分層時不會多抽亂數，結果與沒有族群功能時相同。
+        """
+        cfg = self.config
         rng = _rng(seed, "groups", prefix, t_index)
-        weights = self.config.group_size_weights
-        sizes, w = list(weights), list(weights.values())
-        out: list[tuple[int, int]] = []
+        seg_w = cfg.group_segment_weights(kind) if (kind and role_spec.segments) else None
+        out: list[tuple[int, int, str | None]] = []
         g = 0
         while len(out) < n:
-            size = min(rng.choices(sizes, w)[0], n - len(out))
-            out.extend((g, size) for _ in range(size))
+            segment = rng.choices(list(seg_w), list(seg_w.values()))[0] if seg_w else None
+            weights = cfg.group_size_weights_for(kind, segment) if kind else cfg.group_size_weights
+            size = min(rng.choices(list(weights), list(weights.values()))[0], n - len(out))
+            out.extend((g, size, segment) for _ in range(size))
             g += 1
         return out
 
     def _build(self, template, role_spec: RoleSpec, kind, prefix, ids, seed, t_index) -> list[AgentProfile]:
         cfg = self.config
         meta = self._meta(template, kind, seed, t_index)
-        provenance = self._provenance(role_spec)
+        provenance_cache: dict[str | None, dict] = {}
         grouped = role_spec.grouping == "groups"
         corr = cfg.group_member_corr if grouped else {}
-        groups = self._assign_groups(len(ids), seed, prefix, t_index) if grouped else []
+        groups = (self._assign_groups(len(ids), seed, prefix, t_index, kind, role_spec)
+                  if grouped else [])
+        seg_weights = role_spec.segment_weights()
         group_latent: dict[int, dict[str, float]] = {}
         seen_in_group: dict[int, int] = {}
 
@@ -222,8 +242,9 @@ class PopulationGenerator:
             rng = _rng(seed, "agent", agent_id)
             shared: dict[str, float] = {}
             extra: dict[str, Any] = {}
+            segment: str | None = None
             if grouped:
-                g, g_size = groups[i]
+                g, g_size, segment = groups[i]
                 if g not in group_latent:
                     grng = _rng(seed, "group_latent", prefix, t_index, g)
                     group_latent[g] = {k: grng.gauss(0, 1) for k in corr}
@@ -238,12 +259,20 @@ class PopulationGenerator:
                 extra = {"team_id": f"{prefix}_t{t_index}_{team:02d}",
                          "team_role": "lead" if i % cfg.team_size == 0 else "member"}
 
+            if seg_weights and not grouped:  # 個人層級分層：用獨立亂數，不影響特徵的亂數序列
+                srng = _rng(seed, "segment", agent_id)
+                segment = srng.choices(list(seg_weights), list(seg_weights.values()))[0]
+
             attributes: dict[str, Any] = {}
-            for name, spec in role_spec.attributes.items():
+            for name, spec in role_spec.attributes_for(segment).items():
                 attributes[name] = _sample(spec, rng, cfg.topics, attributes,
                                            shared.get(name), corr.get(name, 0.0))
+            if segment is not None:
+                attributes["segment"] = segment
             attributes.update(extra)
+            if segment not in provenance_cache:
+                provenance_cache[segment] = self._provenance(role_spec, kind, segment)
             attributes["population_meta"] = meta
-            attributes["provenance"] = provenance
+            attributes["provenance"] = provenance_cache[segment]
             profiles.append(AgentProfile(agent_id=agent_id, role=template.role, attributes=attributes))
         return profiles

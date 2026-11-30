@@ -19,7 +19,9 @@ import re
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel, Field, PrivateAttr, ValidationError, field_validator, model_validator,
+)
 
 # 以標準常態 z 為基礎的分布，可以做組內相關
 Z_DISTS = {"normal", "lognormal", "probit"}
@@ -78,26 +80,82 @@ class AttrSpec(BaseModel):
         return {k: v for k, v in self.model_dump().items() if k not in skip and v is not None}
 
 
+def _check_attr_order(attrs: dict[str, AttrSpec], where: str) -> None:
+    """依順序產生，median_by 只能參照前面的 categorical 特徵。"""
+    seen: list[str] = []
+    for name, spec in attrs.items():
+        if spec.median_by:
+            ref = next(iter(spec.median_by))
+            if ref not in seen:
+                raise ValueError(f"{where}：{name} 的 median_by 參照 {ref}，但它不在前面")
+            ref_spec = attrs[ref]
+            if ref_spec.dist != "categorical":
+                raise ValueError(f"{where}：{name} 的 median_by 只能參照 categorical 特徵")
+            if set(ref_spec.weights) - set(spec.median_by[ref]):
+                raise ValueError(f"{where}：{name} 的 median_by 缺少部分 {ref} 類別")
+        seen.append(name)
+
+
+def _mean_size(weights: dict[int, float]) -> float:
+    return sum(k * w for k, w in weights.items()) / sum(weights.values())
+
+
+def _check_size_weights(weights: dict[int, float], where: str) -> None:
+    if not weights or any(k < 1 for k in weights):
+        raise ValueError(f"{where}：group_size_weights 的人數需 ≥ 1")
+    if any(w < 0 for w in weights.values()) or sum(weights.values()) <= 0:
+        raise ValueError(f"{where}：group_size_weights 需為非負且總和 > 0")
+
+
+class SegmentSpec(BaseModel):
+    """角色裡的一個族群，例如參與者中的「學生」「家長」「長者」。"""
+    weight: float = Field(gt=0)        # 此族群佔該角色「人數」的比例（會自動正規化）
+    description: str = ""
+    # 對角色基本特徵的覆蓋（只寫要改的參數）；也可以新增特徵，或設 None 刪除
+    attributes: dict[str, dict[str, Any] | None] = Field(default_factory=dict)
+    group_size_weights: dict[int, float] | None = None  # 此族群的小組人數分布（預設用全域）
+
+
 class RoleSpec(BaseModel):
     """一種角色會產生哪些特徵（依順序產生，median_by 只能參照前面的特徵）。"""
     attributes: dict[str, AttrSpec]
     grouping: Literal["groups", "teams"] | None = None  # groups：結伴小組；teams：依序分隊
+    # 族群分層：grouping="groups" 時以小組為單位分配（同組同族群），否則以個人為單位
+    segments: dict[str, SegmentSpec] | None = None
+
+    _resolved: dict[str, dict[str, AttrSpec]] = PrivateAttr(default_factory=dict)
 
     @model_validator(mode="after")
-    def _check_order(self):
-        seen: list[str] = []
-        for name, spec in self.attributes.items():
-            if spec.median_by:
-                ref = next(iter(spec.median_by))
-                if ref not in seen:
-                    raise ValueError(f"{name} 的 median_by 參照 {ref}，但它不在前面")
-                ref_spec = self.attributes[ref]
-                if ref_spec.dist != "categorical":
-                    raise ValueError(f"{name} 的 median_by 只能參照 categorical 特徵")
-                if set(ref_spec.weights) - set(spec.median_by[ref]):
-                    raise ValueError(f"{name} 的 median_by 缺少部分 {ref} 類別")
-            seen.append(name)
+    def _check(self):
+        _check_attr_order(self.attributes, "attributes")
+        self._resolved = {}
+        if self.segments is not None:
+            if not self.segments:
+                raise ValueError("segments 不可為空；不分層請省略或設為 None")
+            base = {k: v.model_dump() for k, v in self.attributes.items()}
+            for seg_name, seg in self.segments.items():
+                merged = _deep_merge(copy.deepcopy(base), seg.attributes)
+                try:
+                    attrs = {k: AttrSpec.model_validate(v) for k, v in merged.items()}
+                except ValidationError as exc:
+                    raise ValueError(f"族群 {seg_name!r} 的特徵設定不合法：{exc}") from exc
+                _check_attr_order(attrs, f"族群 {seg_name!r}")
+                if seg.group_size_weights is not None:
+                    _check_size_weights(seg.group_size_weights, f"族群 {seg_name!r}")
+                self._resolved[seg_name] = attrs
         return self
+
+    def attributes_for(self, segment: str | None) -> dict[str, AttrSpec]:
+        """某個族群實際使用的特徵設定（基本特徵 + 族群覆蓋）。"""
+        return self._resolved[segment] if segment is not None else self.attributes
+
+    def attribute_sets(self) -> dict[str | None, dict[str, AttrSpec]]:
+        if self.segments is None:
+            return {None: self.attributes}
+        return dict(self._resolved)
+
+    def segment_weights(self) -> dict[str, float]:
+        return {k: s.weight for k, s in (self.segments or {}).items()}
 
 
 class PopulationConfig(BaseModel):
@@ -123,23 +181,32 @@ class PopulationConfig(BaseModel):
         for alias, role in self.role_aliases.items():
             if role not in self.roles:
                 raise ValueError(f"role_aliases[{alias!r}] 指向不存在的角色 {role!r}")
-        if not self.group_size_weights or any(k < 1 for k in self.group_size_weights):
-            raise ValueError("group_size_weights 的人數需 ≥ 1")
-        if any(w < 0 for w in self.group_size_weights.values()) or sum(self.group_size_weights.values()) <= 0:
-            raise ValueError("group_size_weights 需為非負且總和 > 0")
+        _check_size_weights(self.group_size_weights, "全域")
         for attr, corr in self.group_member_corr.items():
             if not 0.0 <= corr <= 1.0:
                 raise ValueError(f"group_member_corr[{attr!r}] 需在 0~1")
             for rname, role in self.roles.items():
                 if role.grouping != "groups":
                     continue
-                spec = role.attributes.get(attr)
-                if spec is None:
-                    raise ValueError(f"group_member_corr 的 {attr!r} 不是角色 {rname!r} 的特徵")
-                if spec.dist not in Z_DISTS:
-                    raise ValueError(f"{attr!r} 是 {spec.dist} 分布，不能設定組內相關"
-                                     f"（只支援 {sorted(Z_DISTS)}）")
+                for seg, attrs in role.attribute_sets().items():
+                    where = f"角色 {rname!r}" + (f" 族群 {seg!r}" if seg else "")
+                    spec = attrs.get(attr)
+                    if spec is None:
+                        raise ValueError(f"group_member_corr 的 {attr!r} 不是{where}的特徵")
+                    if spec.dist not in Z_DISTS:
+                        raise ValueError(f"{where}的 {attr!r} 是 {spec.dist} 分布，不能設定組內相關"
+                                         f"（只支援 {sorted(Z_DISTS)}）")
         return self
+
+    def group_size_weights_for(self, role: str, segment: str | None) -> dict[int, float]:
+        seg = (self.roles[role].segments or {}).get(segment) if segment else None
+        return seg.group_size_weights if seg and seg.group_size_weights else self.group_size_weights
+
+    def group_segment_weights(self, role: str) -> dict[str, float]:
+        """以「小組」抽族群時用的比例：族群人數比例 ÷ 該族群平均小組人數，
+        使抽出來的「人數」比例符合 SegmentSpec.weight。"""
+        return {seg: w / _mean_size(self.group_size_weights_for(role, seg))
+                for seg, w in self.roles[role].segment_weights().items()}
 
     # ------------------------------------------------------------ 取得設定
     @classmethod
@@ -178,7 +245,12 @@ class PopulationConfig(BaseModel):
 
     def fingerprint(self) -> str:
         """設定內容的雜湊，寫進 population_meta 以追蹤用了哪一版參數。"""
-        raw = json.dumps(self.model_dump(mode="json"), sort_keys=True, ensure_ascii=False)
+        data = self.model_dump(mode="json")
+        # 沒有分層的角色不列出 segments，讓加入族群功能前後、同樣內容的設定雜湊不變
+        for role in [*data["roles"].values(), data["generic"]]:
+            if role.get("segments") is None:
+                role.pop("segments", None)
+        raw = json.dumps(data, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
 
@@ -291,4 +363,31 @@ _SENIOR = _derive(_CONFERENCE, {
     }}},
 })
 
-PRESETS: dict[str, dict[str, Any]] = {"conference": _CONFERENCE, "family": _FAMILY, "senior": _SENIOR}
+def _segment_from(preset: dict, weight: float, description: str) -> dict[str, Any]:
+    """把某個 preset 的參與者差異轉成族群設定，讓混合情境和單一族群 preset 的數值一致。"""
+    base_attrs = _CONFERENCE["roles"]["participant"]["attributes"]
+    attrs = preset["roles"]["participant"]["attributes"]
+    diff = {}
+    for name, spec in attrs.items():
+        changed = {k: v for k, v in spec.items() if base_attrs.get(name, {}).get(k) != v}
+        if changed:
+            diff[name] = changed
+    return {"weight": weight, "description": description, "attributes": diff,
+            "group_size_weights": dict(preset["group_size_weights"])}
+
+
+_CAMPUS_OPEN_DAY = _derive(_CONFERENCE, {
+    "name": "campus_open_day",
+    "description": "校園開放日：學生、親子家庭、長者混合（依人數 60% / 30% / 10%）。",
+    "roles": {"participant": {"segments": {
+        "student": {"weight": 0.6, "description": "學生，多單獨或與同學同行",
+                    "group_size_weights": {1: 0.30, 2: 0.35, 3: 0.20, 4: 0.10, 5: 0.05}},
+        "family": _segment_from(_FAMILY, 0.3, "親子家庭"),
+        "senior": _segment_from(_SENIOR, 0.1, "長者"),
+    }}},
+})
+
+PRESETS: dict[str, dict[str, Any]] = {
+    "conference": _CONFERENCE, "family": _FAMILY, "senior": _SENIOR,
+    "campus_open_day": _CAMPUS_OPEN_DAY,
+}

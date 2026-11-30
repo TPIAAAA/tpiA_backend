@@ -141,6 +141,7 @@ gen = PopulationGenerator(config=cfg)
 | `conference`（預設） | 研討會、講座、校園活動 | — |
 | `family` | 親子活動 | 步速 1.10 m/s、耐心中位數 7 分、3–4 人小組最多、組內相關更高 |
 | `senior` | 長者活動 | 步速 0.95 m/s、平均提早 15 分到、較常詢問、多為 1–2 人 |
+| `campus_open_day` | 校園開放日（混合族群） | 參與者分成學生 60%、親子 30%、長者 10%，見 [2.6 族群分層](#26-族群分層) |
 
 **設定的欄位**
 
@@ -149,7 +150,7 @@ gen = PopulationGenerator(config=cfg)
 | `name` / `description` | 設定名稱與說明，名稱會寫進 `population_meta.config` |
 | `calibrated` / `source` | 是否已校準、參數來源；會寫進每個特徵的 `provenance` |
 | `topics` | 主題偏好的類別 |
-| `roles` | 每種角色要產生哪些特徵（`attributes`），以及分組方式 `grouping`：`groups`（結伴小組）、`teams`（依序分隊）或不分組 |
+| `roles` | 每種角色要產生哪些特徵（`attributes`）、分組方式 `grouping`（`groups` 結伴小組、`teams` 依序分隊，或不分組），以及族群分層 `segments`（見 2.6） |
 | `generic` | 不認得的角色用這組特徵 |
 | `role_aliases` | role 的各種寫法 → `roles` 的 key |
 | `group_size_weights` | 小組人數 → 比例 |
@@ -191,6 +192,49 @@ cfg = PopulationConfig.preset("conference").with_overrides({
 注意：新角色只會有人口特徵，還沒有對應的行為策略。
 
 **可重現**：相同的設定 + templates + seed 一定得到相同結果。設定內容改變時，`config_fingerprint` 也會跟著變，可以用它確認兩次模擬用的是不是同一份參數。
+
+### 2.6 族群分層
+
+同一個角色裡可以混合多個族群，每個族群有自己的特徵參數和小組人數分布。在角色底下加 `segments`：
+
+```python
+cfg = PopulationConfig.preset("conference").with_overrides({"roles": {"participant": {"segments": {
+    "student": {"weight": 0.7},                                   # 沿用角色的基本特徵
+    "parent":  {"weight": 0.3, "description": "帶小孩的家長",
+                "attributes": {"walking_speed_mps": {"mean": 1.1}, # 只寫要改的參數
+                               "patience_min": {"median": 7.0}},
+                "group_size_weights": {2: 0.3, 3: 0.4, 4: 0.3}},
+}}}})
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `weight` | 此族群佔該角色**人數**的比例，會自動正規化 |
+| `description` | 族群說明，會寫進 provenance |
+| `attributes` | 對角色基本特徵的覆蓋，只寫要改的參數；也可以新增特徵，或設 `None` 拿掉某個特徵 |
+| `group_size_weights` | 此族群的小組人數分布，沒寫就用全域的 |
+
+**怎麼分配族群**
+
+- **有結伴小組的角色（`grouping: "groups"`，例如參與者）**：以「小組」為單位分配，同一組的人一定屬於同一個族群（例如一家人都是 parent 族群）。
+  - 族群的小組人數可能不同（家庭的小組較大）。如果直接依 `weight` 抽小組，大小組族群的人數會超過設定。所以抽小組時會用 `weight ÷ 該族群平均小組人數`，讓最後的**人數比例**符合 `weight`。
+- **其他角色（例如工作人員）**：以個人為單位分配，分隊方式不受影響。
+
+**產生的資料**
+
+- 每個 profile 多一個 `attributes["segment"]`，值是族群名稱。
+- `provenance` 依族群分別產生，記錄該族群實際使用的參數，另有一筆 `segment`，列出族群比例、分配方式（`group` / `individual`）和說明。
+- `group_member_corr`（組內相關係數）是全角色共用的，不能依族群設定。
+
+**不設定 `segments` 時**，產生的結果和設定雜湊都和沒有族群功能時完全相同。
+
+內建的 `campus_open_day` preset 是一個完整範例。它的 family 和 senior 族群參數直接取自 `family`、`senior` preset，所以兩邊的數值一定一致。用 6000 人實測的結果：
+
+| 族群 | 人數比例 | 步速 (m/s) | 耐心 (分) | 抵達 (分) | 平均小組人數 |
+|---|---|---|---|---|---|
+| student | 59.6% | 1.33 | 11.3 | −5.3 | 2.8 |
+| family | 29.6% | 1.11 | 7.8 | −4.8 | 3.6 |
+| senior | 10.8% | 0.94 | 14.4 | −15.1 | 2.6 |
 
 ## 3. 參與者策略 `ParticipantPolicy`
 
@@ -336,13 +380,14 @@ StaffPolicy.from_model(model, **kwargs)
 ## 7. 測試
 
 ```powershell
-python -m pytest tests/test_population.py tests/test_population_config.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py -q
+python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py -q
 ```
 
 | 測試檔 | 涵蓋內容 |
 |---|---|
 | `test_population.py` | 人數、ID 不重複、可重現、數值範圍、分組 |
 | `test_population_config.py` | preset、JSON 檔、覆蓋設定、自訂角色、設定驗證 |
+| `test_population_segments.py` | 族群人數比例、各族群特徵、同組同族群、個人層級分層、族群設定驗證 |
 | `test_participant_policy.py` | 參與者各種決策情境、可重現、不修改輸入 |
 | `test_staff_policy.py` | 輪值、求助、調度權限、休息、下班 |
 | `test_agent_review_fixes.py` | 活動延遲、遲到與報到、depends_on、時段重疊、中文角色名、組內相關係數、隊長增援、goals |
@@ -351,7 +396,8 @@ python -m pytest tests/test_population.py tests/test_population_config.py tests/
 
 - **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`。校準後可以存成新的設定檔，並填上 `calibrated: true` 和 `source`。
 - **行為策略的門檻還寫死在程式裡**：人口參數已經可以設定，但 policy 的門檻（例如等候超過 10 分鐘算過載、完成活動後離開的機率）還是程式裡的常數。
-- **一個情境只能用一份人口設定**：目前不能在同一場活動裡混合多個族群（例如 70% 學生、30% 家長），之後可以再加入族群分層。
+- **同一組裡不能混合族群**：族群以小組為單位分配，所以「一位家長帶一個小孩」這種組內不同族群的情況，目前只能用整組同一個族群來近似。
+- **行為策略還不看族群**：policy 讀的是步速、耐心等特徵，不會直接依 `segment` 改變決策規則。
 - **選設定不經過 API**：`AgentTemplate` 沒有欄位可以指定設定，目前要在建立 `PopulationGenerator` 時傳入。若要從 API 或 IR 選設定，需要修改共用 schema 並經全組審查。
 - **goals 沒有自動產生**：policy 會讀 `goals`，但產生器不會填，因為 `AgentTemplate` 沒有活動資訊。需要決定由情境設定還是其他模組指定。
 - **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 5 節實作狀態更新與訊息轉送。
