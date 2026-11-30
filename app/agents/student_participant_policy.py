@@ -70,6 +70,18 @@ class _Slot:
         return [a.id for a in self.activities]
 
 
+def build_slots(activities: Iterable[ActivitySpec]) -> list[_Slot]:
+    """依開始時間排序；開始時間相同的活動歸為同一時段（可擇一）。"""
+    slots: list[_Slot] = []
+    for a in sorted(activities, key=lambda a: (a.planned_start_min, a.id)):
+        if slots and slots[-1].start == a.planned_start_min:
+            slots[-1].activities.append(a)
+            slots[-1].end = max(slots[-1].end, a.planned_start_min + a.duration_min)
+        else:
+            slots.append(_Slot(a.planned_start_min, a.planned_start_min + a.duration_min, [a]))
+    return slots
+
+
 class ParticipantPolicy:
     def __init__(
         self,
@@ -78,17 +90,10 @@ class ParticipantPolicy:
         required_activities: Iterable[str] | None = None,
         seed: int = 0,
     ):
-        acts = sorted(activities, key=lambda a: (a.planned_start_min, a.id))
+        acts = list(activities)
         self.seed = seed
         self.topics = {a.id: (activity_topics or {}).get(a.id) or _infer_topic(a.id) for a in acts}
-        self.slots: list[_Slot] = []
-        for a in acts:  # 相同開始時間 → 同一時段，可擇一
-            if self.slots and self.slots[-1].start == a.planned_start_min:
-                slot = self.slots[-1]
-                slot.activities.append(a)
-                slot.end = max(slot.end, a.planned_start_min + a.duration_min)
-            else:
-                self.slots.append(_Slot(a.planned_start_min, a.planned_start_min + a.duration_min, [a]))
+        self.slots = build_slots(acts)
         self.event_start = self.slots[0].start if self.slots else 0.0
         if required_activities is None:  # 預設第一個時段（例如報到）為必要
             required_activities = self.slots[0].ids if self.slots else []
