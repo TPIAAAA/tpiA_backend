@@ -110,7 +110,7 @@ def test_late_arrivals_leave_when_late_checkin_refused():
 def test_mixed_population_reports_by_segment():
     r = Sandbox(_model(participant=200, staff=20), config="campus_open_day", seed=2).run()
     assert r.warnings == []
-    assert set(r.participants["by_segment"]) == {"student", "family", "senior"}
+    assert set(r.participants["by_segment"]) == {"student", "accompanying_children", "mobility_assistance"}
 
 
 def test_invalid_scenario_arguments_rejected():

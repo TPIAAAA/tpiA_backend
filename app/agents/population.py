@@ -5,7 +5,8 @@
 1. 只使用共用的 AgentTemplate / AgentProfile，不新增 API 欄位；
    所有人口特徵放在 AgentProfile.attributes。
 2. 參數可設定：分布、小組人數、組內相關、角色對照都來自 PopulationConfig
-   （見 app/agents/population_config.py）。內建 preset：conference（預設）、family、senior；
+   （見 app/agents/population_config.py）。內建 preset：conference（預設）、accompanying_children、
+   mobility_assistance、campus_open_day；
    也可以讀 JSON 檔，或在 preset 上覆蓋部分值。不同主題的活動不用改程式。
 3. 可重現：所有亂數由 (seed, 用途標籤) 經 SHA-256 推導出獨立的 random.Random，
    不使用 Python 內建 hash()（每次執行會被隨機化）。
@@ -115,7 +116,7 @@ class PopulationGenerator:
         config: PopulationConfig | str = "conference",
     ):
         """
-        config：PopulationConfig、preset 名稱（conference / family / senior）或 JSON 檔路徑。
+        config：PopulationConfig、preset 名稱（例如 conference、campus_open_day）或 JSON 檔路徑。
         topics：覆蓋設定中的主題類別（保留舊參數）。
         """
         cfg = config if isinstance(config, PopulationConfig) else PopulationConfig.load(config)

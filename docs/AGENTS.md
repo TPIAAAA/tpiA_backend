@@ -6,7 +6,7 @@
 |---|---|---|
 | Agent 入口 | [runtime.py](../app/agents/runtime.py) | `AgentRuntime`：依角色把 `decide()` 分派給對應的 policy，引擎只要呼叫它 |
 | 人口產生器 | [population.py](../app/agents/population.py) | 依 `AgentTemplate` 產生可重現的 `AgentProfile` |
-| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、族群、角色與其行為；內建 conference / family / senior / campus_open_day |
+| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、族群、角色與其行為；內建 conference / accompanying_children / mobility_assistance / campus_open_day |
 | 參與者策略 | [student_participant_policy.py](../app/agents/student_participant_policy.py) | 參與者每個時間點要做什麼（FSM + utility） |
 | 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員、保全、志工的 SOP、求助與調度 |
 | 排程型角色策略 | [scheduled_policy.py](../app/agents/scheduled_policy.py) | 講者、表演者：提早到場、上場、結束後離開 |
@@ -132,7 +132,7 @@ from app.agents.population import PopulationGenerator
 from app.agents.population_config import PopulationConfig
 
 # 1. 內建 preset
-gen = PopulationGenerator(config="family")
+gen = PopulationGenerator(config="campus_open_day")
 
 # 2. JSON 檔（可先從 preset 匯出再修改）
 PopulationConfig.preset("conference").to_file("configs/my_event.json")
@@ -151,9 +151,11 @@ gen = PopulationGenerator(config=cfg)
 | preset | 適用情境 | 和 conference 的主要差異 |
 |---|---|---|
 | `conference`（預設） | 研討會、講座、校園活動 | — |
-| `family` | 親子活動 | 步速 1.10 m/s、耐心中位數 7 分、3–4 人小組最多、組內相關更高 |
-| `senior` | 長者活動 | 步速 0.95 m/s、平均提早 15 分到、較常詢問、多為 1–2 人 |
-| `campus_open_day` | 校園開放日（混合族群） | 參與者分成學生 60%、親子 30%、長者 10%，見 [2.6 族群分層](#26-族群分層) |
+| `accompanying_children` | 帶小孩同行 | 步速 1.10 m/s（配合小孩或推嬰兒車）、3–4 人一組最多、同行者的步速與抵達時間更一致 |
+| `mobility_assistance` | 需要行動協助 | 步速 0.80 m/s（使用助行器、輪椅或行動較不便）、多半有一位同行者 |
+| `campus_open_day` | 校園開放日（混合族群） | 參與者分成學生 60%、帶小孩同行 30%、需要行動協助 10%，見 [2.6 族群分層](#26-族群分層) |
+
+> **依需求建模，不依身分。** 依 [研究界線](RESEARCH_GUARDRAILS.md) 第 3 條，preset 和族群用「需求」命名（帶小孩同行、需要行動協助），只調整可及性與情境需求，例如步速、同行人數、是否一起行動；**不會**依年齡、性別、障礙等身分去假設耐心、發問傾向、守不守時或參與意願。任何年齡的人都可能有這些需求。新增 preset 或族群時請遵守同樣原則，`test_population_config.py` 有一個測試會檢查內建的需求型 preset 沒有改變這些個性特徵。
 
 **設定的欄位**
 
@@ -228,13 +230,15 @@ cfg = PopulationConfig.preset("conference").with_overrides({"roles": {"participa
 
 **不設定 `segments` 時**，產生的結果和設定雜湊都和沒有族群功能時完全相同。
 
-內建的 `campus_open_day` preset 是一個完整範例。它的 family 和 senior 族群參數直接取自 `family`、`senior` preset，所以兩邊的數值一定一致。用 6000 人實測的結果：
+內建的 `campus_open_day` preset 是一個完整範例。它的 accompanying_children 和 mobility_assistance 族群參數直接取自同名的 preset，所以兩邊的數值一定一致。用 6000 人實測的結果：
 
 | 族群 | 人數比例 | 步速 (m/s) | 耐心 (分) | 抵達 (分) | 平均小組人數 |
 |---|---|---|---|---|---|
-| student | 59.6% | 1.33 | 11.3 | −5.3 | 2.8 |
-| family | 29.6% | 1.11 | 7.8 | −4.8 | 3.6 |
-| senior | 10.8% | 0.94 | 14.4 | −15.1 | 2.6 |
+| student | 60.1% | 1.33 | 11.3 | −5.3 | 2.8 |
+| accompanying_children | 28.8% | 1.11 | 11.4 | −4.9 | 3.6 |
+| mobility_assistance | 11.0% | 0.78 | 11.5 | −4.8 | 2.1 |
+
+三個族群的耐心和抵達時間都相同（差異只是抽樣誤差），因為需求型族群只調整步速與同行人數。
 
 ## 3. 參與者策略 `ParticipantPolicy`
 
