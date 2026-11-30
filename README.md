@@ -1,6 +1,6 @@
 # Plan2Sim Backend — MySQL / FastAPI / Agent Simulation
 
-> 獨立後端 Repository。由導師建立共用 API、模擬核心與合約；學生自行研究 Agent Decision、LLM-to-IR、風險演算法。**這是起始框架，不是已完成的模擬產品。**
+> Plan2Sim 後端開發框架，提供 FastAPI、事件模擬、共用資料合約與非同步實驗 API。WorldEngine、ActionValidator 和成對 Scenario 工具已有可執行的基礎功能；文件解析、Agent 行為、風險分析及最佳化仍在開發中。
 
 ## 技術堆疊
 
@@ -36,6 +36,31 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/api/v1/simulations/dem
 ### 非同步實驗
 
 先從 `/api/v1/models/demo` 取得模型，再呼叫 `POST /api/v1/experiments`，後端以 Celery 建立 Job，結果由 `GET /api/v1/experiments/{id}` 查詢。完整請求格式見 `/docs`。
+
+### WorldEngine 與 Agent 行動驗證
+
+WorldEngine 使用確定性事件佇列執行活動，依照活動依賴與資源容量排程，並輸出開始／完成事件、延遲與總工期。相同 IR 和 seed 會產生相同結果；目前引擎不抽樣 Agent 行為。
+
+Agent 只能提出 `ActionProposal`，不得直接修改世界狀態。`ActionValidator` 可檢查 Agent 身分、目的地可達性、活動前提與指定資源是否可用：
+
+```python
+from app.contracts.schemas import ActionProposal, ActionType, AgentState
+from app.simulation.action_validator import ActionValidationContext, ActionValidator
+
+action = ActionProposal(
+    agent_id="participant-1",
+    action_type=ActionType.ATTEND,
+    payload={"activity_id": "keynote", "resource_id": "main_hall"},
+)
+state = AgentState(agent_id="participant-1")
+context = ActionValidationContext(
+    available_resources=frozenset({"main_hall"}),
+    task_preconditions={"keynote": True},
+)
+is_valid = ActionValidator().validate(action, state, context)
+```
+
+`MOVE` 行動需在 context 提供 `accessible_destinations`；`JOIN`／`ATTEND` 需提供活動的 `task_preconditions`。缺少必要的世界資訊時，驗證會拒絕該行動。
 
 ## 2. FastAPI 在本機執行、MySQL 由 Docker 提供
 
@@ -78,7 +103,7 @@ SQLite 只用於快速單元測試，**不是正式／開發資料庫**。GitHub
 
 ### 成對 Scenario 比較
 
-Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。相同 seed 可用於成對比較；目前 WorldEngine 是確定性的，不會自行抽樣隨機 Agent 行為。
+Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。執行結果包含活動排程、資源容量、資源忙碌時間和尖峰同時使用量。容量變更必須讓每項資源容量至少為 1。`injected_events` 欄位目前保留供後續擴充，尚未套用到模擬中。
 
 ```python
 from app.experiments.scenarios import Scenario, ScenarioGenerator, ScenarioRunner
@@ -89,13 +114,11 @@ scenarios = ScenarioGenerator().generate(baseline)
 results = ScenarioRunner().run(demo_model(), scenarios)
 
 for result in results:
-    print(
-        result.scenario.name,
-        result.simulation.makespan_min,
-        result.resource_capacity,
-        result.resource_busy_min,
-        result.resource_peak_concurrency,
-    )
+    print(f"情境：{result.scenario.name}")
+    print(f"總工期：{result.simulation.makespan_min} 分鐘")
+    print(f"資源容量：{result.resource_capacity}")
+    print(f"資源忙碌時間：{result.resource_busy_min}")
+    print(f"資源尖峰使用量：{result.resource_peak_concurrency}")
 ```
 
 ## 5. Repository 內容
@@ -103,16 +126,16 @@ for result in results:
 ```text
 plan2sim-backend/
 ├── app/
-│   ├── agents/           # Agent Protocol、Policy TODO
+│   ├── agents/           # Agent Protocol；Participant／Staff Policy 尚待實作
 │   ├── api/              # API routes
 │   ├── compiler/         # EventSim-IR compiler TODO
 │   ├── contracts/        # 共用 IR / Observation / Action
 │   ├── documents/        # 文件解析 TODO
-│   ├── experiments/      # Scenario TODO
+│   ├── experiments/      # 成對 Scenario 產生、執行與資源指標
 │   ├── llm/              # LLM Adapter TODO
 │   ├── optimization/     # 最佳化 TODO
 │   ├── risks/            # 風險分析 TODO
-│   ├── simulation/       # 最小 heapq world engine
+│   ├── simulation/       # 確定性 heapq WorldEngine、ActionValidator
 │   └── workers/          # Celery
 ├── tests/
 ├── docs/
@@ -125,9 +148,9 @@ plan2sim-backend/
 
 前端請使用獨立的 `plan2sim-frontend` repo，設定 `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`。後端預設 `CORS_ORIGINS=http://localhost:3000`。前端只透過版本化 API 存取資料；**不連 MySQL / Redis**。後端 API 規格以 `/openapi.json` 為準。跨 repo breaking change 要先溝通，詳見 [`docs/CONTRACTS.md`](docs/CONTRACTS.md)。
 
-## 7. 教學範例限制
+## 7. 目前範圍與限制
 
-Demo 只有資源容量、事件與活動依賴；尚不代表真的生成 200 位具真實行為的參與者。Agent、文檔轉換、風險、最佳化等演算法為學生研究範圍。
+Demo 會模擬活動時間、活動依賴和資源容量，不會真的生成 200 位具真實行為的參與者。`ParticipantPolicy`、`StaffPolicy`、文件解析與 IR 編譯、風險分析、最佳化仍待開發。前端屬於獨立 repo；digiRunner Proxy 需依 [`docs/DIGIRUNNER.md`](docs/DIGIRUNNER.md) 手動設定並實測，Docker Compose 不會自動註冊路由。
 
 ## 8. 建立獨立 GitHub Repository
 
@@ -141,5 +164,3 @@ git commit -m "Initialize Plan2Sim backend with MySQL"
 ```
 
 **不要把 `.env`、本機資料庫或密碼加入 Git。** 資料庫 migration 與正式權限機制仍是後續開發任務。
-
-Hi
