@@ -1,12 +1,16 @@
-"""最小教學用 DES 引擎：排程、依賴、容量。沒有模擬個人 Agent 行為。"""
+"""Deterministic discrete-event engine for scheduled activities and resources."""
+
 from dataclasses import dataclass, field
 import heapq
 import itertools
-from app.contracts.schemas import EventSimIR, EventLog, SimulationResult
+
+from app.contracts.schemas import EventLog, EventSimIR, SimulationResult
 
 
 @dataclass(order=True)
 class ScheduledEvent:
+    """An event ordered by simulation time, then by insertion order."""
+
     at: float
     order: int
     kind: str = field(compare=False)
@@ -14,36 +18,46 @@ class ScheduledEvent:
 
 
 class WorldEngine:
+    """Run an EventSimIR while enforcing dependencies and resource capacity."""
+
     def run(self, ir: EventSimIR, seed: int = 42) -> SimulationResult:
-        """固定模型必有固定順序；seed 保留給學生增加隨機行為。"""
+        """Run to completion, using IR order to break simultaneous-ready ties.
+
+        The seed is recorded for reproducibility and future stochastic policies;
+        this scheduling engine itself does not use randomness.
+        """
         self.ir = ir
         self.time = 0.0
         self.sequence = itertools.count()
         self.events: list[ScheduledEvent] = []
         self.logs: list[EventLog] = []
-        self.status = {a.id: "PENDING" for a in ir.activities}
-        self.activity_by_id = {a.id: a for a in ir.activities}
-        self.capacity = {r.id: r.capacity for r in ir.resources}
-        self.used = {r.id: 0 for r in ir.resources}
+        self.status = {activity.id: "PENDING" for activity in ir.activities}
+        self.activity_by_id = {activity.id: activity for activity in ir.activities}
+        self.capacity = {resource.id: resource.capacity for resource in ir.resources}
+        self.used = {resource_id: 0 for resource_id in self.capacity}
         self.started_at: dict[str, float] = {}
         self.finished_at: dict[str, float] = {}
-        for a in ir.activities:
-            self.schedule(a.planned_start_min, "READY", a.id)
+
+        for activity in ir.activities:
+            self.schedule(activity.planned_start_min, "READY", activity.id)
+
         while self.events:
             event = heapq.heappop(self.events)
             self.time = event.at
             if event.kind == "READY":
                 self._try_start_ready()
             elif event.kind == "DONE":
-                a = self.activity_by_id[event.activity_id]
-                self.status[a.id] = "DONE"
-                self.finished_at[a.id] = self.time
-                if a.resource_id:
-                    self.used[a.resource_id] -= 1
-                self._log("ACTIVITY_FINISHED", a.id, a.resource_id)
-                self._try_start_ready()
+                self._finish(event.activity_id)
+            else:
+                raise ValueError(f"Unknown scheduled event kind: {event.kind}")
+
         if len(self.finished_at) != len(ir.activities):
-            raise RuntimeError("尚有未完成活動，請檢查模型是否可執行")
+            pending = [activity_id for activity_id, state in self.status.items() if state != "DONE"]
+            raise RuntimeError(
+                "Simulation could not complete all activities; "
+                f"check dependencies and resource scheduling. Pending: {pending}"
+            )
+
         return SimulationResult(
             model_name=ir.name,
             seed=seed,
@@ -51,31 +65,56 @@ class WorldEngine:
             total_activities=len(ir.activities),
             makespan_min=max(self.finished_at.values(), default=0.0),
             events=self.logs,
-            delays_min={a.id: round(self.started_at[a.id] - a.planned_start_min, 3) for a in ir.activities},
+            delays_min={
+                activity.id: round(self.started_at[activity.id] - activity.planned_start_min, 3)
+                for activity in ir.activities
+            },
         )
 
-    def schedule(self, at: float, kind: str, activity_id: str):
+    def schedule(self, at: float, kind: str, activity_id: str) -> None:
+        """Add an event to the priority queue; events cannot be scheduled in the past."""
         if at < self.time:
-            raise ValueError("事件不能排到過去")
+            raise ValueError("Cannot schedule an event in the past")
         heapq.heappush(self.events, ScheduledEvent(at, next(self.sequence), kind, activity_id))
 
-    def _try_start_ready(self):
-        # 同時競爭資源者依 IR 順序服務；留給學生增加公平排程與策略。
-        for a in self.ir.activities:
-            if self.status[a.id] != "PENDING" or a.planned_start_min > self.time:
+    def _try_start_ready(self) -> None:
+        # Iterating in IR order makes resource allocation deterministic.
+        for activity in self.ir.activities:
+            if self.status[activity.id] != "PENDING" or activity.planned_start_min > self.time:
                 continue
-            if any(self.status[d] != "DONE" for d in a.depends_on):
+            if any(self.status[dependency] != "DONE" for dependency in activity.depends_on):
                 continue
-            if a.resource_id and self.used[a.resource_id] >= self.capacity[a.resource_id]:
+            if activity.resource_id and self.used[activity.resource_id] >= self.capacity[activity.resource_id]:
                 continue
-            if a.resource_id:
-                self.used[a.resource_id] += 1
-            self.status[a.id] = "RUNNING"
-            self.started_at[a.id] = self.time
-            self._log("ACTIVITY_STARTED", a.id, a.resource_id)
-            self.schedule(self.time + a.duration_min, "DONE", a.id)
 
-    def _log(self, event_type: str, activity_id: str, resource_id: str | None):
-        self.logs.append(EventLog(sequence=len(self.logs), sim_time_min=self.time,
-                                  event_type=event_type, activity_id=activity_id,
-                                  resource_id=resource_id))
+            if activity.resource_id:
+                self.used[activity.resource_id] += 1
+            self.status[activity.id] = "RUNNING"
+            self.started_at[activity.id] = self.time
+            self._log("ACTIVITY_STARTED", activity.id, activity.resource_id)
+            self.schedule(self.time + activity.duration_min, "DONE", activity.id)
+
+    def _finish(self, activity_id: str) -> None:
+        activity = self.activity_by_id[activity_id]
+        if self.status[activity_id] != "RUNNING":
+            raise RuntimeError(
+                f"Cannot finish activity {activity_id} in state {self.status[activity_id]}"
+            )
+        self.status[activity_id] = "DONE"
+        self.finished_at[activity_id] = self.time
+        if activity.resource_id:
+            self.used[activity.resource_id] -= 1
+        self._log("ACTIVITY_FINISHED", activity.id, activity.resource_id)
+        # A newly freed resource or completed dependency may unblock activities.
+        self._try_start_ready()
+
+    def _log(self, event_type: str, activity_id: str, resource_id: str | None) -> None:
+        self.logs.append(
+            EventLog(
+                sequence=len(self.logs),
+                sim_time_min=self.time,
+                event_type=event_type,
+                activity_id=activity_id,
+                resource_id=resource_id,
+            )
+        )
