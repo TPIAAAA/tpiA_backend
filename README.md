@@ -76,6 +76,28 @@ DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 
 SQLite 只用於快速單元測試，**不是正式／開發資料庫**。GitHub Actions 另設 `mysql-integration` job，以 MySQL 8.4 執行測試。`.github/workflows/ci.yml` 說明實際測試環境。
 
+### 成對 Scenario 比較
+
+Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。相同 seed 可用於成對比較；目前 WorldEngine 是確定性的，不會自行抽樣隨機 Agent 行為。
+
+```python
+from app.experiments.scenarios import Scenario, ScenarioGenerator, ScenarioRunner
+from app.simulation.examples import demo_model
+
+baseline = Scenario(name="demo", seed=42)
+scenarios = ScenarioGenerator().generate(baseline)
+results = ScenarioRunner().run(demo_model(), scenarios)
+
+for result in results:
+    print(
+        result.scenario.name,
+        result.simulation.makespan_min,
+        result.resource_capacity,
+        result.resource_busy_min,
+        result.resource_peak_concurrency,
+    )
+```
+
 ## 5. Repository 內容
 
 ```text

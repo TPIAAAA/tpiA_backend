@@ -33,6 +33,38 @@ def test_resource_capacity_one_serializes_events():
     assert result.makespan_min == 8
 
 
+def test_two_resource_types_run_in_parallel_and_respect_dependencies():
+    ir = EventSimIR.model_validate({
+        "name": "two-resources-and-dependency",
+        "resources": [
+            {"id": "room", "capacity": 1},
+            {"id": "equipment", "capacity": 1},
+        ],
+        "activities": [
+            {"id": "prepare-room", "planned_start_min": 0, "duration_min": 5,
+             "resource_id": "room"},
+            {"id": "prepare-equipment", "planned_start_min": 0, "duration_min": 3,
+             "resource_id": "equipment"},
+            {"id": "session", "planned_start_min": 0, "duration_min": 4,
+             "resource_id": "room", "depends_on": ["prepare-room"]},
+        ],
+    })
+
+    result = WorldEngine().run(ir, seed=23)
+    starts = {
+        event.activity_id: event.sim_time_min
+        for event in result.events
+        if event.event_type == "ACTIVITY_STARTED"
+    }
+
+    assert starts == {
+        "prepare-room": 0,
+        "prepare-equipment": 0,
+        "session": 5,
+    }
+    assert result.makespan_min == 9
+
+
 def test_invalid_ir_rejected():
     with pytest.raises(ValidationError):
         EventSimIR.model_validate({"name": "bad", "activities": [
