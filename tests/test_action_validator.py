@@ -17,7 +17,7 @@ def test_move_requires_accessible_destination():
     state = AgentState(agent_id="agent-1")
     action = ActionProposal(
         agent_id="agent-1", action_type=ActionType.MOVE,
-        payload={"destination": "hall"},
+        payload={"target": "hall"},
     )
 
     assert not validator.validate(action, state)
@@ -33,10 +33,10 @@ def test_move_requires_accessible_destination():
 
 def test_task_action_requires_true_precondition():
     validator = ActionValidator()
-    state = AgentState(agent_id="agent-1")
+    state = AgentState(agent_id="agent-1", location="keynote")
     action = ActionProposal(
         agent_id="agent-1", action_type=ActionType.ATTEND,
-        payload={"activity_id": "keynote"},
+        payload={"target": "keynote"},
     )
 
     assert not validator.validate(action, state)
@@ -52,10 +52,10 @@ def test_task_action_requires_true_precondition():
 
 def test_resource_use_requires_current_availability():
     validator = ActionValidator()
-    state = AgentState(agent_id="agent-1")
+    state = AgentState(agent_id="agent-1", location="workshop")
     action = ActionProposal(
         agent_id="agent-1", action_type=ActionType.JOIN,
-        payload={"activity_id": "workshop", "resource_id": "room-a"},
+        payload={"target": "workshop", "resource_id": "room-a"},
     )
 
     assert not validator.validate(
@@ -76,3 +76,18 @@ def test_resource_use_requires_current_availability():
             available_resources=frozenset({"room-b"}),
         ),
     )
+
+
+def test_task_action_requires_being_at_the_target():
+    action = ActionProposal(agent_id="agent-1", action_type=ActionType.JOIN, payload={"target": "keynote"})
+    context = ActionValidationContext(task_preconditions={"keynote": True})
+    assert not ActionValidator().validate(action, AgentState(agent_id="agent-1", location="lobby"), context)
+
+
+def test_agent_that_left_may_only_wait():
+    state = AgentState(agent_id="agent-1", status="LEFT")
+    context = ActionValidationContext(accessible_destinations=frozenset({"hall"}))
+    move = ActionProposal(agent_id="agent-1", action_type=ActionType.MOVE, payload={"target": "hall"})
+    assert not ActionValidator().validate(move, state, context)
+    wait = ActionProposal(agent_id="agent-1", action_type=ActionType.WAIT)
+    assert ActionValidator().validate(wait, state, context)

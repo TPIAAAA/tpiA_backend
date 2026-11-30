@@ -13,3 +13,11 @@
 - ADR-004：digiRunner 為 API Gateway，不是 World Engine；API 需依選定版本手動註冊。
 - ADR-005：教學 Demo 暫採 heapq 事件時鐘；學生可透過 adapter 評估 SimPy，但須維持契約相容。
 - ADR-006：跨 repo 合約由後端 FastAPI OpenAPI 作為 Source of Truth；任何破壞式修改需協調前端。
+- ADR-007（提案，2026-11-30，待 B、C 審查）：`ActionProposal.payload` 統一用 `target` 表示行動對象的活動 id。
+  - 背景：policy 送 `target`，ActionValidator 讀 `destination`／`activity_id`，兩邊測試各自通過，但所有 `MOVE`／`JOIN`／`ATTEND` 都被拒絕。
+  - 取捨：選 `target` 是因為三個 policy 與 `docs/AGENTS.md` 已使用，只需改驗證器；不同時支援兩套欄位，避免意義不一致。
+  - 影響：`app/simulation/action_validator.py` 與其測試；共用 Pydantic schema、API 端點不變。驗證器另要求已離場者只能 `WAIT`、`JOIN`／`ATTEND` 必須在現場。
+  - 回退：還原 `action_validator.py` 與測試。
+- ADR-008（提案，2026-11-30，待 B、C 審查）：Agent 第一版以 `app/simulation/agent_world.py` 疊在 `WorldEngine` 之上，單向（Agent 跟著活動走，不影響活動時間）。
+  - 取捨：不改 `WorldEngine`、`SimulationResult` 與 API；雙向影響、每人容量、服務時間、空間需擴充 `EventSimIR`，留待另一份 ADR。
+  - 回退：移除該檔案，不影響既有模擬。

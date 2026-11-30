@@ -32,32 +32,38 @@ class ActionValidator:
     ) -> bool:
         """Return whether ``action`` is valid for ``state`` and known world facts.
 
-        WAIT, ASK, REST, and LEAVE need no world lookup in the current action
-        contract. MOVE and task actions fail closed when their required world
-        facts are unavailable.
+        ``payload["target"]`` is the activity ID the action refers to (see
+        docs/CONTRACTS.md). WAIT, ASK, REST, and LEAVE need no world lookup in
+        the current action contract. MOVE and task actions fail closed when
+        their required world facts are unavailable. An agent that has LEFT may
+        only WAIT, and task actions require the agent to be at the target.
         """
         if action.agent_id != state.agent_id:
+            return False
+        if state.status == "LEFT" and action.action_type != ActionType.WAIT:
             return False
 
         payload = action.payload
         context = context or ActionValidationContext()
 
         if action.action_type == ActionType.MOVE:
-            destination = payload.get("destination")
-            if not isinstance(destination, str) or not destination.strip():
+            target = payload.get("target")
+            if not isinstance(target, str) or not target.strip():
                 return False
             if context.accessible_destinations is None:
                 return False
-            if destination not in context.accessible_destinations:
+            if target not in context.accessible_destinations:
                 return False
 
         if action.action_type in self._TASK_ACTIONS:
-            activity_id = payload.get("activity_id")
-            if not isinstance(activity_id, str) or not activity_id.strip():
+            target = payload.get("target")
+            if not isinstance(target, str) or not target.strip():
+                return False
+            if state.location != target:
                 return False
             if context.task_preconditions is None:
                 return False
-            if context.task_preconditions.get(activity_id) is not True:
+            if context.task_preconditions.get(target) is not True:
                 return False
 
         # Any action that explicitly reserves or uses a resource must be

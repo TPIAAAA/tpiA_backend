@@ -409,6 +409,15 @@ python -m app.experiments.study --model my_ir.json --out report.json \
 - 風險的因果鏈只是候選，反事實結果僅在本模型與假設下成立。
 - 尚未包含 Agent 行為；注入事件整場有效，不支援中途變動。
 
+### Agent 世界（第一版）
+
+```bash
+python -m app.simulation.agent_world --seed 42
+python -m app.simulation.agent_world --model my_ir.json --seed 42   # 模型必須有 agents
+```
+
+先跑 `WorldEngine` 得到活動實際時間，Agent 再逐分鐘觀察、決策、驗證、執行。Agent 不影響活動時間，也沒有人龍與空間（見 ADR-008）。
+
 CI 包含：
 
 1. SQLite／Celery eager 的 unit test job。

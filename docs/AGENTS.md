@@ -12,7 +12,7 @@
 | 排程型角色策略 | [scheduled_policy.py](../app/agents/scheduled_policy.py) | 講者、表演者：提早到場、上場、結束後離開 |
 | 共用議程工具 | [agenda.py](../app/agents/agenda.py) | 時段分組、依賴排序、活動實際狀態判斷 |
 
-> ⚠️ **目前還沒接進 `WorldEngine`。** 這些模組都能獨立使用和測試，但引擎還不會呼叫 policy，也還不會更新 `AgentState`。接上之前要先照第 7 節的約定實作狀態更新。
+> **第一版已接上：** `app/simulation/agent_world.py` 依第 7 節更新 `AgentState`（單向：Agent 不影響活動時間；沒有人龍、空間與 DISPATCH，見 ADR-008）。`/api/v1` 的模擬端點仍只跑活動，不含 Agent。
 
 共用 schema（`app/contracts/schemas.py`）**沒有修改**，所有新資料都放在既有欄位裡：`AgentProfile.attributes`、`AgentState.beliefs`、`ActionProposal.payload`。
 
@@ -514,6 +514,6 @@ python -m pytest tests/test_population.py tests/test_population_config.py tests/
 - **行為策略還不看族群**：policy 讀的是步速、耐心等特徵，不會直接依 `segment` 改變決策規則。
 - **選設定不經過 API**：`AgentTemplate` 沒有欄位可以指定設定，目前要在建立 `PopulationGenerator` 時傳入。若要從 API 或 IR 選設定，需要修改共用 schema 並經全組審查。
 - **goals 沒有自動產生**：policy 會讀 `goals`，但產生器不會填，因為 `AgentTemplate` 沒有活動資訊。需要決定由情境設定還是其他模組指定。
-- **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 7 節實作狀態更新與訊息轉送。
+- **只接上第一版引擎**：`agent_world.py` 已實作狀態更新，但沒有訊息轉送（DISPATCH）、補報到、每人容量與空間。
 - **下班不含收場時間**：活動延遲並在預定下班時間之後才結束時，工作人員會在活動結束後立刻離開。
 - 產生亂數的 `_rng` 目前放在 `population.py`，被 `student_participant_policy.py` 共用。之後可以搬到共用工具模組。
