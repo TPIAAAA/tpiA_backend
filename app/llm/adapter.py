@@ -10,7 +10,8 @@ import httpx
 
 
 class StructuredLLM(Protocol):
-    def generate_json(self, purpose: str, context: dict, schema_name: str) -> dict:
+    def generate_json(self, purpose: str, context: dict, schema_name: str,
+                      schema: dict | None = None) -> dict:
         """回傳受驗證的 JSON，不可直接修改世界狀態。"""
         ...
 
@@ -33,7 +34,9 @@ class StudentLLMAdapter:
         # Modal cold start 需要排隊等 GPU、載入模型，至少要 600 秒
         self.timeout = timeout or float(os.environ.get("LLM_TIMEOUT_SECONDS", "600"))
 
-    def generate_json(self, purpose: str, context: dict, schema_name: str) -> dict:
+    def generate_json(self, purpose: str, context: dict, schema_name: str,
+                      schema: dict | None = None) -> dict:
+        """schema 為 JSON Schema；有給時由伺服器約束輸出格式，呼叫端仍應再驗證一次。"""
         # TODO(A/C/E): prompt version, schema validation, cost, replay logging
         if not self.base_url or not self.api_key:
             raise LLMError("未設定 LLM_BASE_URL / LLM_API_KEY")
@@ -48,6 +51,12 @@ class StudentLLMAdapter:
             },
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ]
+        response_format: dict = {"type": "json_object"}
+        if schema is not None:
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {"name": schema_name, "schema": schema, "strict": True},
+            }
         try:
             resp = httpx.post(
                 f"{self.base_url}/chat/completions",
@@ -55,7 +64,7 @@ class StudentLLMAdapter:
                 json={
                     "model": self.model,
                     "messages": messages,
-                    "response_format": {"type": "json_object"},
+                    "response_format": response_format,
                     "temperature": 0.2,
                 },
                 timeout=self.timeout,
