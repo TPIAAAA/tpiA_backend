@@ -82,13 +82,13 @@ def test_dispatch_message_overrides_rotation():
 
 
 def test_break_only_when_calm():
-    p = _policy(break_after_min=30)
+    p = _policy(break_after_min=25)
     st = _state(location="keynote", status="ATTENDING", beliefs={"on_duty_since_min": 0})
-    assert p.decide(_staff(), st, _obs(40, keynote=0)).action_type == ActionType.REST
-    assert p.decide(_staff(), st, _obs(40, keynote=5)).action_type == ActionType.ATTEND
+    assert p.decide(_staff(), st, _obs(30, keynote=0)).action_type == ActionType.REST
+    assert p.decide(_staff(), st, _obs(30, keynote=5)).action_type == ActionType.ATTEND
     rested = _state(location="keynote", status="ATTENDING",
                     beliefs={"on_duty_since_min": 0, "rests_taken": 1})
-    assert p.decide(_staff(), rested, _obs(40, keynote=0)).action_type == ActionType.ATTEND
+    assert p.decide(_staff(), rested, _obs(30, keynote=0)).action_type == ActionType.ATTEND
     on_break = _state(location="keynote", status="RESTING", beliefs={"rest_until": 55})
     assert p.decide(_staff(), on_break, _obs(45)).action_type == ActionType.REST
 
