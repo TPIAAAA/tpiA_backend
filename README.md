@@ -2,7 +2,9 @@
 
 > **目前狀態：研究／教學起始框架，不是已完成的 Plan2Sim 產品。**
 >
-> 本 repository 已打通最小的 API、資料庫、同步／非同步模擬與 CI 骨架；文件理解、模型編譯、真實 Agent 行為、情境實驗、風險分析、最佳化及決策報告仍待實作。
+> 本 repository 已打通 API、資料庫、同步／非同步模擬與 CI 骨架，並有第一版的文件理解、模型編譯、Agent 行為、情境實驗、風險分析與最佳化。各模組都未經實測資料校準，前端整合與決策報告仍待實作。
+>
+> 本文件描述 **`Annie` 分支**的現況（已合併 Helen、JennieTien 分支的部分成果）。逐項改動見 [`docs/ANNIE_CHANGES.txt`](docs/ANNIE_CHANGES.txt)。
 
 產品需求與長期設計以 [Plan2Sim 系統設計文件](https://docs.google.com/document/d/1-bWjf-o2V5uw3KFQVQRwwzUFUH72w_IFCWD_FKGQ6bg/edit) 為基礎。本 README 以 **repository 目前實際程式碼** 為準，將目標設計和已完成能力分開描述。
 
@@ -19,7 +21,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - Scenario、Monte Carlo、敏感度、風險與改善方案驗證。
 - digiRunner API Gateway、權限、觀測、非同步工作與決策報告。
 
-目前 repository 只完成上述目標的第一層技術骨架。請勿把 demo 結果視為真實活動預測，也不要把尚未校準的模擬頻率解讀為真實世界發生機率。
+目前各模組只到第一版，多數尚未接上 API 與前端。請勿把 demo 結果視為真實活動預測，也不要把尚未校準的模擬頻率解讀為真實世界發生機率。
 
 ## 2. 完成度圖例
 
@@ -55,12 +57,14 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 | `GET` | `/api/v1/projects` | ✅ | 依建立時間列出 Project。 |
 | `POST` | `/api/v1/experiments` | ✅ | 建立 Experiment 並呼叫 Celery task；回傳 HTTP 202。 |
 | `GET` | `/api/v1/experiments/{id}` | ✅ | 查詢 `PENDING／RUNNING／DONE／FAILED` 與結果。 |
+| `POST` | `/api/v1/documents/knowledge` | 🟡 | 企劃書 → 知識庫（呼叫 LLM）；見第 16 節。 |
+| `POST` | `/api/v1/documents/compile` | ✅ | 知識庫 → EventSimIR（只用規則）；見第 16 節。 |
 
 ⬜ 尚未完成的主要 API：
 
-- 文件上傳、抽取結果與來源定位。
-- Assumption 編輯與核准。
-- 正式 Model 編譯、版本與 validation report。
+- 文件、知識庫與 Assumption 的保存、編輯與核准（目前只在請求中處理，不寫入資料庫）。
+- Model 版本管理。
+- Agent 世界、情境研究與最佳化的端點（目前只有命令列）。
 - Agent Template／Behavior Parameter 編輯。
 - Scenario set、批次 run、事件重播與 KPI。
 - 情境比較、Risk Finding、Recommendation 與報告匯出。
@@ -106,34 +110,34 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - 回傳 makespan、完成數、事件與各 activity 延誤。
 - 相同模型目前可得到一致的事件結果。
 
+`app/simulation/agent_world.py` 是疊在引擎之上的第一版 Agent 世界（ADR-008，提案）：先得到活動實際時間，Agent 再逐分鐘觀察、決策、驗證、執行。
+
 目前限制：
 
 - 引擎是教學用自訂 `heapq` scheduler，尚未使用需求文件規劃的 SimPy adapter。
 - `seed` 目前保留在 API／結果中，但引擎尚未使用隨機行為。
 - 只有 activity、dependency、duration 與 resource capacity。
 - 沒有 Authoritative World State 的完整 entity／space／message／belief 狀態。
-- 沒有移動、排隊服務率、取消、恢復流程、外部事件注入或空間路徑。
-- Agent 尚未進入 WorldEngine 的事件循環；demo 的 200 位 participant 只存在於 IR metadata。
+- 沒有排隊服務率、取消、恢復流程或空間路徑；移動只是固定距離除以步速，情境的注入事件整場有效。
+- Agent 不影響活動時間；沒有每人容量、人龍與 `DISPATCH` 訊息。`/api/v1` 的模擬端點不含 Agent。
 - EventLog 尚未持久化為可重播的 run event stream。
 
 ### 3.4 Agent 與人因行為
 
-🟡 已完成契約骨架：
+🟡 已完成第一版（詳見 [`docs/AGENTS.md`](docs/AGENTS.md)）：
 
-- `AgentPolicy` Protocol。
-- `NoOpPolicy` 測試政策，只回傳 `WAIT`。
-- `AgentProfile`、`AgentState`、`Observation` 與 `ActionProposal`。
-- `ActionValidator` 可拒絕 action／state 的 agent ID 不一致。
-- Participant、Staff、Population Generator 的模組位置已建立。
+- `PopulationGenerator`／`PopulationConfig`：可重現的人口，分布、小組、族群、角色都可設定；內建 `conference`、`family`、`senior`、`campus_open_day`。
+- `ParticipantPolicy`、`StaffPolicy`、`ScheduledRolePolicy`（講者），由 `AgentRuntime` 依角色分派；支援中文角色名。
+- `ActionValidator`：檢查 agent ID、目的地、活動狀態、是否在現場、離場後不可行動、資源。
+- 行動欄位統一為 `payload.target`（ADR-007，提案）。
+- `archetypes.py`：LLM 產生人物原型與興趣，存檔後以 seed 分配；興趣會影響平行活動的選擇。
+- Agent 世界：抵達、移動、排隊、參加、休息、離場、小組跟隨 leader。
 
 ⬜ 尚未完成：
 
-- ParticipantPolicy 與 StaffPolicy 的實際決策策略。
-- Synthetic Population 與相關參數抽樣。
-- Agent 的 Goal、Belief、局部 Observation、動態狀態與可行行動生成。
-- 群組、Social Graph、Communication Graph 與資訊延遲／誤解。
-- 抵達、導航、等待、場次選擇、求助、休息及公告反應等行為模組。
-- Agent action 與 WorldEngine 的 validate／execute／state update 閉環。
+- Social Graph、Communication Graph、`DISPATCH` 轉送與資訊延遲／誤解。
+- Agent 影響活動時間、每人容量與服務時間、空間（需擴充 `EventSimIR`）。
+- 參與者離場機率等門檻仍是常數且未校準；活動多時離場人數會偏高。
 - 參數資料來源、微觀校準、消融實驗、公平性與無障礙驗證。
 
 ### 3.5 MySQL 與資料持久化
@@ -170,7 +174,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 
 - idempotency key、重試上限、dead-letter／失敗任務管理。
 - 任務取消、逾時、priority、resource quota 與不同專案隔離。
-- 批次情境、Monte Carlo、worker 水平擴充與 queue routing。
+- 以 Celery 執行批次情境與 Monte Carlo（目前為命令列）、worker 水平擴充與 queue routing。
 - run-level table、progress、event stream、metrics 與 tracing。
 - API／job／run 的 correlation ID。
 
@@ -185,7 +189,10 @@ flowchart LR
     Worker[Celery Worker]
     Engine[WorldEngine<br/>EventSim-IR]
     MySQL[(MySQL 8.4<br/>Project/Experiment)]
-    Stubs[研究擴充點<br/>Document/LLM/Agent/Risk/Optimization]
+    Docs[documents／knowledge／compiler<br/>企劃書 → EventSim-IR]
+    LLM[Modal GPU<br/>vLLM + Qwen]
+    Agents[AgentRuntime + AgentWorld<br/>命令列]
+    Study[experiments／risks／optimization<br/>命令列]
 
     Client -->|REST /api/v1| API
     Client -. optional proxy .-> Gateway
@@ -196,7 +203,12 @@ flowchart LR
     Redis -. Celery task .-> Worker
     Worker --> Engine
     Worker -->|狀態與結果| MySQL
-    Stubs -. 未來整合／目前未接入 .-> Engine
+    API --> Docs
+    Docs -->|HTTP| LLM
+    Docs -. IR 由使用者送到 experiments .-> API
+    Agents -. 人物原型 .-> LLM
+    Agents --> Engine
+    Study --> Engine
 ```
 
 重要邊界：
@@ -204,23 +216,23 @@ flowchart LR
 - 獨立前端只能透過 FastAPI／Gateway 存取後端，不直接連 MySQL 或 Redis。
 - digiRunner 是 API Gateway，不是 database、queue、Agent runtime 或 WorldEngine。
 - API 與 Worker 共用同一份 EventSim-IR／SimulationResult 契約及 WorldEngine 程式碼。
-- 研究模組目前多為介面或 `NotImplementedError`，不在 demo 的執行路徑上。
+- Agent 世界、情境研究、風險與最佳化都有可執行的第一版，但只能從命令列使用，不在 demo API 的執行路徑上。
 
 ## 5. 對照完整需求的模組進度
 
 | 模組 | 狀態 | 現在已有 | 主要缺口 |
 |---|---:|---|---|
-| M01 Document Ingestion | ⬜ | `DocumentParser` 與 evidence dataclass 的位置。 | PDF／Word／Excel 上傳、解析、表格／頁碼、檔案雜湊與版本。 |
-| M02 Document Understanding | ⬜ | `StructuredLLM`／`StudentLLMAdapter` 介面。 | LLM provider、schema extraction、prompt isolation、validation、cost／trace。 |
-| M03 Assumption & Provenance | 🟡 | `EvidenceSpan`、`ExtractedFact.status`。 | 持久化、source pointer、confidence、approved status、UI 與版本。 |
-| M04 Model Compiler | 🟡 | 最小 EventSim-IR Pydantic schema。 | `SimulationModelCompiler.compile()`、完整 IR、source mapping、model hash。 |
-| M05 Model Validator | 🟡 | ID、resource reference、dependency、cycle 驗證。 | 空間、時序窗口、排班、權限、單位、缺漏與可執行性報告。 |
-| M06 Agent Configuration | 🟡 | Agent contracts、NoOpPolicy、模組骨架。 | population、角色政策、行為模組、群組／社交／局部資訊。 |
-| M07 World Simulation | 🟡 | heapq DES、activity dependency、capacity、EventLog。 | SimPy adapter、Agent loop、空間、訊息、完整世界狀態與重播。 |
-| M08 Communication & Social | ⬜ | 契約文件中的設計原則。 | Message Engine、Communication Graph、Social Graph、傳播延遲。 |
-| M09 Scenario & Experiment | 🟡 | 單一模型／seed 的 Celery Experiment；`Scenario` dataclass。 | Baseline／Stress／Alternative、批次、Monte Carlo、CRN、敏感度。 |
-| M10 Risk & Causal Analysis | ⬜ | `RiskFinding`／`RiskAnalyzer` 骨架。 | KPI、風險規則、事件鏈、反事實驗證、統計與 evidence refs。 |
-| M11 Optimization | ⬜ | `ImprovementProposal`／`ResourceOptimizer` 骨架。 | OR-Tools／constraint search、Pareto 比較、配對重新模擬。 |
+| M01 Document Ingestion | 🟡 | PDF／Word／Excel／CSV／Markdown 讀取、來源位置、檔案雜湊。 | OCR、PDF 表格線還原、多日矩陣課表、檔案保存與版本。 |
+| M02 Document Understanding | 🟡 | `ModalLLMAdapter`（Qwen）、規則找時程、分題詢問、引文核對、注入隔離、呼叫紀錄。 | 固定欄位與風險的召回率偏低；只用兩份真實企劃書試過，其中一份讀不出來。 |
+| M03 Assumption & Provenance | 🟡 | `EvidenceSpan`、status、`Assumption`、`needs_review`。 | 持久化、核准狀態、UI 與版本。 |
+| M04 Model Compiler | 🟡 | `SimulationModelCompiler`、缺值／衝突檢查、source mapping、model hash。 | 完整 IR、角色人數自動帶入、一個活動多場地。 |
+| M05 Model Validator | 🟡 | ID、resource reference、dependency、cycle、缺值與衝突報告。 | 空間、時序窗口、排班、權限、單位。 |
+| M06 Agent Configuration | 🟡 | 人口設定、四種內建行為、角色對照、人物原型。 | 校準、由 API／IR 選設定、社交與通訊。 |
+| M07 World Simulation | 🟡 | heapq DES、Agent 世界第一版、ActionValidator。 | Agent 與活動雙向影響、空間、訊息、重播。 |
+| M08 Communication & Social | ⬜ | 小組 leader 的選擇傳給成員。 | Message Engine、Communication／Social Graph、傳播延遲。 |
+| M09 Scenario & Experiment | 🟡 | Baseline／Stress／Alternative、Monte Carlo、共同亂數、成對比較。 | 敏感度分析、API 與批次工作、Agent 納入實驗。 |
+| M10 Risk & Causal Analysis | 🟡 | KPI、延誤風險、因果候選鏈、反事實重跑、事件證據。 | 湧現風險、Agent 事件納入分析、實證。 |
+| M11 Optimization | 🟡 | 容量最佳化（窮舉／貪婪）、預算、Pareto、獨立樣本驗證。 | OR-Tools、時程與人力最佳化。 |
 | M12 Dashboard & Export | ⬜ | FastAPI `/docs`；前端為獨立 repository。 | Workspace、Inspector、Builder、Replay、Risk Dashboard、報告匯出。 |
 
 ## 6. digiRunner 整合狀態
@@ -360,7 +372,10 @@ API 回傳 Experiment ID 後，以 `GET /api/v1/experiments/{id}` 輪詢。現�
 - Health、demo model 與同步 demo API。
 - activity dependency、resource capacity 與結果可重現性。
 - EventSim-IR 循環依賴拒絕。
-- Agent contract 與 NoOpPolicy。
+- Agent contract、人口、參與者／工作人員／排程行為、`AgentRuntime` 與 Agent 世界的不變量。
+- policy 與 `ActionValidator` 的整合。
+- 文件讀取、知識庫生成、編譯與文件 API；LLM 一律用假回應。
+- 情境、Monte Carlo、KPI、風險與最佳化。
 - MySQL 8.4 DDL、connection recycle、Project persistence、Experiment JSON round-trip。
 
 本機快速測試：
@@ -418,7 +433,7 @@ python -m app.simulation.agent_world --model my_ir.json --seed 42   # 模型必�
 
 先跑 `WorldEngine` 得到活動實際時間，Agent 再逐分鐘觀察、決策、驗證、執行。Agent 不影響活動時間，也沒有人龍與空間（見 ADR-008）。
 
-CI 包含：
+CI 設定（`.github/workflows/ci.yml`，`main` 上目前被移到 `.archify/.github`，不會執行）包含：
 
 1. SQLite／Celery eager 的 unit test job。
 2. MySQL 8.4 service 的 integration test job。
@@ -427,9 +442,9 @@ CI 包含：
 
 - 真實 Redis／Celery worker 端到端測試。
 - digiRunner proxy／auth／rate-limit smoke test。
-- 文件到 IR 的 integration／property test。
-- Agent state transition、simulation invariants 與 replay test。
-- Monte Carlo reproducibility、performance、load、security 與 empirical validation。
+- 呼叫真實 Modal 的自動化測試（目前為手動驗證）。
+- 事件 replay test。
+- performance、load、security 與 empirical validation。
 
 SQLite 只用於快速測試，不是開發或正式儲存方案。
 
@@ -442,9 +457,9 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 | Simulation clock | SimPy 主時鐘 | 自訂 `heapq` 教學引擎。 |
 | Workers | Document／Model／Simulation／Analysis／Optimization 分工 | 單一 Celery simulation task。 |
 | EventSim-IR | 完整 Project／Space／Event／Behavior／Assumption | 最小 Resource／Activity／AgentTemplate。 |
-| Agents | 異質性、局部資訊、社交與行為模組 | 契約、NoOpPolicy 與 TODO 骨架。 |
-| Experiments | Baseline／Stress／Alternative／Monte Carlo | 單一 model + seed 執行。 |
-| Risk／Optimization | KPI、風險鏈、對照驗證、OR-Tools | 介面骨架，未接入。 |
+| Agents | 異質性、局部資訊、社交與行為模組 | 可設定人口、四種行為、第一版 Agent 世界；無社交與通訊。 |
+| Experiments | Baseline／Stress／Alternative／Monte Carlo | 命令列已支援；API 仍是單一 model + seed。 |
+| Risk／Optimization | KPI、風險鏈、對照驗證、OR-Tools | 命令列第一版，未用 OR-Tools，未接 API。 |
 | API Gateway | 對外 API 治理、授權、觀測 | 選用容器及手動指南，未完成驗收。 |
 | UI／Report | 7 個主要畫面、重播、比較與報告 | 本 repository 不含前端；後端尚無 report API。 |
 
@@ -488,22 +503,25 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 ```text
 tpiA_backend/
 ├── app/
-│   ├── agents/           # Agent contracts、NoOpPolicy 與研究 TODO
-│   ├── api/              # FastAPI routes
-│   ├── compiler/         # Model Compiler 介面，尚未實作
+│   ├── agents/           # 人口、policy、AgentRuntime、人物原型
+│   ├── api/              # FastAPI routes（含 documents）
+│   ├── compiler/         # 事實 → EventSimIR、缺值／衝突檢查
 │   ├── contracts/        # EventSim-IR、Agent、Experiment 共用 schema
 │   ├── core/             # 環境設定
-│   ├── documents/        # 文件 evidence dataclass 與 parser TODO
-│   ├── experiments/      # Scenario dataclass 與生成 TODO
-│   ├── llm/              # LLM Adapter 介面，尚未串接 provider
-│   ├── optimization/     # ImprovementProposal 與 optimizer TODO
-│   ├── risks/            # RiskFinding 與 analyzer TODO
-│   ├── simulation/       # heapq WorldEngine、demo model、ActionValidator
+│   ├── documents/        # 讀檔、規則／LLM 抽取、輸出
+│   ├── experiments/      # 情境、Monte Carlo、KPI、study 命令列
+│   ├── knowledge/        # 企劃書 → 知識庫
+│   ├── llm/              # ModalLLMAdapter（OpenAI 相容 API）
+│   ├── optimization/     # 容量最佳化
+│   ├── risks/            # 風險與因果候選
+│   ├── simulation/       # WorldEngine、ActionValidator、Agent 世界
 │   ├── workers/          # Celery app 與 run_experiment task
 │   ├── db.py             # SQLAlchemy engine、Project、Experiment
 │   └── main.py           # FastAPI application entry point
-├── docs/                 # 契約、ADR、研究界線、Gateway、分工與路線圖
-├── tests/                # API、engine 與 MySQL tests
+├── modal_app/            # 在 Modal GPU 上部署 vLLM + Qwen
+├── scripts/              # build_knowledge.py、try_compile.py
+├── docs/                 # 契約、ADR、Agent、Modal、研究界線、分工、分支改動紀錄
+├── tests/                # 單元與整合測試
 ├── .github/workflows/    # SQLite unit + MySQL integration CI
 ├── docker-compose.yml    # MySQL、Redis、API、Worker、選用 digiRunner
 ├── Dockerfile
@@ -537,18 +555,21 @@ CORS_ORIGINS=http://localhost:3000
 
 更多細節請閱讀：
 
+- `docs/AGENTS.md`
+- `docs/ANNIE_CHANGES.txt`
 - `docs/CONTRACTS.md`
 - `docs/DECISIONS.md`
 - `docs/DIGIRUNNER.md`
+- `docs/MODAL_LLM.md`
 - `docs/RESEARCH_GUARDRAILS.md`
 - `docs/ROADMAP.md`
 - `docs/TEAM_HANDOFF.md`
 
 ## 15. 目前最重要的事實
 
-現在可以展示的是：**一個有 API、MySQL、Redis/Celery、最小 EventSim-IR 與可重現 activity/resource demo 的後端骨架。**
+現在可以展示的是：**一個有 API、MySQL、Redis/Celery 的後端；格式合適的單日企劃書可以經人工補值後編譯成模型並模擬，另可從命令列執行可重現的 Agent 世界、情境比較、風險與容量最佳化。**
 
-現在還不能宣稱的是：**已能從真實企劃自動建立完整活動數位分身、模擬 200–1000 位具人因行為的 Agent、發現可信的湧現風險，或自動提出並驗證最佳改善方案。**
+現在還不能宣稱的是：**已能從任何真實企劃自動建立完整活動數位分身、模擬經校準的人因行為、發現可信的湧現風險，或自動提出並驗證最佳改善方案。**
 
 ## 16. 企劃書 → 知識庫 → 模擬模型（Document＋Compiler）
 
@@ -578,7 +599,7 @@ LLM_TIMEOUT_SECONDS=600
 LLM_LOG_DIR=
 ```
 
-部署方式見 `docs/MODAL_LLM.md`。知識庫生成會分成約 14 次小呼叫：時程時間由規則找出，模型只判讀活動名稱、地點與組別，其餘欄位分題詢問並逐項核對引文。
+部署方式見 `docs/MODAL_LLM.md`。知識庫生成會分成約 14 次小呼叫：時程時間由規則找出，模型只判讀活動名稱（表頭標明活動欄時由規則直接取用）、地點與組別，其餘欄位分題詢問並逐項核對引文。
 
 Docker Compose 會把這些變數傳進 api／worker 容器。在 Docker 外直接執行 Python 時，需先載入 `.env`，例如 `set -a; source .env; set +a`（`scripts/` 底下的腳本會自動讀取 `.env`）。
 
@@ -589,11 +610,15 @@ Docker Compose 會把這些變數傳進 api／worker 容器。在 Docker 外直�
 python scripts/build_knowledge.py my_plan.pdf
 
 # ② 知識庫 → EventSimIR → 模擬（同時輸出 <檔名>.extraction.json）
-python scripts/try_compile.py my_plan.knowledge.md \
-  --assume "activities.歸賦.duration_min=15" --default-capacity 1
+python scripts/try_compile.py my_plan.knowledge.md --default-capacity 1 \
+  --assume "activities.歸賦.duration_min=15" --json my_plan.ir.json
+
+# ③ 情境、風險與最佳化研究
+python -m app.experiments.study --model my_plan.ir.json --out my_plan.report.json
 ```
 
 - `--assume 欄位=值`：補上文件缺少的值，可重複使用
+- `--allow-incomplete`：時程讀不出來或活動少於 2 個時仍繼續（預設會停止）
 - `--default-capacity N`：文件沒寫場地容量時，假設每個場地同時容納 N 個活動（僅供測試）
 - 也可以直接對原始企劃書執行 `try_compile.py <檔案> --llm`，跳過知識庫步驟
 
@@ -659,6 +684,9 @@ LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰�
 
 - **LLM 整理的結果必須人工檢查。** 引文驗證只確認摘錄的原文存在，不保證表格中每一欄都和原文一致（例如負責人、人數推算）。同一份文件每次執行的結果也可能略有不同。
 - PDF 只讀文字層，不支援掃描檔（沒有 OCR）。
+- 時程要是「每列一個活動」。多日、一欄一天的矩陣課表會直接報錯，不會呼叫 LLM。
+- 固定欄位（人數、目的、器材）與風險常抓不到或標「待查證」；負責人只保留組別，不寫姓名。人名判斷靠規則，可能漏判。
+- 文件中的角色人數目前不會自動變成模型的 `agents`，要跑 Agent 世界需自行加入。
 - `EventSimIR` 一個活動只能對應一個場地，因此「多個教室同時進行的闖關輪替」目前無法模擬；擴充需經全組契約審查（ADR）。
 - 上傳的文件、知識庫和假設目前都不會存進資料庫。
 - 企劃書通常含個資：依 `docs/RESEARCH_GUARDRAILS.md` 第 7 點，送到外部 LLM 前須取得團隊核准；企劃書及產生的 `*.knowledge.*`、`*.extraction.json` 不可 commit。

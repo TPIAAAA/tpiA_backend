@@ -1,0 +1,272 @@
+Annie 分支改動紀錄
+==================
+
+比較基準：origin/main（ed99f98，2026-11-18）
+記錄到　：Annie 463a0c3（2026-11-30），另加本次 README 與本檔的更新
+規模　　：62 個檔案，新增 40 個、修改 22 個（8675 行新增、134 行刪除；不含本次文件更新）
+測試　　：264 個，Python 3.11 與 3.14 皆通過（SQLite）。MySQL 整合測試與 CI 結果未確認。
+
+作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
+114306064 的部分 commit 以 Claude Code 協助完成，commit 訊息有標註。
+
+
+一、總覽
+--------
+1. 企劃書 → 知識庫 → EventSimIR（分工 A）
+2. LLM 改為只用 Modal 上的 Qwen，移除 Gemini
+3. Agent 人口與行為（分工 C，來自 Helen 分支）
+4. 人物原型：LLM 產生目標與興趣
+5. 引擎重構、行動驗證（分工 B，來自 JennieTien 分支）
+6. 情境、Monte Carlo、KPI、風險、最佳化（分工 D，以 JennieTien 的情境程式為基礎）
+7. Agent 世界第一版、統一行動欄位
+8. 文件、CI 設定、測試
+
+沒有改動：app/contracts/schemas.py（共用 schema）、app/api/routes.py、app/db.py、app/workers/
+
+
+二、逐項改動
+------------
+
+1. 企劃書 → 知識庫 → EventSimIR
+   檔案：app/documents/（loaders、extractors、export、parser）
+         app/knowledge/（schema、generator、render）
+         app/compiler/（compiler、fields）、app/api/documents.py、app/main.py
+         scripts/build_knowledge.py、scripts/try_compile.py、requirements.txt
+   第一版（4b27824）
+   - 讀 PDF、Word、Excel、CSV、Markdown、純文字，保留來源位置與檔案雜湊。
+   - 統一整理成 Activity Knowledge Base，人工檢查後用規則編譯，不再呼叫 LLM。
+   - 編譯檢查缺值、衝突；支援人工假設；輸出 model_hash 與需確認的項目。
+   - 新增 POST /api/v1/documents/knowledge、/compile。
+   - 新增套件：pypdf、python-docx、openpyxl、python-multipart。
+   改寫知識庫生成（a0e86a8）：原本一次要求輸出整份，小模型做不到
+   - 開始／結束時間由規則從原文找出，模型不碰時間、不能增減活動。
+   - 拆成多次小呼叫，用 json_schema 約束。
+   - 核對引文、數字、關鍵字、地點；不通過標「待查證」。
+   - 名單中的人名不寫入，負責人只保留組別。
+   - 時程表是「活動欄」時直接取該欄；漏掉的地點用其他時段已確認的地點補上。
+   - 資料問題與需補資料改由規則產生，不再讓模型做加總與交叉比對。
+   - 抽取器每段上限 30000 → 2500 字。
+   錯誤處理（d437012）
+   - 多日、一欄一天的矩陣課表：呼叫模型前就報錯（API 回 422）。
+   - 有時間的活動少於 2 個：先請模型補找，仍不足就報錯。
+   - 可用 --allow-incomplete 強制繼續；try_compile 少於 2 個活動時也會停止。
+   - 支援 0720-0800 與被拆成兩行的時間、「下午1:30～2:00」、民國年換算。
+   - 修正把設備清單誤判成人名、把文字 null 當成內容。
+
+2. LLM：只用 Modal 上的 Qwen
+   檔案：app/llm/adapter.py、app/core/config.py、modal_app/llm_server.py
+         docker-compose.yml、.env.example、docs/MODAL_LLM.md
+   - Gemini adapter（4b27824 加入）在 e20d63c 移除，改為 ModalLLMAdapter。
+     保留呼叫紀錄、重試、重播 log、注入防護；StudentLLMAdapter 為相容別名。
+   - generate_json 新增選填 schema 參數，由伺服器約束輸出格式。
+   - 跟隨 Modal 超過 150 秒時的 303 轉址；逾時不重試。
+   - GPU 依序嘗試 L4、A10、L40S；啟動上限 20 分鐘；上下文 8192 → 32768 token。
+   - 環境變數：LLM_BASE_URL、LLM_API_KEY、LLM_MODEL、LLM_TIMEOUT_SECONDS、LLM_LOG_DIR。
+     原本的 Gemini 金鑰不能再用；LLM_TIMEOUT_S 改名為 LLM_TIMEOUT_SECONDS。
+
+3. Agent 人口與行為（Helen 分支，併入至 930aef2）
+   檔案：app/agents/（population、population_config、agenda、runtime、scheduled_policy、
+         staff_policy、student_participant_policy）、docs/AGENTS.md
+   - 可重現人口、小組與隊伍、參數來源紀錄（09df0f9）。
+   - 參與者：抵達、選活動、排隊、換隊、詢問、休息、離開（ee63e91）。
+   - 工作人員：輪值、求助、調度、休息、下班（e59b221）。
+   - 審查後修正（1ec952d）：以活動實際狀態判斷、報到不可跳過、depends_on、
+     重疊時段分流、中文角色名、組內相關係數、隊長求援、goals 影響選擇。
+   - 人口設定檔與內建 preset（ea3af40）、族群分層（5dc9280）。
+   - AgentRuntime 與講者等角色，行為可由設定指定（930aef2）。
+   - 44a013b 的 adapter 修改，合併時採用 Annie 的版本。
+
+4. 人物原型
+   檔案：app/agents/archetypes.py（3b48862、c5b3043）
+   - 每個角色呼叫一次 LLM；驗證數量、重複、簡體字，最多重試 2 次。
+   - 存檔後重播，同一份檔案加同 seed 的分配結果相同；數值特徵不由 LLM 產生。
+   - 參與者另選 1～2 個興趣，只能從有平行選項的活動（或主題）中選，會影響選擇。
+   - 用 Helen 的角色對照，「參與者」「工作人員」也能分配到。
+   - 版本 archetype-v2：舊的原型存檔需重新產生。
+
+5. 引擎與行動驗證（JennieTien 分支，a7c14f9）
+   檔案：app/simulation/engine.py、app/simulation/action_validator.py
+   - 引擎重構與註解；以 500 個隨機模型比對，結果與舊版相同。
+   - 驗證器檢查目的地、活動前置條件與資源，缺資料一律拒絕。
+   - JennieTien 之後的 f72a631（只改 README）未併入。
+
+6. 情境、Monte Carlo、KPI、風險、最佳化（deb8a99）
+   檔案：app/experiments/（scenarios、monte_carlo、kpi、study）
+         app/risks/analyzer.py、app/optimization/optimizer.py
+   - JennieTien 的情境程式上修正：注入事件不再被忽略、打錯欄位會報錯、
+     baseline 設定不再被蓋掉；新增壓力與替代情境。
+   - Monte Carlo：執行前抽樣活動時長，各情境用共同亂數。
+   - KPI、信賴區間、成對比較；延誤以原計畫計算。
+   - 風險：延誤來源、因果候選鏈、反事實重跑、事件證據。
+   - 最佳化：增加容量，窮舉或貪婪，考慮預算，用另一組亂數驗證。
+   - 命令列：python -m app.experiments.study
+
+7. 統一行動欄位與 Agent 世界第一版（463a0c3）
+   檔案：app/simulation/action_validator.py、app/simulation/agent_world.py
+         docs/CONTRACTS.md、docs/DECISIONS.md、docs/AGENTS.md
+   - 行動對象統一為 payload.target（ADR-007，提案）。原本兩邊欄位不同，
+     MOVE、JOIN、ATTEND 全被拒絕。
+   - 驗證器新增：離場後只能 WAIT、JOIN／ATTEND 必須在現場。
+   - Agent 世界（ADR-008，提案）：先跑 WorldEngine，Agent 再逐分鐘跟著行動。
+   - 命令列：python -m app.simulation.agent_world
+   - ADR-007、008 尚待 B、C 審查；驗證器是 JennieTien 的程式，有改到其測試。
+
+8. 文件與 CI
+   - 合併 main（2ecda02）：帶入 archify、Modal 初版等 main 既有內容。
+   - .github（CODEOWNERS、ci.yml）保留在根目錄；main 把它移到 .archify/.github，
+     GitHub 不會執行。本分支併回 main 時會讓 CI 恢復。
+   - README 改為描述本分支現況；新增本檔。
+
+
+三、完整 commit 清單（由舊到新）
+--------------------------------
+66cb1e9  11-12  114306006-rgb  hi（README 測試用，後來已還原）
+5a4a3d9  11-12  JennieTien     hi（README 測試用，未保留）
+5a6d831  11-12  114306064      Hi（README 測試用，合併時以 main 版為準）
+4b27824  11-14  114306064      新增企劃書解析、知識庫與模型編譯功能
+09df0f9  11-30  114306006-rgb  人口產生器
+ee63e91  11-30  114306006-rgb  參與者策略
+e59b221  11-30  114306006-rgb  工作人員策略
+2ecda02  11-30  114306064      合併 main
+e3832d9  11-30  114306064      Modal 冷啟動修正：備援 GPU、啟動時間、轉址
+3b48862  11-30  114306064      人物原型與 goals 分配
+44a013b  11-30  114306006-rgb  adapter 連 Modal
+a7c14f9  11-30  JennieTien     Sprint 1：引擎、驗證器、情境
+e20d63c  11-30  114306064      併入 Annie；只用 Modal
+1ec952d  11-30  114306006-rgb  審查意見修正
+4dda699  11-30  114306064      合併 JennieTien
+deb8a99  11-30  114306064      情境研究、Monte Carlo、風險、最佳化
+5a0145b  11-30  114306006-rgb  docs/AGENTS.md
+ea3af40  11-30  114306006-rgb  人口設定
+5dc9280  11-30  114306006-rgb  族群分層
+a0e86a8  11-30  114306064      知識庫生成改寫
+930aef2  11-30  114306006-rgb  AgentRuntime 與可擴充角色
+d437012  11-30  114306064      時程報錯與多項修正
+f11701a  11-30  114306064      合併 Helen
+c5b3043  11-30  114306064      興趣影響選擇、角色對照
+463a0c3  11-30  114306064      統一 target、Agent 世界第一版
+
+
+四、檔案清單（相對 main；A 新增、M 修改）
+-----------------------------------------
+M  .env.example
+A  .github/CODEOWNERS
+A  .github/workflows/ci.yml
+M  README.md
+A  app/agents/agenda.py
+A  app/agents/archetypes.py
+M  app/agents/population.py
+A  app/agents/population_config.py
+A  app/agents/runtime.py
+A  app/agents/scheduled_policy.py
+M  app/agents/staff_policy.py
+M  app/agents/student_participant_policy.py
+A  app/api/documents.py
+M  app/compiler/compiler.py
+A  app/compiler/fields.py
+M  app/core/config.py
+A  app/documents/export.py
+A  app/documents/extractors.py
+A  app/documents/loaders.py
+M  app/documents/parser.py
+A  app/experiments/kpi.py
+A  app/experiments/monte_carlo.py
+M  app/experiments/scenarios.py
+A  app/experiments/study.py
+A  app/knowledge/__init__.py
+A  app/knowledge/generator.py
+A  app/knowledge/render.py
+A  app/knowledge/schema.py
+M  app/llm/adapter.py
+M  app/main.py
+M  app/optimization/optimizer.py
+M  app/risks/analyzer.py
+M  app/simulation/action_validator.py
+A  app/simulation/agent_world.py
+M  app/simulation/engine.py
+M  docker-compose.yml
+A  docs/AGENTS.md
+M  docs/CONTRACTS.md
+M  docs/DECISIONS.md
+M  docs/MODAL_LLM.md
+M  modal_app/llm_server.py
+M  requirements.txt
+A  scripts/build_knowledge.py
+A  scripts/try_compile.py
+A  tests/__init__.py
+A  tests/test_action_validator.py
+A  tests/test_agent_review_fixes.py
+A  tests/test_agent_runtime.py
+A  tests/test_agent_world.py
+A  tests/test_archetypes.py
+A  tests/test_documents_api.py
+A  tests/test_documents_compiler.py
+M  tests/test_engine.py
+A  tests/test_knowledge.py
+A  tests/test_llm_adapter.py
+A  tests/test_participant_policy.py
+A  tests/test_population.py
+A  tests/test_population_config.py
+A  tests/test_population_segments.py
+A  tests/test_scenarios.py
+A  tests/test_staff_policy.py
+A  tests/test_student_d.py
+
+
+五、測試（264 個）
+------------------
+  7  tests/test_action_validator.py
+ 22  tests/test_agent_review_fixes.py
+ 14  tests/test_agent_runtime.py
+ 17  tests/test_agent_world.py
+  1  tests/test_api.py
+ 16  tests/test_archetypes.py
+  9  tests/test_documents_api.py
+ 25  tests/test_documents_compiler.py
+  6  tests/test_engine.py
+ 25  tests/test_knowledge.py
+ 21  tests/test_llm_adapter.py
+  4  tests/test_mysql_schema.py
+ 14  tests/test_participant_policy.py
+  9  tests/test_population.py
+ 19  tests/test_population_config.py
+ 14  tests/test_population_segments.py
+  3  tests/test_scenarios.py
+  9  tests/test_staff_policy.py
+ 29  tests/test_student_d.py
+
+
+六、驗證過的結果
+----------------
+- 單日企劃書（每列一個活動）：19 個時段的時間全對；主要場地 18／19 與先前 Gemini 版相同，
+  不同的 1 個是報到，新版填「中廊」，與原文相符。固定欄位與風險比 Gemini 版弱。
+  規則是看著這份企劃書調整的，其他文件未必一樣準。
+- 多日矩陣課表的企劃書：無法讀取，會明確報錯。
+- Agent 世界 demo：208 人，0 個行動被拒絕；工作人員在延遲的活動待到實際結束。
+  2040 人約 1 秒。
+- 興趣：中文迎新模型（300 位參與者）中，社團博覽會參加人數 106 → 160。
+
+
+七、已知問題與限制
+------------------
+- 所有行為與時長參數都未校準，結果只在指定模型與假設下成立。
+- 參與者每完成一個活動就可能離場，活動多的營隊會離場過多
+  （19 個活動的企劃書模型中，32 人只有 8 人待到最後）；門檻是程式常數。
+- Agent 不影響活動時間；沒有每人容量、人龍、空間、DISPATCH。
+- 文件中的角色人數不會自動帶入模型的 agents；一個活動只能對應一個場地。
+- 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
+- 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
+- 最佳化只調整容量，未使用 OR-Tools。
+- Agent 世界、研究與最佳化沒有 API，也不寫入資料庫。
+- 人名判斷靠規則，可能漏判；知識庫 JSON 含原文引文，不可 commit 或外傳。
+- docs/MODAL_LLM.md 部分內容（預設 GPU）尚未更新。
+
+
+八、尚未併入
+------------
+- Helen 分支在 930aef2 之後的 3 個 commit：
+  dd12b67 合併 main、7323d20 Add sandbox simulation loop and fix issues it found、
+  3c3f04b Update README for agent work; make presets need-based per guardrails。
+  其中的模擬迴圈可能與 app/simulation/agent_world.py 重複，需先比較再決定保留哪一個。
+- JennieTien 分支的 f72a631（README）。
+- Lele 分支（只有 README 的 Docker 測試指令）。
