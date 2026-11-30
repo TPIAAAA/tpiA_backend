@@ -20,7 +20,13 @@ beliefs（由引擎依行動結果更新）：
     rest_until           float      休息結束時間（REST payload 的 until_min）
     rest_after           str        是在完成哪個活動後休息（REST payload 的 after_activity）
     asked_about          str        已經針對哪個活動 ASK 過（ASK payload 的 target）
+    late_requested       str        已針對哪個必要活動請求補辦（request = "late_required" 的 target）
     group_target         str        小組 leader 選擇的活動（由引擎或通訊模組提供）
+
+排隊耐心
+--------
+等候時間從「開始排隊」和「活動預定開始」兩者較晚的那一刻起算：
+活動還沒到預定時間就先排隊，不算在等；超過預定時間還沒輪到，才開始消耗耐心。
 
 必要活動（預設為議程第一個時段，例如報到）
 ------------------------------------------
@@ -28,6 +34,7 @@ beliefs（由引擎依行動結果更新）：
 - 只有在引擎回報該活動「實際已結束」且此人沒完成時，才算錯過：
   先 ASK 一次請求補辦（payload.request = "late_required"，引擎可把它加進 completed），
   之後仍未補辦就 LEAVE（reason = required_closed）。
+  是否請求過看 late_requested，不看 asked_about（排隊時不耐煩問過，不代表請求過補辦）。
 
 goals
 -----
@@ -88,6 +95,7 @@ class ParticipantPolicy:
         self.seed = seed
         self.topics = {a.id: (activity_topics or {}).get(a.id) or _infer_topic(a.id) for a in acts}
         self.slots = build_slots(acts)
+        self.planned_start = {a.id: a.planned_start_min for a in acts}
         self.event_start = min((s.start for s in self.slots), default=0.0)
         if required_activities is None:  # 預設第一個時段（例如報到）為必要
             required_activities = self.slots[0].ids if self.slots else []
@@ -131,7 +139,7 @@ class ParticipantPolicy:
             phase = activity_phase(pending_required, beliefs, now)
             rid = pending_required.id
             if has_actual_status(beliefs) and phase == FINISHED:
-                if beliefs.get("asked_about") != rid:
+                if beliefs.get("late_requested") != rid:
                     return propose(ActionType.ASK, "required_closed_ask", rid, request="late_required")
                 return propose(ActionType.LEAVE, "required_closed", rid)
             slot = Slot(pending_required.planned_start_min,
@@ -234,7 +242,10 @@ class ParticipantPolicy:
         attrs = profile.attributes
         now = observation.sim_time_min
         target = state.active_goal
-        waited = now - float(state.beliefs.get("queue_since_min", now))
+        # 從「開始排隊」與「預定開始」較晚者起算：還沒到預定時間的等待不算
+        since = max(float(state.beliefs.get("queue_since_min", now)),
+                    self.planned_start.get(target, float("-inf")))
+        waited = max(0.0, now - since)
         patience = float(attrs.get("patience_min", 10.0))
         if waited <= patience:
             return propose(ActionType.WAIT, "queuing", target, waited_min=round(waited, 2))

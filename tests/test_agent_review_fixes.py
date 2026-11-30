@@ -116,7 +116,7 @@ def test_closed_required_activity_asks_then_leaves():
     st = AgentState(agent_id=PID, location="checkin", status="IDLE", beliefs=dict(AT_46))
     out = _pp().decide(_participant(), st, _obs(30))
     assert out.action_type == ActionType.ASK and out.payload["trace"]["request"] == "late_required"
-    st2 = st.model_copy(update={"beliefs": {**AT_46, "asked_about": "checkin"}})
+    st2 = st.model_copy(update={"beliefs": {**AT_46, "late_requested": "checkin"}})
     out2 = _pp().decide(_participant(), st2, _obs(31))
     assert out2.action_type == ActionType.LEAVE and out2.payload["reason"] == "required_closed"
 

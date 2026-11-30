@@ -11,6 +11,7 @@
 | 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員、保全、志工的 SOP、求助與調度 |
 | 排程型角色策略 | [scheduled_policy.py](../app/agents/scheduled_policy.py) | 講者、表演者：提早到場、上場、結束後離開 |
 | 共用議程工具 | [agenda.py](../app/agents/agenda.py) | 時段分組、依賴排序、活動實際狀態判斷 |
+| 簡易模擬迴圈 | [sandbox.py](../app/agents/sandbox.py) | 讓所有 agent 一起走完整場活動，驗證整體行為；也是引擎約定的參考實作 |
 
 > ⚠️ **目前還沒接進 `WorldEngine`。** 這些模組都能獨立使用和測試，但引擎還不會呼叫 policy，也還不會更新 `AgentState`。接上之前要先照第 7 節的約定實作狀態更新。
 
@@ -274,6 +275,8 @@ ParticipantPolicy.from_model(model, **kwargs)
 
 ### 3.2 排隊時
 
+等候時間從「開始排隊」和「活動**預定**開始」兩者較晚的那一刻起算：活動還沒到預定時間就先去排，不會消耗耐心；超過預定時間還沒輪到，才開始算。
+
 | 情況 | 行動 | `reason` |
 |---|---|---|
 | 等候時間 ≤ `patience_min` | WAIT | `queuing` |
@@ -455,6 +458,7 @@ register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**param
 | `rests_taken` | int | 工作人員 | 每次休息 +1 |
 | `on_duty_since_min` | float | 工作人員 | 開始值勤時 |
 | `asked_about` | str | 參與者 | 執行 ASK 時，取 `payload.target` |
+| `late_requested` | str | 參與者 | 執行 ASK 且 `payload.trace.request == "late_required"` 時，取 `payload.target`；若受理補辦，另把該活動加進 `completed` |
 | `escalated_about` | str | 工作人員 | 執行 ASK 時，取 `payload.target` |
 | `group_target` | str | 參與者 | 小組 leader 選定活動後，寫給同組成員 |
 | `dispatched_to` | str | 工作人員 | 收到 DISPATCH 訊息後 |
@@ -462,6 +466,8 @@ register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**param
 > **活動實際狀態很重要。** 有 `started_activities` / `finished_activities` 時，所有 policy 一律以實際狀態為準；沒有時才退回用預定時間推估。活動延遲時，只有提供實際狀態才會判斷正確。
 
 `Observation.perceived_waits` 的 key 是活動 id，值是感知到的等候分鐘數。
+
+> **時鐘要從第一個活動之前開始。** 共用 schema 規定 `Observation.sim_time_min ≥ 0`，但參與者可能提早到（`arrival_offset_min` 為負）。如果第一個活動排在第 0 分鐘，提早到的時間就無法表示。引擎可以像 sandbox 一樣，把議程整體往後平移一段前置時間，讓時鐘從 0 開始。
 
 ### 7.3 時段與依賴
 
@@ -479,7 +485,79 @@ register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**param
 | 20–50 | keynote |
 | 50–75 | workshop_A、workshop_B（擇一） |
 
-## 8. LLM 連線
+## 8. 簡易模擬迴圈 `Sandbox`
+
+[sandbox.py](../app/agents/sandbox.py) 是一個依第 7 節約定運作的最小世界，讓所有 agent 一起從頭到尾走完一場活動。它**不是** `WorldEngine`，也不取代它。用途：
+
+1. **驗證整體行為**：抓出單元測試抓不到的問題，例如大家同時擠向同一處、狀態卡住、某條規則從沒觸發。
+2. **引擎的參考實作**：負責 `WorldEngine` 的組員可以對照它，看每種行動要怎麼更新 `AgentState`。
+
+### 8.1 使用方式
+
+```powershell
+python -m app.agents.sandbox --config campus_open_day --seed 1          # 印出摘要
+python -m app.agents.sandbox --config conference --seed 1 --json        # 完整 JSON
+```
+
+```python
+from app.agents.sandbox import Sandbox
+
+result = Sandbox(
+    model,                                   # EventSimIR，人數取自 model.agents
+    config="conference", seed=1,
+    seats={"workshop_A": 60},                # 座位上限（預設不限）
+    delays={"keynote": 20},                  # 指定活動額外延後幾分鐘
+    grant_late_required=True,                # 是否受理遲到者補報到
+).run()
+print(result.summary())
+```
+
+### 8.2 世界怎麼運作
+
+每 1 分鐘一個 tick，依序：更新活動開始／結束 → 報到櫃台服務 → 移動抵達 → 每個 agent 透過 `AgentRuntime` 決策並套用行動。
+
+| 項目 | 規則 |
+|---|---|
+| 活動開始 | 預定時間（加上 `delays`）到了，且所有 `depends_on` 都已結束 |
+| service 活動（預設為必要活動，如報到） | 排隊，由在場 ATTENDING 的工作人員服務，每人每分鐘服務 1 / `service_time_mean_min` 位。預定結束後，要等隊伍清空才關閉，最多延長 60 分鐘，所以後面的活動會跟著延後 |
+| session 活動（其他） | 排隊等開始；開始時依座位入場，額滿的人繼續排；有人離開就遞補；結束時完成 |
+| 講者超時 | 活動開始時在場講者的 `talk_overrun_min`，會加到活動長度 |
+| 移動 | 時間 = 60 公尺 ÷ 步速 |
+| 感知等候 | 所有人都看得到全場的等候時間（沒有局部資訊） |
+| 總控 | 隊長的 `backup` 會從別隊派最閒的一隊過去，`dispatch` 會派隊長自己這隊；同一隊 15 分鐘內不重複派遣。補報到請求預設直接受理 |
+| 時鐘 | 議程整體往後平移 45 分鐘，讓提早到的人也落在 `sim_time_min ≥ 0`；報告中的時間已換算回原本議程的時間 |
+
+不處理 `resources` 的互斥容量，那是教學引擎 `WorldEngine` 的部分。
+
+### 8.3 報告內容
+
+- 每個活動：預定和實際的開始／結束時間、延誤、人數、最長隊伍、額滿時排不進去的人數、報到平均排隊時間、講者超時。
+- 參與者：完成必要活動的人數、平均參加幾個活動、詢問和休息次數、離開原因；有族群時，也分族群統計。
+- 工作人員：求助、增援、調度的次數，派遣次數，休息次數。
+- `action_counts`：每種「行為 / 行動 / 理由」的次數，可以確認每條規則有沒有被觸發。
+- `timeline`：每 10 分鐘的快照，包括各狀態人數、隊伍長度、在場人數。
+- `warnings`：異常狀況，包括有人卡住 60 分鐘以上、行動目標不存在、不在現場卻要求加入、沒報到就參加活動、模擬結束時還有活動沒結束或有人沒離開。
+
+### 8.4 用 sandbox 找到並修正的問題
+
+| 問題 | 修正 |
+|---|---|
+| 提早去排 keynote 的人，活動還沒到預定時間就已經不耐煩 | 耐心改從「預定開始」之後才起算（見 3.2） |
+| 排報到時不耐煩問過一次（`asked_about`），報到結束後就不會再請求補辦，直接離開 | 補辦請求改看獨立的 `late_requested` |
+| `Observation.sim_time_min` 不能為負，提早到的時間無法表示 | 時鐘從第一個活動之前開始（見第 7 節） |
+
+### 8.5 demo 的實測結果
+
+200 位參與者，seed 1：
+
+| 情境 | 報到（預定 0–20） | keynote（預定 15–45） | 因等太久離開 | 平均參加活動數 |
+|---|---|---|---|---|
+| demo 原設定：8 名工作人員 | 0–68，平均排隊 29.7 分 | 68–98 | 59 人 | 2.12 |
+| 20 名工作人員 | 0–21，平均排隊 12.0 分 | 21–51 | 2 人 | 2.63 |
+
+demo 原本的人力明顯不足：報到拖了 48 分鐘，延誤一路傳到後面所有活動。這是活動設計本身的問題，正好是這個平台要幫企劃者發現的。
+
+## 9. LLM 連線
 
 `app/llm/adapter.py` 的 `StudentLLMAdapter` 已能呼叫部署在 Modal 上的 Qwen 模型，設定與部署步驟見 [MODAL_LLM.md](MODAL_LLM.md)。
 
@@ -487,10 +565,10 @@ register_behavior("wanderer", lambda model, params, seed: WandererPolicy(**param
 
 目前所有 policy **都沒有使用 LLM**，全部是規則式決策。
 
-## 9. 測試
+## 10. 測試
 
 ```powershell
-python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py tests/test_agent_runtime.py -q
+python -m pytest tests/test_population.py tests/test_population_config.py tests/test_population_segments.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py tests/test_agent_runtime.py tests/test_sandbox.py -q
 ```
 
 | 測試檔 | 涵蓋內容 |
@@ -502,18 +580,20 @@ python -m pytest tests/test_population.py tests/test_population_config.py tests/
 | `test_staff_policy.py` | 輪值、求助、調度權限、休息、下班 |
 | `test_agent_review_fixes.py` | 活動延遲、遲到與報到、depends_on、時段重疊、中文角色名、組內相關係數、隊長增援、goals |
 | `test_agent_runtime.py` | 依角色分派、講者行為、保全限定站點、只改設定新增角色、行為設定驗證、註冊自訂行為 |
+| `test_sandbox.py` | 整場模擬：不變量、可重現、延誤傳遞、座位上限、講者超時、遲到補報到、混合族群，以及 sandbox 找到的 policy 問題 |
 
-## 10. 已知限制與待辦
+## 11. 已知限制與待辦
 
 - **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`。校準後可以存成新的設定檔，並填上 `calibrated: true` 和 `source`。
 - **部分行為門檻還寫死在程式裡**：工作人員的過載門檻、休息時間、下班時間，以及講者的到場時間，已經可以用 `behavior_params` 設定；但參與者的決策門檻（例如完成活動後離開的機率、換隊至少要少等幾分鐘）還是程式裡的常數。
 - **講者預設會被分到所有活動**：`scheduled` 行為沒指定 `activities` 時，可分配的是議程中的所有活動，包含報到。實際使用時要記得指定。
-- **超時要由引擎處理**：講者的 `talk_overrun_min` 只是人口特徵，要由引擎據此延後活動的實際結束時間才會有效果。
+- **超時要由引擎處理**：講者的 `talk_overrun_min` 只是人口特徵，要由引擎據此延後活動的實際結束時間才會有效果（sandbox 已示範做法）。
+- **sandbox 是簡化的世界**：沒有空間動線、沒有局部資訊（所有人都看得到全場等候時間），總控的派遣規則也很簡單。它用來驗證 agent 行為和約定，不能當作真實活動的預測。
 - **全新的行為還是要寫程式**：只改設定能組合出的行為，只限於四種內建行為加上參數；完全不同的決策邏輯要寫 policy 再用 `register_behavior()` 註冊。
 - **同一組裡不能混合族群**：族群以小組為單位分配，所以「一位家長帶一個小孩」這種組內不同族群的情況，目前只能用整組同一個族群來近似。
 - **行為策略還不看族群**：policy 讀的是步速、耐心等特徵，不會直接依 `segment` 改變決策規則。
 - **選設定不經過 API**：`AgentTemplate` 沒有欄位可以指定設定，目前要在建立 `PopulationGenerator` 時傳入。若要從 API 或 IR 選設定，需要修改共用 schema 並經全組審查。
 - **goals 沒有自動產生**：policy 會讀 `goals`，但產生器不會填，因為 `AgentTemplate` 沒有活動資訊。需要決定由情境設定還是其他模組指定。
-- **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 7 節實作狀態更新與訊息轉送。
+- **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 7 節實作狀態更新與訊息轉送，可以參考第 8 節的 sandbox。
 - **下班不含收場時間**：活動延遲並在預定下班時間之後才結束時，工作人員會在活動結束後立刻離開。
 - 產生亂數的 `_rng` 目前放在 `population.py`，被 `student_participant_policy.py` 共用。之後可以搬到共用工具模組。
