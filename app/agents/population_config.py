@@ -454,8 +454,22 @@ _CAMPUS_OPEN_DAY = _derive(_CONFERENCE, {
     }}},
 })
 
+_CAMP = _derive(_CONFERENCE, {
+    "name": "camp",
+    "description": "營隊：學員全程參加、依小隊行動，不會因參與意願或等候而自行離開，休息由議程安排。",
+    "role_aliases": {**{a: "participant" for a in (
+                        "camper", "campers", "隊員", "小隊員", "學員", "營員", "營隊學員")},
+                     **{a: "staff" for a in ("counselor", "counselors", "隊輔", "小隊輔", "輔導員")}},
+    "roles": {"participant": {"behavior_params": {
+        "leave_rate_per_hour": 0.0,      # 全程參加
+        "rest_rate_per_hour": 0.0,       # 休息排在議程裡，不會自行脫隊休息
+        "impatient_leave_scale": 0.0,    # 等候久也不會離營
+    }}},
+})
+
 PRESETS: dict[str, dict[str, Any]] = {
     "conference": _CONFERENCE,
+    "camp": _CAMP,
     "accompanying_children": _ACCOMPANYING_CHILDREN,
     "mobility_assistance": _MOBILITY_ASSISTANCE,
     "campus_open_day": _CAMPUS_OPEN_DAY,

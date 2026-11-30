@@ -36,10 +36,17 @@ beliefs（由引擎依行動結果更新）：
   之後仍未補辦就 LEAVE（reason = required_closed）。
   是否請求過看 late_requested，不看 asked_about（排隊時不耐煩問過，不代表請求過補辦）。
 
+提早離開與休息
+--------------
+每完成一個活動，依「該活動的時長」換算一次機率：
+    p = 1 − exp(−每小時發生率 ×（1 − 參與意願）× 活動小時數)
+所以整場累積的離開機率取決於總時間，不會因為議程切得越細（活動越多）就越多人離開。
+每小時發生率用 leave_rate_per_hour / rest_rate_per_hour 設定；全程參加的活動（例如營隊）設 0。
+
 goals
 -----
 AgentProfile.goals 可放活動 id 或主題（lecture / workshop / social），
-符合的活動在選擇時加 GOAL_BONUS。PopulationGenerator 目前不填 goals
+符合的活動在選擇時加 goal_bonus（預設 GOAL_BONUS）。PopulationGenerator 目前不填 goals
 （template 沒有活動資訊），可由情境設定或其他模組指定。
 
 可追溯性：每個 ActionProposal.payload 都包含 reason 與 trace（用到的數值）。
@@ -48,6 +55,7 @@ AgentProfile.goals 可放活動 id 或主題（lecture / workshop / social），
 """
 from __future__ import annotations
 
+import math
 from typing import Any, Iterable
 
 from app.agents.agenda import (
@@ -63,13 +71,24 @@ from app.contracts.schemas import (
 __all__ = ["ParticipantPolicy", "build_slots", "IDLE", "MOVING", "QUEUING", "ATTENDING",
            "RESTING", "LEFT"]
 
-# 決策參數（第一版預設值，尚未校準）
+# 決策參數的預設值（尚未校準）。都可以用建構子參數或設定檔的 behavior_params 覆蓋。
 WAIT_PENALTY = 0.5          # utility 中等候時間（以 patience 為單位）的權重
 CHOICE_NOISE = 0.05         # 選擇活動時的個人隨機擾動
 GOAL_BONUS = 0.5            # 活動符合 profile.goals 時的 utility 加分
-LEAVE_AFTER_ACTIVITY = 0.3  # 完成活動後離開機率 = 此值 ×（1 − 參與意願）
-REST_AFTER_ACTIVITY = 0.3   # 完成活動後休息機率 = 此值 ×（1 − 參與意願）
+LEAVE_RATE_PER_HOUR = 0.3   # 提早離開的每小時發生率（意願 0 的人）；見 _hourly_probability
+REST_RATE_PER_HOUR = 0.3    # 中途休息的每小時發生率（意願 0 的人）
+REST_DURATION_MIN = (5.0, 15.0)  # 休息分鐘數的範圍（均勻分布）
+IMPATIENT_LEAVE_SCALE = 1.0  # 等太久時放棄離開的機率 = 此值 ×（1 − 參與意願）
 SWITCH_MARGIN_MIN = 2.0     # 另一個選項至少要少等這麼多分鐘才換隊
+
+
+def _hourly_probability(rate_per_hour: float, willingness: float, hours: float) -> float:
+    """把每小時發生率換成「這段時間內至少發生一次」的機率：1 − exp(−rate ×（1 − 意願）× 小時）。
+
+    以活動時間而不是活動數量計算，所以 19 個 20 分鐘的活動和 1 個 6 小時多的活動，
+    累積的離開機率相同；不會因為議程切得細就讓大部分人中途離開。
+    """
+    return 1.0 - math.exp(-max(rate_per_hour, 0.0) * max(1.0 - willingness, 0.0) * max(hours, 0.0))
 
 
 def _infer_topic(activity_id: str) -> str | None:
@@ -90,8 +109,48 @@ class ParticipantPolicy:
         activity_topics: dict[str, str] | None = None,
         required_activities: Iterable[str] | None = None,
         seed: int = 0,
+        *,
+        leave_rate_per_hour: float = LEAVE_RATE_PER_HOUR,
+        rest_rate_per_hour: float = REST_RATE_PER_HOUR,
+        rest_duration_min: tuple[float, float] | list[float] = REST_DURATION_MIN,
+        impatient_leave_scale: float = IMPATIENT_LEAVE_SCALE,
+        wait_penalty: float = WAIT_PENALTY,
+        choice_noise: float = CHOICE_NOISE,
+        goal_bonus: float = GOAL_BONUS,
+        switch_margin_min: float = SWITCH_MARGIN_MIN,
     ):
+        """決策參數（全部可由設定檔的 behavior_params 指定）：
+
+        leave_rate_per_hour    提早離開的每小時發生率；全程參加的活動（如營隊）設 0
+        rest_rate_per_hour     中途休息的每小時發生率；設 0 代表不會自行休息
+        rest_duration_min      休息分鐘數範圍 [最短, 最長]
+        impatient_leave_scale  等太久時放棄離開的機率倍數（0～1）；設 0 代表不會因等候而離開
+        wait_penalty / choice_noise / goal_bonus / switch_margin_min  選擇與換隊的權重
+        """
+        rest_lo, rest_hi = (float(x) for x in rest_duration_min)
+        checks = {
+            "leave_rate_per_hour": leave_rate_per_hour >= 0,
+            "rest_rate_per_hour": rest_rate_per_hour >= 0,
+            "rest_duration_min": 0 <= rest_lo <= rest_hi,
+            "impatient_leave_scale": 0 <= impatient_leave_scale <= 1,
+            "wait_penalty": wait_penalty >= 0,
+            "choice_noise": choice_noise >= 0,
+            "switch_margin_min": switch_margin_min >= 0,
+        }
+        bad = [k for k, ok in checks.items() if not ok]
+        if bad:
+            raise ValueError(f"參數超出範圍：{bad}")
+        self.leave_rate = float(leave_rate_per_hour)
+        self.rest_rate = float(rest_rate_per_hour)
+        self.rest_range = (rest_lo, rest_hi)
+        self.impatient_leave_scale = float(impatient_leave_scale)
+        self.wait_penalty = float(wait_penalty)
+        self.choice_noise = float(choice_noise)
+        self.goal_bonus = float(goal_bonus)
+        self.switch_margin = float(switch_margin_min)
+
         acts = list(activities)
+        self.duration = {a.id: a.duration_min for a in acts}
         self.seed = seed
         self.topics = {a.id: (activity_topics or {}).get(a.id) or _infer_topic(a.id) for a in acts}
         self.slots = build_slots(acts)
@@ -162,18 +221,22 @@ class ParticipantPolicy:
         if completed and state.status in (IDLE, RESTING):
             last = completed[-1]
             willingness = float(attrs.get("participation_willingness", 0.7))
+            # 依剛完成活動的時長換算機率：累積的離開／休息機率取決於時間，不取決於活動數量
+            hours = self.duration.get(last, 0.0) / 60.0
             roll = _rng(self.seed, profile.agent_id, "after", last).random()
-            p_leave = LEAVE_AFTER_ACTIVITY * (1 - willingness)
+            p_leave = _hourly_probability(self.leave_rate, willingness, hours)
             if roll < p_leave:
                 return propose(ActionType.LEAVE, "low_willingness", after_activity=last,
-                               roll=round(roll, 3), p_leave=round(p_leave, 3))
-            p_rest = REST_AFTER_ACTIVITY * (1 - willingness)
+                               roll=round(roll, 3), p_leave=round(p_leave, 4),
+                               leave_rate_per_hour=self.leave_rate, hours=round(hours, 3))
+            p_rest = _hourly_probability(self.rest_rate, willingness, hours)
             already_rested = beliefs.get("rest_after") == last
             if not already_rested and roll < p_leave + p_rest:
-                duration = round(5 + 10 * _rng(self.seed, profile.agent_id, "rest", last).random(), 1)
+                lo, hi = self.rest_range
+                duration = round(lo + (hi - lo) * _rng(self.seed, profile.agent_id, "rest", last).random(), 1)
                 return propose(ActionType.REST, "short_break", after_activity=last,
                                duration_min=duration, until_min=round(now + duration, 2),
-                               roll=round(roll, 3))
+                               roll=round(roll, 3), p_rest=round(p_rest, 4))
 
         # 6. 選擇目標並前往／加入
         target, reason, trace = self._choose(profile, state, observation, slot)
@@ -220,8 +283,8 @@ class ParticipantPolicy:
         pref = prefs.get(topic, default) if topic else default
         patience = max(float(attrs.get("patience_min", 10.0)), 0.1)
         wait = observation.perceived_waits.get(activity_id, 0.0)
-        goal = GOAL_BONUS if (activity_id in profile.goals or (topic and topic in profile.goals)) else 0.0
-        return pref + goal - WAIT_PENALTY * wait / patience
+        goal = self.goal_bonus if (activity_id in profile.goals or (topic and topic in profile.goals)) else 0.0
+        return pref + goal - self.wait_penalty * wait / patience
 
     def _choose(self, profile, state, observation, slot: Slot) -> tuple[str, str, dict]:
         if state.active_goal in slot.ids:
@@ -232,7 +295,7 @@ class ParticipantPolicy:
         if profile.attributes.get("group_role") == "member" and group_target in slot.ids:
             return group_target, "follow_group", {"group_id": profile.attributes.get("group_id")}
         rng = _rng(self.seed, profile.agent_id, "choose", slot.start)
-        scores = {aid: self._utility(profile, aid, observation) + CHOICE_NOISE * rng.gauss(0, 1)
+        scores = {aid: self._utility(profile, aid, observation) + self.choice_noise * rng.gauss(0, 1)
                   for aid in slot.ids}
         best = max(scores, key=lambda k: (scores[k], k))
         return best, "best_utility", {"utilities": {k: round(v, 3) for k, v in scores.items()},
@@ -257,7 +320,7 @@ class ParticipantPolicy:
                 if aid != target and aid in observation.perceived_waits}
         if alts:
             alt = min(alts, key=lambda k: (alts[k], k))
-            if alts[alt] + SWITCH_MARGIN_MIN < here:
+            if alts[alt] + self.switch_margin < here:
                 return propose(ActionType.MOVE, "switch_queue", alt, **trace,
                                current_wait=here, alt_wait=alts[alt])
         # 詢問工作人員（每個活動最多一次）
@@ -269,7 +332,7 @@ class ParticipantPolicy:
         if target in self.required:
             return propose(ActionType.WAIT, "impatient_but_required", target, **trace)
         roll = _rng(self.seed, profile.agent_id, "give_up", target).random()
-        p_leave = 1 - float(attrs.get("participation_willingness", 0.7))
+        p_leave = self.impatient_leave_scale * (1 - float(attrs.get("participation_willingness", 0.7)))
         if roll < p_leave:
             return propose(ActionType.LEAVE, "impatient_leave", target, **trace,
                            roll=round(roll, 3), p_leave=round(p_leave, 3))
