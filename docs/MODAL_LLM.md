@@ -166,7 +166,7 @@ print(response.choices[0].message.content)
 
 - **timeout 至少 600 秒**，不然第一次呼叫會在模型開機途中逾時。
 - **`model` 要完全一樣**：`Qwen/Qwen2.5-7B-Instruct`。
-- **長度上限**：prompt 加回應最多 8192 token（部署檔的 `MAX_MODEL_LEN`）。
+- **長度上限**：prompt 加回應最多 32768 token（部署檔的 `MAX_MODEL_LEN`）。
 - **同時請求**：一台 GPU 最多同時處理 32 個請求，超過的會排隊。
 
 ## 9. 用完記得關掉

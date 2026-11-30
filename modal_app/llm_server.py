@@ -19,7 +19,7 @@ import modal
 MODEL_NAME = os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
 # 依序嘗試，前面的缺貨就用後面的（以逗號分隔）；14B 以上改 "L40S"、"A100-80GB" 或 "H100"
 GPU = os.environ.get("LLM_GPU", "L4,A10,L40S").split(",")
-MAX_MODEL_LEN = 8192
+MAX_MODEL_LEN = 32768  # Qwen2.5-7B 原生上限；知識庫生成需要放入整份企劃書
 PORT = 8000
 
 # 部署檔在 Modal 容器裡會被重新 import，容器內沒有本機的環境變數，

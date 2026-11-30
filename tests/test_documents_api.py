@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from app.api.documents import get_llm
 from app.llm.adapter import LLMError
 from app.main import app
-from tests.test_knowledge import PLAN, FakeLLM, _kb_json
+from tests.test_knowledge import PLAN, FakeLLM
 
 
 @pytest.fixture
@@ -21,7 +21,7 @@ def _use_llm(llm):
 
 
 def test_knowledge_endpoint_returns_markdown_and_json(client):
-    _use_llm(FakeLLM(_kb_json()))
+    _use_llm(FakeLLM())
     r = client.post("/api/v1/documents/knowledge",
                     files={"file": ("camp.txt", PLAN.encode(), "text/plain")})
     assert r.status_code == 200, r.text
@@ -34,7 +34,7 @@ def test_knowledge_endpoint_returns_markdown_and_json(client):
 
 
 def test_knowledge_then_compile_then_experiment_payload(client):
-    _use_llm(FakeLLM(_kb_json()))
+    _use_llm(FakeLLM())
     md = client.post("/api/v1/documents/knowledge",
                      files={"file": ("camp.txt", PLAN.encode(), "text/plain")}).json()["markdown"]
 
@@ -74,7 +74,7 @@ def test_compile_rejects_bad_input(client, files, data, status):
 
 def test_knowledge_endpoint_reports_llm_failure(client):
     class Broken:
-        def generate_json(self, *a):
+        def generate_json(self, *a, **k):
             raise LLMError("LLM API 錯誤 503：busy")
     _use_llm(Broken())
     r = client.post("/api/v1/documents/knowledge", files={"file": ("camp.txt", PLAN.encode(), "text/plain")})

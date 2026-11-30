@@ -569,7 +569,7 @@ LLM_TIMEOUT_SECONDS=600
 LLM_LOG_DIR=
 ```
 
-部署方式見 `docs/MODAL_LLM.md`。輸入加輸出上限 8192 token，過長的企劃書目前無法產生知識庫。
+部署方式見 `docs/MODAL_LLM.md`。知識庫生成會分成約 14 次小呼叫：時程時間由規則找出，模型只判讀活動名稱、地點與組別，其餘欄位分題詢問並逐項核對引文。
 
 Docker Compose 會把這些變數傳進 api／worker 容器。在 Docker 外直接執行 Python 時，需先載入 `.env`，例如 `set -a; source .env; set +a`（`scripts/` 底下的腳本會自動讀取 `.env`）。
 

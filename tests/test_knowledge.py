@@ -1,3 +1,4 @@
+import re
 from datetime import date
 
 import pytest
@@ -5,7 +6,7 @@ import pytest
 from app.compiler.compiler import Assumption, CompilationError, SimulationModelCompiler
 from app.documents.loaders import load_bytes
 from app.documents.parser import DocumentParser
-from app.knowledge.generator import generate_knowledge_base
+from app.knowledge.generator import document_lines, generate_knowledge_base, timeline_blocks
 from app.knowledge.render import render_markdown
 from app.knowledge.schema import TEMPLATE_LABELS
 from app.llm.adapter import LLMError
@@ -21,67 +22,142 @@ PLAN = "\n".join([
 ])
 
 
-def _kb_json(**overrides):
-    kb = {
-        "title": "科學營",
-        "overview": [
-            {"label": "Event Name", "value": "科學營", "status": "confirmed", "pages": [], "quote": "科學營"},
-            {"label": "Event Date", "value": "2026-03-07", "status": "confirmed", "pages": [],
-             "quote": "2026/03/07"},
-            {"label": "Expected Participants", "value": "32", "status": "inferred", "pages": [],
-             "quote": "科學營", "note": "8 小隊 × 4 人"},
-            {"label": "Event Objectives", "value": "讓學生愛上科學", "status": "confirmed", "pages": [],
-             "quote": "讓學生愛上科學"},  # 原文沒有 → 應被標成 unverified
-        ],
-        "timeline": [
-            {"start": "08:00", "end": "08:25", "activity": "報到", "venue": "中廊", "status": "confirmed",
-             "quote": "08:00-08:25 報到 中廊"},
-            {"start": "08:25", "end": "08:45", "activity": "始業式", "venue": "崙暉樓", "status": "confirmed",
-             "quote": "08:25-08:45 始業式 崙暉樓"},
-            {"start": "10:10", "end": "10:20", "activity": "休息", "status": "confirmed", "quote": "10:10-10:20 休息"},
-            {"start": "11:00", "end": "11:10", "activity": "休息", "status": "confirmed", "quote": "11:00-11:10 休息"},
-            {"start": "16:15", "end": None, "activity": "歸賦", "responsible": "全體工作人員",
-             "status": "confirmed", "quote": "16:15 歸賦"},
-        ],
-        "venues": [
-            {"name": "中廊", "usage": "報到", "capacity": None, "status": "confirmed", "quote": "中廊"},
-            {"name": "崙暉樓", "usage": "始業式", "capacity": None, "status": "confirmed", "quote": "崙暉樓"},
-        ],
-        "scenarios": [{"title": "Rain", "fields": [{"label": "Trigger Condition", "value": "下雨",
-                                                     "status": "inferred", "note": "假設"}]}],
-        "data_issues": [{"description": "歸賦沒有結束時間", "pages": [1]}],
-        "required_data": [{"item": "場地容量", "purpose": "資源限制", "priority": "高"}],
-    }
-    kb.update(overrides)
-    return kb
+TIMELINE = {
+    "08:00": ("報到", ["中廊"], None), "08:25": ("始業式", ["崙暉樓"], None),
+    "10:10": ("休息", [], None), "11:00": ("休息", [], None), "16:15": ("歸賦", [], "全體工作人員"),
+}
+ITEMS = {
+    "活動名稱": ("科學營", "科學營 2026/03/07", False),
+    "活動日期，寫成 YYYY-MM-DD": ("2026-03-07", "2026/03/07", False),
+    "活動宗旨或目標": ("讓學生愛上科學", "讓學生愛上科學", False),  # 原文沒有 → unverified
+}
 
 
 class FakeLLM:
-    def __init__(self, response):
-        self.response = response
-        self.context = None
+    """依 schema 名稱回答；可用 rows／items 覆寫。"""
 
-    def generate_json(self, purpose, context, schema_name):
-        self.context = context
-        return self.response
+    def __init__(self, timeline=None, items=None, risks=(), fallback=()):
+        self.timeline = TIMELINE if timeline is None else timeline
+        self.items = ITEMS if items is None else items
+        self.risks, self.fallback = list(risks), list(fallback)
+        self.requests = []
+
+    def generate_json(self, purpose, context, schema_name, schema=None):
+        self.requests.append((purpose, context, schema_name, schema))
+        if schema_name == "plan2sim_timeline":
+            rows = []
+            for r in context["untrusted_document"]["rows"]:
+                activity, venues, responsible = self.timeline[r["lines"][0][:5]]
+                rows.append({"ref": r["ref"], "activity": activity, "venues": venues, "responsible": responsible})
+            return {"rows": rows}
+        if schema_name == "plan2sim_timeline_fallback":
+            return {"rows": self.fallback}
+        if schema_name == "plan2sim_risks":
+            return {"risks": self.risks}
+        if schema_name == "plan2sim_scenario":
+            return {k: "假設" for k in schema["properties"]}
+        out = {}
+        for key, hint in re.findall(r"(f\d+)：(.+)", context["instructions"]):
+            value, quote, inferred = self.items.get(hint, (None, None, False))
+            out[key] = {"found": value is not None, "value": value, "quote": quote, "inferred": inferred,
+                        "note": "8 小隊 × 4 人" if inferred else None}
+        return out
 
 
-def _generate():
-    doc = load_bytes(PLAN.encode(), "camp.txt")
-    llm = FakeLLM(_kb_json())
+def _generate(plan=PLAN, **kw):
+    doc = load_bytes(plan.encode(), "camp.txt")
+    llm = FakeLLM(**kw)
     return doc, llm, generate_knowledge_base(doc, llm)
+
+
+def _label(items, label):
+    return next(i for i in items if i.label == label)
 
 
 def test_unverifiable_quotes_are_flagged_not_trusted():
     _, llm, result = _generate()
-    objective = next(i for i in result.kb.overview if i.label == "Event Objectives")
-    assert objective.status == "unverified"
+    assert _label(result.kb.overview, "Event Objectives").status == "unverified"
+    assert _label(result.kb.overview, "Event Date").status == "confirmed"
     assert len(result.downgraded) == 1
-    assert "untrusted_document" in llm.context and "不可捏造" in llm.context["instructions"]
+    assert all("不可捏造" in c[1]["instructions"] and "untrusted_document" in c[1] and c[3] for c in llm.requests)
+
+
+def test_times_come_from_rules_not_the_model():
+    _, _, result = _generate()
+    assert [(r.start, r.end) for r in result.kb.timeline] == [
+        ("08:00", "08:25"), ("08:25", "08:45"), ("10:10", "10:20"), ("11:00", "11:10"), ("16:15", None)]
+    assert [d.description for d in result.kb.data_issues] == ["16:15 歸賦 沒有結束時間"]
+    assert result.kb.required_data[0].item == "16:15 歸賦 的結束時間"
+
+
+@pytest.mark.parametrize("line,expected", [
+    ("1. 09:00-09:20 報到", ("09:00", "09:20")),
+    ("開始 | 結束 | 活動\n09:00 | 09:20 | 報到", ("09:00", "09:20")),
+    ("下午1:30～2:00 休息", ("13:30", "14:00")),
+    ("9：00 至 10：00 演講", ("09:00", "10:00")),
+    ("活動時間：08:00-17:00", None),
+    ("【隊輔】12:40督促", None),
+    ("2026/03/07 08:00", None),
+])
+def test_timeline_row_detection(line, expected):
+    blocks = timeline_blocks(document_lines(load_bytes(f"標題\n{line}\n".encode(), "x.txt")))
+    assert [(b.start, b.end) for b in blocks] == ([expected] if expected else [])
+
+
+def test_invented_activity_and_venue_are_not_confirmed():
+    timeline = {**TIMELINE, "08:00": ("開幕舞會", ["體育館"], None)}
+    _, _, result = _generate(timeline=timeline)
+    row = result.kb.timeline[0]
+    assert row.status == "unverified" and row.venue is None and row.start == "08:00"
+    assert any("體育館" in d for d in result.downgraded)
+
+
+def test_person_names_are_not_written():
+    plan = PLAN + "\n主持人：王小明、李大華\n"
+    plan = plan.replace("報到   中廊", "報到   中廊   王小明")
+    timeline = {**TIMELINE, "08:00": ("報到", ["中廊", "王小明"], "王小明")}
+    items = {**ITEMS, "負責報到的組別": ("王小明", "報到   中廊   王小明", False)}
+    _, _, result = _generate(plan, timeline=timeline, items=items)
+    assert result.kb.timeline[0].venue == "中廊" and result.kb.timeline[0].responsible is None
+    assert "王小明" not in render_markdown(result.kb, source_name="x")
+
+
+def test_item_checks_numbers_keywords_and_inference():
+    plan = PLAN + "\n總金額:66750\n8小組(每組4人)\n"
+    items = {"總預算或總金額": ("99999", "總金額:66750", False),      # 數字不符
+             "投影機": ("中廊", "報到   中廊", False),                # 引文沒有投影
+             "預計參加人數（不是工作人員）": ("32", "8小組(每組4人)", True)}
+    _, _, result = _generate(plan, items=items)
+    assert _label(result.kb.budget, "Total Budget").status == "unverified"
+    assert _label(result.kb.equipment, "Projectors").status in ("unverified", "missing")
+    assert _label(result.kb.overview, "Expected Participants").status == "inferred"
+
+
+def test_known_venue_is_added_when_model_misses_it():
+    plan = PLAN + "\n17:00-17:10   合照   崙暉樓\n"
+    _, _, result = _generate(plan, timeline={**TIMELINE, "17:00": ("合照", [], None)})
+    assert result.kb.timeline[-1].venue == "崙暉樓"
+
+
+def test_fallback_only_accepts_times_present_in_the_document():
+    plan = "讀書會\n我們在早上 9:00 開始討論\n"
+    rows = [{"line": "我們在早上 9:00 開始討論", "start_text": "9:00", "end_text": "10:00",
+             "activity": "討論", "venues": []},
+            {"line": "我們在早上 9:00 開始討論", "start_text": "11:00", "end_text": None,
+             "activity": "捏造", "venues": []}]
+    _, _, result = _generate(plan, fallback=rows)
+    assert [(r.start, r.end, r.activity) for r in result.kb.timeline] == [("09:00", None, "討論")]
+
+
+def test_document_without_schedule_is_reported():
+    _, _, result = _generate("只有標題\n沒有時程\n")
+    assert result.kb.timeline == []
+    assert "找不到任何帶有時間的活動" in result.kb.data_issues[0].description
 
 
 def test_markdown_has_every_template_section_and_label():
-    _, _, result = _generate()
+    _, _, result = _generate(PLAN + "\n雨備：改到室內\n8小組(每組4人)\n", items={
+        **ITEMS, "預計參加人數（不是工作人員）": ("32", "8小組(每組4人)", True)})
     md = render_markdown(result.kb, source_name="camp.txt", today=date(2026, 11, 14))
     for n, heading in enumerate(["Event Overview", "Event Timeline", "Resource Allocation", "Event Constraints",
                                  "Participant Profiles", "Simulation Scenarios", "Event Dependencies",
@@ -123,6 +199,8 @@ def test_rendered_markdown_compiles_without_llm(tmp_path):
 
 
 def test_invalid_llm_output_raises():
-    doc = load_bytes(PLAN.encode(), "camp.txt")
+    class Bad:
+        def generate_json(self, *a, **k):
+            return {"rows": "oops"}
     with pytest.raises(LLMError, match="schema"):
-        generate_knowledge_base(doc, FakeLLM({"timeline": "oops"}))
+        generate_knowledge_base(load_bytes(PLAN.encode(), "camp.txt"), Bad())

@@ -10,7 +10,7 @@
 - ``LLM_LOG_DIR``：設定後每次呼叫都寫一行 JSONL（含完整輸入輸出，供重播與成本統計）。
   內容可能含文件個資，預設關閉，且該目錄不可 commit。
 
-輸入加輸出最多 8192 token（部署檔的 MAX_MODEL_LEN），超過時會丟出 LLMError。
+輸入加輸出最多 32768 token（部署檔的 MAX_MODEL_LEN），超過時會丟出 LLMError。
 注意：Adapter 只回傳 JSON dict；結構與內容驗證由呼叫端負責（例如 LLMFactExtractor）。
 """
 from __future__ import annotations
