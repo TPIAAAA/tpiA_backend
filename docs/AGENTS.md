@@ -5,6 +5,7 @@
 | 模組 | 檔案 | 做什麼 |
 |---|---|---|
 | 人口產生器 | [population.py](../app/agents/population.py) | 依 `AgentTemplate` 產生可重現的 `AgentProfile` |
+| 人口設定 | [population_config.py](../app/agents/population_config.py) | 分布參數、小組人數、角色對照；內建 conference / family / senior |
 | 參與者策略 | [student_participant_policy.py](../app/agents/student_participant_policy.py) | 參與者每個時間點要做什麼（FSM + utility） |
 | 工作人員策略 | [staff_policy.py](../app/agents/staff_policy.py) | 工作人員的 SOP、求助與調度 |
 | 共用議程工具 | [agenda.py](../app/agents/agenda.py) | 時段分組、依賴排序、活動實際狀態判斷 |
@@ -42,9 +43,11 @@ print(action.action_type, action.payload["reason"])
 ## 2. 人口產生器 `PopulationGenerator`
 
 ```python
-PopulationGenerator(topics=("lecture", "workshop", "social"), strict_roles=False)
+PopulationGenerator(config="conference", topics=None, strict_roles=False)
     .generate(templates: list[AgentTemplate], seed: int) -> list[AgentProfile]
 ```
+
+所有參數（分布、小組人數、組內相關、角色對照）都來自**人口設定** `PopulationConfig`，不同主題的活動只要換設定、不用改程式，詳見 [2.5 人口設定](#25-人口設定)。以下 2.2–2.4 列的是預設設定 `conference` 的值。
 
 ### 2.1 基本規則
 
@@ -56,7 +59,7 @@ PopulationGenerator(topics=("lecture", "workshop", "social"), strict_roles=False
 
 ### 2.2 角色對照
 
-`role` 會先經過 `ROLE_ALIASES` 對照表（不分大小寫，支援中文和複數）：
+`role` 會先經過設定中的 `role_aliases` 對照表（不分大小寫，支援中文和複數）：
 
 | 標準角色 | 可用的 role 寫法 |
 |---|---|
@@ -64,7 +67,7 @@ PopulationGenerator(topics=("lecture", "workshop", "social"), strict_roles=False
 | `staff` | staff、staffs、staff member(s)、worker(s)、工作人員、職員 |
 
 - `agent_id` 前綴使用標準角色，例如 `role="參與者"` → `participant_0001`；`AgentProfile.role` 保留原本的字串。
-- 不認得的角色（例如 `volunteer`、`志工`）只會產生步速和參與意願，並發出 `UserWarning`。要讓它們有完整特徵，請加進 `ROLE_ALIASES`。
+- 不認得的角色（例如 `volunteer`、`志工`）只會產生設定中 `generic` 的特徵（預設是步速和參與意願），並發出 `UserWarning`。要讓它們有完整特徵，請在設定的 `role_aliases` 對應到既有角色，或在 `roles` 新增一種角色（見 2.5）。
 - `strict_roles=True` 時，不認得的角色直接丟出 `ValueError`。
 
 ### 2.3 產生的特徵（`AgentProfile.attributes`）
@@ -93,8 +96,8 @@ PopulationGenerator(topics=("lecture", "workshop", "social"), strict_roles=False
 
 **所有角色都有**
 
-- `population_meta`：產生器版本（目前 `population-v2`）、seed、來源 template、`role_kind`、`behavior_modules`。
-- `provenance`：每個特徵用的分布、參數、範圍、組內相關係數，以及 `calibrated: False`。
+- `population_meta`：產生器版本（目前 `population-v3`）、設定名稱 `config`、設定雜湊 `config_fingerprint`、seed、來源 template、`role_kind`、`behavior_modules`。
+- `provenance`：由設定自動產生，記錄每個特徵用的分布、參數、範圍、組內相關係數、`calibrated`，以及設定有填時的 `source`。因為直接從設定產生，內容一定和實際使用的參數一致。
 
 ### 2.4 小組內的相關性
 
@@ -107,6 +110,87 @@ PopulationGenerator(topics=("lecture", "workshop", "social"), strict_roles=False
 | `arrival_offset_min` | 0.9 | 通常一起抵達 |
 
 實作上，個人與小組因子的負荷量取 √rho，這樣成員之間的相關係數才會等於 rho。
+
+### 2.5 人口設定
+
+設定定義在 [population_config.py](../app/agents/population_config.py)。有三種取得方式：
+
+```python
+from app.agents.population import PopulationGenerator
+from app.agents.population_config import PopulationConfig
+
+# 1. 內建 preset
+gen = PopulationGenerator(config="family")
+
+# 2. JSON 檔（可先從 preset 匯出再修改）
+PopulationConfig.preset("conference").to_file("configs/my_event.json")
+gen = PopulationGenerator(config="configs/my_event.json")
+
+# 3. 在 preset 上只改幾個值
+cfg = PopulationConfig.preset("conference").with_overrides(
+    {"roles": {"participant": {"attributes": {"walking_speed_mps": {"mean": 1.2}}}}},
+    name="rainy_day",
+)
+gen = PopulationGenerator(config=cfg)
+```
+
+**內建 preset**（都是示意值，`calibrated: False`）
+
+| preset | 適用情境 | 和 conference 的主要差異 |
+|---|---|---|
+| `conference`（預設） | 研討會、講座、校園活動 | — |
+| `family` | 親子活動 | 步速 1.10 m/s、耐心中位數 7 分、3–4 人小組最多、組內相關更高 |
+| `senior` | 長者活動 | 步速 0.95 m/s、平均提早 15 分到、較常詢問、多為 1–2 人 |
+
+**設定的欄位**
+
+| 欄位 | 說明 |
+|---|---|
+| `name` / `description` | 設定名稱與說明，名稱會寫進 `population_meta.config` |
+| `calibrated` / `source` | 是否已校準、參數來源；會寫進每個特徵的 `provenance` |
+| `topics` | 主題偏好的類別 |
+| `roles` | 每種角色要產生哪些特徵（`attributes`），以及分組方式 `grouping`：`groups`（結伴小組）、`teams`（依序分隊）或不分組 |
+| `generic` | 不認得的角色用這組特徵 |
+| `role_aliases` | role 的各種寫法 → `roles` 的 key |
+| `group_size_weights` | 小組人數 → 比例 |
+| `group_member_corr` | 同組任兩人之間的相關係數（只能用在 normal / lognormal / probit 分布） |
+| `team_size` | 每隊人數 |
+
+**特徵分布**（`roles.<角色>.attributes.<特徵>`）
+
+| `dist` | 必要參數 | 說明 |
+|---|---|---|
+| `normal` | `mean`、`sd` | 常態分布 |
+| `lognormal` | `sigma`，加上 `median` 或 `median_by` | 對數常態。`median_by` 讓中位數依前面的類別特徵決定，例如依 `experience_level` |
+| `probit` | `shift` | 輸出 = lo + (hi − lo) × Φ(shift + z)，`clip` 指定 (lo, hi)，預設 0–1 |
+| `beta` | `a`、`b` | Beta 分布（0–1） |
+| `categorical` | `weights` | 依比例抽一個類別 |
+| `dirichlet` | `alpha` | 對 `topics` 產生總和為 1 的偏好 |
+
+共用選項：`clip`（上下限）、`round`（小數位數，預設 3）、`note`（說明，會寫進 provenance）。
+
+**覆蓋規則**
+
+- `with_overrides` 是深層合併：只寫要改的值，其他沿用。
+- 比例表 `group_size_weights`、`weights`、`median_by` 會**整份取代**，不和原本的合併。
+- 值設成 `None` 代表刪除該欄位。
+- 設定不合法時（缺參數、相關係數超出 0–1、對 beta 分布設組內相關、對照到不存在的角色等），會在載入時就丟出 `ValidationError`。
+
+**新增角色**：不用改程式，在設定裡加一個角色就好。例如講者：
+
+```python
+cfg = PopulationConfig.preset("conference").with_overrides({
+    "roles": {"speaker": {"attributes": {
+        "walking_speed_mps": {"dist": "normal", "mean": 1.3, "sd": 0.1, "clip": [0.6, 2.0]},
+        "talk_overrun_min": {"dist": "lognormal", "median": 3.0, "sigma": 0.6, "round": 1},
+    }}},
+    "role_aliases": {"講者": "speaker"},
+})
+```
+
+注意：新角色只會有人口特徵，還沒有對應的行為策略。
+
+**可重現**：相同的設定 + templates + seed 一定得到相同結果。設定內容改變時，`config_fingerprint` 也會跟著變，可以用它確認兩次模擬用的是不是同一份參數。
 
 ## 3. 參與者策略 `ParticipantPolicy`
 
@@ -252,19 +336,23 @@ StaffPolicy.from_model(model, **kwargs)
 ## 7. 測試
 
 ```powershell
-python -m pytest tests/test_population.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py -q
+python -m pytest tests/test_population.py tests/test_population_config.py tests/test_participant_policy.py tests/test_staff_policy.py tests/test_agent_review_fixes.py -q
 ```
 
 | 測試檔 | 涵蓋內容 |
 |---|---|
 | `test_population.py` | 人數、ID 不重複、可重現、數值範圍、分組 |
+| `test_population_config.py` | preset、JSON 檔、覆蓋設定、自訂角色、設定驗證 |
 | `test_participant_policy.py` | 參與者各種決策情境、可重現、不修改輸入 |
 | `test_staff_policy.py` | 輪值、求助、調度權限、休息、下班 |
 | `test_agent_review_fixes.py` | 活動延遲、遲到與報到、depends_on、時段重疊、中文角色名、組內相關係數、隊長增援、goals |
 
 ## 8. 已知限制與待辦
 
-- **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`，需要補上實測資料或文獻來源。
+- **參數未校準**：所有分布和決策門檻都是暫定值，`provenance` 標示 `calibrated: False`。校準後可以存成新的設定檔，並填上 `calibrated: true` 和 `source`。
+- **行為策略的門檻還寫死在程式裡**：人口參數已經可以設定，但 policy 的門檻（例如等候超過 10 分鐘算過載、完成活動後離開的機率）還是程式裡的常數。
+- **一個情境只能用一份人口設定**：目前不能在同一場活動裡混合多個族群（例如 70% 學生、30% 家長），之後可以再加入族群分層。
+- **選設定不經過 API**：`AgentTemplate` 沒有欄位可以指定設定，目前要在建立 `PopulationGenerator` 時傳入。若要從 API 或 IR 選設定，需要修改共用 schema 並經全組審查。
 - **goals 沒有自動產生**：policy 會讀 `goals`，但產生器不會填，因為 `AgentTemplate` 沒有活動資訊。需要決定由情境設定還是其他模組指定。
 - **還沒接上引擎**：需要負責 `WorldEngine` 的組員依第 5 節實作狀態更新與訊息轉送。
 - **下班不含收場時間**：活動延遲並在預定下班時間之後才結束時，工作人員會在活動結束後立刻離開。
