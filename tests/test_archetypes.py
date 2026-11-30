@@ -3,10 +3,12 @@ import copy
 import pytest
 
 from app.agents.archetypes import (
-    ArchetypeError, assign_goals, generate_archetypes, load_archetypes, load_or_generate, save_archetypes,
+    Archetype, ArchetypeError, ArchetypeSet, assign_goals, generate_archetypes, interest_choices, load_archetypes,
+    load_or_generate,
 )
 from app.agents.population import PopulationGenerator
-from app.contracts.schemas import AgentProfile, AgentTemplate
+from app.agents.student_participant_policy import ParticipantPolicy
+from app.contracts.schemas import AgentProfile, AgentState, AgentTemplate, Observation
 from app.llm.adapter import LLMError
 from app.simulation.examples import demo_model
 
@@ -14,7 +16,8 @@ COUNTS = {"participant": 3, "staff": 2}
 
 
 def _items(prefix, n):
-    return {"archetypes": [{"label": f"{prefix}類型{i}", "goals": [f"{prefix}目標{i}"]} for i in range(n)]}
+    extra = {"interests": ["lecture"]} if prefix == "參與" else {}
+    return {"archetypes": [{"label": f"{prefix}類型{i}", "goals": [f"{prefix}目標{i}"], **extra} for i in range(n)]}
 
 
 class FakeLLM:
@@ -47,9 +50,9 @@ def test_one_call_per_role_with_schema():
 
 @pytest.mark.parametrize("bad", [
     _items("參與", 2),                                                  # 數量不足
-    {"archetypes": [{"label": "同", "goals": ["一"]}] * 3},              # 重複
-    {"archetypes": [{"label": f"欢{i}", "goals": [f"目標{i}"]} for i in range(3)]},  # 簡體字
-    {"archetypes": [{"label": f"類{i}", "goals": []} for i in range(3)]},  # 沒有 goals
+    {"archetypes": [{"label": "同", "goals": ["一"], "interests": ["lecture"]}] * 3},              # 重複
+    {"archetypes": [{"label": f"欢{i}", "goals": [f"目標{i}"], "interests": ["lecture"]} for i in range(3)]},  # 簡體字
+    {"archetypes": [{"label": f"類{i}", "goals": [], "interests": ["lecture"]} for i in range(3)]},  # 沒有 goals
     {"wrong": []},
 ])
 def test_retries_on_bad_content(bad):
@@ -81,6 +84,8 @@ def test_save_load_and_replay_without_llm(tmp_path):
     assert replay.digest == first.digest
     with pytest.raises(ArchetypeError):
         load_or_generate(path, FakeLLM(), "別的活動", COUNTS)
+    with pytest.raises(ArchetypeError):
+        load_or_generate(path, FakeLLM(), "音樂會", COUNTS, choices=["其他"])
 
 
 def test_assign_is_reproducible_and_keeps_numeric_traits():
@@ -110,3 +115,44 @@ def test_existing_goals_and_unknown_roles_untouched():
     ps = [AgentProfile(agent_id="p1", role="participant", goals=["原本"]),
           AgentProfile(agent_id="v1", role="volunteer")]
     assert assign_goals(ps, _set(), 1) == ps
+
+
+def test_chinese_roles_get_goals():
+    ps = PopulationGenerator().generate([AgentTemplate(role="參與者", count=2),
+                                         AgentTemplate(role="工作人員", count=2)], 1)
+    out = assign_goals(ps, _set(), 1)
+    assert [x.goals[0][:2] for x in out] == ["參與", "參與", "工作", "工作"]
+
+
+def test_interests_are_limited_to_choices_and_only_asked_for_participants():
+    llm = FakeLLM({"archetypes": [{"label": "類", "goals": ["目標"], "interests": ["不在清單"]}]},
+                  {"archetypes": [{"label": "類", "goals": ["目標"], "interests": ["社團介紹", "社團介紹"]}]},
+                  {"archetypes": [{"label": "員", "goals": ["服務"]}]})
+    out = generate_archetypes(llm, "迎新", {"participant": 1, "staff": 1}, choices=["社團介紹", "演講"])
+    assert out.archetypes["participant"][0].interests == ["社團介紹"]
+    assert len(llm.calls) == 3 and "choices" not in llm.calls[2][1]
+
+
+def test_interest_choices_only_list_parallel_activities():
+    assert interest_choices(demo_model()) == ["workshop_A", "workshop_B"]
+    single = demo_model().model_copy(update={"activities": demo_model().activities[:2]})
+    assert interest_choices(single) == ["lecture", "workshop", "social"]
+
+
+def test_interests_change_participant_choices():
+    profiles = PopulationGenerator().generate([AgentTemplate(role="參與者", count=200)], 1)
+    policy = ParticipantPolicy.from_model(demo_model())
+    done = {"completed": ["checkin", "keynote"], "started_activities": ["checkin", "keynote"],
+            "finished_activities": ["checkin", "keynote"]}
+
+    def share_b(interests):
+        s = ArchetypeSet(event="e", archetypes={"participant": [
+            Archetype(label="類", goals=["參加現場活動"], interests=interests)]})
+        targets = [policy.decide(p, AgentState(agent_id=p.agent_id, location="keynote", beliefs=done),
+                                 Observation(agent_id=p.agent_id, sim_time_min=50)).payload.get("target")
+                   for p in assign_goals(profiles, s, 1)]
+        chosen = [t for t in targets if t]
+        return chosen.count("workshop_B") / len(chosen)
+
+    assert 0.3 < share_b([]) < 0.7
+    assert share_b(["workshop_B"]) > 0.95
