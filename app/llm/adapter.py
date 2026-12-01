@@ -59,6 +59,8 @@ class StudentLLMAdapter:
                     "temperature": 0.2,
                 },
                 timeout=self.timeout,
+                # Modal 請求超過約 150 秒（例如 cold start）時會回 303，要跟著轉址才拿得到結果
+                follow_redirects=True,
             )
             resp.raise_for_status()
         except httpx.HTTPError as exc:

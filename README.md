@@ -2,7 +2,7 @@
 
 > **目前狀態：研究／教學起始框架，不是已完成的 Plan2Sim 產品。**
 >
-> 本 repository 已打通最小的 API、資料庫、同步／非同步模擬與 CI 骨架；文件理解、模型編譯、真實 Agent 行為、情境實驗、風險分析、最佳化及決策報告仍待實作。
+> 本 repository 已打通最小的 API、資料庫、同步／非同步模擬與 CI 骨架；Agent 人口模型與規則式行為策略已實作，並可在 sandbox 中整場模擬，但**尚未接進 WorldEngine**。文件理解、模型編譯、情境實驗、風險分析、最佳化及決策報告仍待實作。
 
 產品需求與長期設計以 [Plan2Sim 系統設計文件](https://docs.google.com/document/d/1-bWjf-o2V5uw3KFQVQRwwzUFUH72w_IFCWD_FKGQ6bg/edit) 為基礎。本 README 以 **repository 目前實際程式碼** 為準，將目標設計和已完成能力分開描述。
 
@@ -113,28 +113,34 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - 只有 activity、dependency、duration 與 resource capacity。
 - 沒有 Authoritative World State 的完整 entity／space／message／belief 狀態。
 - 沒有移動、排隊服務率、取消、恢復流程、外部事件注入或空間路徑。
-- Agent 尚未進入 WorldEngine 的事件循環；demo 的 200 位 participant 只存在於 IR metadata。
+- Agent 尚未進入 WorldEngine 的事件循環；demo 的 200 位 participant 在 WorldEngine 中只存在於 IR metadata。Agent 的整場模擬目前在 `app/agents/sandbox.py` 進行（見 3.4）。
 - EventLog 尚未持久化為可重播的 run event stream。
 
 ### 3.4 Agent 與人因行為
 
-🟡 已完成契約骨架：
+🟡 人口模型與規則式行為策略已實作，可在 sandbox 中整場模擬；**尚未接進 WorldEngine**。完整說明見 [`docs/AGENTS.md`](docs/AGENTS.md)。
 
-- `AgentPolicy` Protocol。
-- `NoOpPolicy` 測試政策，只回傳 `WAIT`。
-- `AgentProfile`、`AgentState`、`Observation` 與 `ActionProposal`。
-- `ActionValidator` 可拒絕 action／state 的 agent ID 不一致。
-- Participant、Staff、Population Generator 的模組位置已建立。
+✅ 已完成：
+
+- `AgentPolicy` Protocol、`NoOpPolicy`、`ActionValidator`（agent ID 檢查）與共用 Agent 契約。
+- **Synthetic Population**（`population.py`）：依 `AgentTemplate` 產生可重現的 `AgentProfile`，每個特徵都有 `provenance` 來源紀錄。
+- **人口設定**（`population_config.py`）：分布參數、小組人數、組內相關、角色對照都是設定；內建 `conference`、`camp`、`accompanying_children`、`mobility_assistance`、`campus_open_day`，也可讀 JSON 或只覆蓋部分值。
+  - 族群分層：同一角色可混合多個族群，以小組為單位分配，人數比例符合設定。
+  - 需求型族群只調整可及性與情境需求（步速、同行人數），不依身分假設個性，符合 [研究界線](docs/RESEARCH_GUARDRAILS.md) 第 3 條。
+- **ParticipantPolicy**：抵達、必要活動（報到）、依偏好與等候時間選場次、排隊耐心、換隊、求助、休息、離開、跟隨小組；決策參數可用設定調整，離開與休息依活動時長計算。
+- **StaffPolicy**：依議程輪值、過載時求助／增援／調度（只有隊長可調度）、不忙時休息、下班；可限定站點。
+- **ScheduledRolePolicy**：講者、表演者提早到場、待命、上場、離開。
+- **AgentRuntime**：依角色分派到對應 policy；角色的行為與參數寫在設定裡，新增角色（講者、保全、志工、引導員……）不用改程式。
+- **Sandbox**（`sandbox.py`）：依引擎約定運作的最小世界，讓所有 agent 走完整場活動，報告活動延誤、隊伍、離開原因與異常警告；也是 WorldEngine 接 Agent 的參考實作。
+- 所有 policy 都可重現（相同 seed 相同決策）、可追溯（payload 帶 `reason` 與 `trace`），並以活動**實際**狀態處理延遲。
 
 ⬜ 尚未完成：
 
-- ParticipantPolicy 與 StaffPolicy 的實際決策策略。
-- Synthetic Population 與相關參數抽樣。
-- Agent 的 Goal、Belief、局部 Observation、動態狀態與可行行動生成。
-- 群組、Social Graph、Communication Graph 與資訊延遲／誤解。
-- 抵達、導航、等待、場次選擇、求助、休息及公告反應等行為模組。
-- Agent action 與 WorldEngine 的 validate／execute／state update 閉環。
-- 參數資料來源、微觀校準、消融實驗、公平性與無障礙驗證。
+- Agent action 與 WorldEngine 的 validate／execute／state update 閉環（WorldEngine 需依 `docs/AGENTS.md` 第 7 節更新 `AgentState`）。
+- 局部 Observation（目前所有人看得到全場等候時間）、空間與導航。
+- Social Graph、Communication Graph、公告與資訊延遲／誤解。
+- 參數資料來源與微觀校準（目前都是示意值，`calibrated: False`）、消融實驗、公平性與無障礙驗證。
+- LLM 決策的對照實驗（目前所有 policy 都是規則式）。
 
 ### 3.5 MySQL 與資料持久化
 
@@ -185,7 +191,11 @@ flowchart LR
     Worker[Celery Worker]
     Engine[WorldEngine<br/>EventSim-IR]
     MySQL[(MySQL 8.4<br/>Project/Experiment)]
-    Stubs[研究擴充點<br/>Document/LLM/Agent/Risk/Optimization]
+    Agents[Agent 模組<br/>Population/Policy/Runtime]
+    Sandbox[Agent Sandbox<br/>整場模擬參考實作]
+    LLM[LLM Adapter]
+    Modal[(Modal GPU<br/>Qwen)]
+    Stubs[研究擴充點<br/>Document/Risk/Optimization]
 
     Client -->|REST /api/v1| API
     Client -. optional proxy .-> Gateway
@@ -197,6 +207,9 @@ flowchart LR
     Worker --> Engine
     Worker -->|狀態與結果| MySQL
     Stubs -. 未來整合／目前未接入 .-> Engine
+    Agents -. 尚未接入 .-> Engine
+    Sandbox --> Agents
+    LLM -->|OpenAI 相容 API| Modal
 ```
 
 重要邊界：
@@ -204,19 +217,20 @@ flowchart LR
 - 獨立前端只能透過 FastAPI／Gateway 存取後端，不直接連 MySQL 或 Redis。
 - digiRunner 是 API Gateway，不是 database、queue、Agent runtime 或 WorldEngine。
 - API 與 Worker 共用同一份 EventSim-IR／SimulationResult 契約及 WorldEngine 程式碼。
-- 研究模組目前多為介面或 `NotImplementedError`，不在 demo 的執行路徑上。
+- 文件理解、編譯、風險與最佳化目前多為介面或 `NotImplementedError`，不在 demo 的執行路徑上。
+- Agent 模組已可運作，但只在 sandbox 與測試中執行，不在 API／Worker 的模擬路徑上。
 
 ## 5. 對照完整需求的模組進度
 
 | 模組 | 狀態 | 現在已有 | 主要缺口 |
 |---|---:|---|---|
 | M01 Document Ingestion | ⬜ | `DocumentParser` 與 evidence dataclass 的位置。 | PDF／Word／Excel 上傳、解析、表格／頁碼、檔案雜湊與版本。 |
-| M02 Document Understanding | ⬜ | `StructuredLLM`／`StudentLLMAdapter` 介面。 | LLM provider、schema extraction、prompt isolation、validation、cost／trace。 |
+| M02 Document Understanding | ⬜ | `StructuredLLM` 介面；`StudentLLMAdapter` 已可呼叫部署在 Modal 的 Qwen（見 `docs/MODAL_LLM.md`）。 | schema extraction、prompt isolation、validation、cost／trace。 |
 | M03 Assumption & Provenance | 🟡 | `EvidenceSpan`、`ExtractedFact.status`。 | 持久化、source pointer、confidence、approved status、UI 與版本。 |
 | M04 Model Compiler | 🟡 | 最小 EventSim-IR Pydantic schema。 | `SimulationModelCompiler.compile()`、完整 IR、source mapping、model hash。 |
 | M05 Model Validator | 🟡 | ID、resource reference、dependency、cycle 驗證。 | 空間、時序窗口、排班、權限、單位、缺漏與可執行性報告。 |
-| M06 Agent Configuration | 🟡 | Agent contracts、NoOpPolicy、模組骨架。 | population、角色政策、行為模組、群組／社交／局部資訊。 |
-| M07 World Simulation | 🟡 | heapq DES、activity dependency、capacity、EventLog。 | SimPy adapter、Agent loop、空間、訊息、完整世界狀態與重播。 |
+| M06 Agent Configuration | 🟡 | 可設定的 Synthetic Population（preset、族群分層、自訂角色）、Participant／Staff／Scheduled policy、`AgentRuntime`。 | 局部資訊、社交／溝通網路、參數校準、接入 WorldEngine。 |
+| M07 World Simulation | 🟡 | heapq DES、activity dependency、capacity、EventLog；Agent 整場模擬的 sandbox 參考實作。 | SimPy adapter、WorldEngine 的 Agent loop、空間、訊息、完整世界狀態與重播。 |
 | M08 Communication & Social | ⬜ | 契約文件中的設計原則。 | Message Engine、Communication Graph、Social Graph、傳播延遲。 |
 | M09 Scenario & Experiment | 🟡 | 單一模型／seed 的 Celery Experiment；`Scenario` dataclass。 | Baseline／Stress／Alternative、批次、Monte Carlo、CRN、敏感度。 |
 | M10 Risk & Causal Analysis | ⬜ | `RiskFinding`／`RiskAnalyzer` 骨架。 | KPI、風險規則、事件鏈、反事實驗證、統計與 evidence refs。 |
@@ -321,6 +335,17 @@ uvicorn app.main:app --reload
 celery -A app.workers.celery_app worker --loglevel=info
 ```
 
+### 7.3 Agent 整場模擬（不需要資料庫）
+
+```bash
+pip install -r requirements.txt
+python -m app.agents.sandbox --config conference --seed 1         # demo 活動 + 預設人口，印出摘要
+python -m app.agents.sandbox --config campus_open_day --seed 1    # 混合族群
+python -m app.agents.sandbox --seed 1 --json                      # 完整 JSON 報告
+```
+
+摘要會列出每個活動預定與實際的開始／結束時間、人數、最長隊伍、參與者離開原因、工作人員求助與派遣次數，以及異常警告。以 demo 原設定（200 位參與者、8 名工作人員、seed 1）為例，在未校準的參數假設下，報到會從預定的 20 分鐘拖到 68 分鐘，後面所有活動跟著延後；把工作人員增加到 20 名後，報到在 21 分結束。營隊等全程參加的活動請用 `--config camp`，否則長時間累積下來會有很多人提早離開。座位上限、指定延誤、講者等情境的用法見 [`docs/AGENTS.md`](docs/AGENTS.md) 第 8 節。
+
 ## 8. 非同步 Experiment 範例
 
 先取得 demo model：
@@ -361,6 +386,10 @@ API 回傳 Experiment ID 後，以 `GET /api/v1/experiments/{id}` 輪詢。現�
 - activity dependency、resource capacity 與結果可重現性。
 - EventSim-IR 循環依賴拒絕。
 - Agent contract 與 NoOpPolicy。
+- Synthetic Population：可重現、數值範圍、分組、組內相關、preset／JSON／覆蓋設定、族群分層、自訂角色。
+- Participant／Staff／Scheduled policy 的決策情境與參數設定、活動延遲、depends_on、時段重疊。
+- `AgentRuntime` 依角色分派與行為設定驗證。
+- Sandbox 整場模擬：不變量（無人卡住、不超過座位、沒報到不進場、所有人最後離開）、可重現、延誤傳遞、座位上限、講者超時、遲到補報到。
 - MySQL 8.4 DDL、connection recycle、Project persistence、Experiment JSON round-trip。
 
 本機快速測試：
@@ -380,7 +409,7 @@ CI 包含：
 - 真實 Redis／Celery worker 端到端測試。
 - digiRunner proxy／auth／rate-limit smoke test。
 - 文件到 IR 的 integration／property test。
-- Agent state transition、simulation invariants 與 replay test。
+- WorldEngine 內的 Agent state transition 與 replay test（sandbox 已有 Agent 的整場不變量測試）。
 - Monte Carlo reproducibility、performance、load、security 與 empirical validation。
 
 SQLite 只用於快速測試，不是開發或正式儲存方案。
@@ -394,7 +423,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 | Simulation clock | SimPy 主時鐘 | 自訂 `heapq` 教學引擎。 |
 | Workers | Document／Model／Simulation／Analysis／Optimization 分工 | 單一 Celery simulation task。 |
 | EventSim-IR | 完整 Project／Space／Event／Behavior／Assumption | 最小 Resource／Activity／AgentTemplate。 |
-| Agents | 異質性、局部資訊、社交與行為模組 | 契約、NoOpPolicy 與 TODO 骨架。 |
+| Agents | 異質性、局部資訊、社交與行為模組 | 可設定的異質人口與規則式 policy；尚無局部資訊與社交網路，未接進 WorldEngine。 |
 | Experiments | Baseline／Stress／Alternative／Monte Carlo | 單一 model + seed 執行。 |
 | Risk／Optimization | KPI、風險鏈、對照驗證、OR-Tools | 介面骨架，未接入。 |
 | API Gateway | 對外 API 治理、授權、觀測 | 選用容器及手動指南，未完成驗收。 |
@@ -416,7 +445,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 
 - 導入 SimPy adapter 或明確保留 heapq 引擎的 ADR。
 - 建立區域圖、移動、資源取得／釋放、事件重播。
-- Participant／Staff policy、Synthetic Population 與 Action Validator。
+- ✅ Participant／Staff policy、Synthetic Population（Agent 端已完成，見 `docs/AGENTS.md`）；⬜ WorldEngine 接入與 Action Validator 擴充。
 - 局部 Observation、群組與 Communication Engine。
 
 ### Phase 3：完成情境、風險與比較
@@ -440,22 +469,23 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 ```text
 tpiA_backend/
 ├── app/
-│   ├── agents/           # Agent contracts、NoOpPolicy 與研究 TODO
+│   ├── agents/           # 人口模型、Participant／Staff／Scheduled policy、AgentRuntime、sandbox
 │   ├── api/              # FastAPI routes
 │   ├── compiler/         # Model Compiler 介面，尚未實作
 │   ├── contracts/        # EventSim-IR、Agent、Experiment 共用 schema
 │   ├── core/             # 環境設定
 │   ├── documents/        # 文件 evidence dataclass 與 parser TODO
 │   ├── experiments/      # Scenario dataclass 與生成 TODO
-│   ├── llm/              # LLM Adapter 介面，尚未串接 provider
+│   ├── llm/              # LLM Adapter，可呼叫 Modal 上的 Qwen
 │   ├── optimization/     # ImprovementProposal 與 optimizer TODO
 │   ├── risks/            # RiskFinding 與 analyzer TODO
 │   ├── simulation/       # heapq WorldEngine、demo model、ActionValidator
 │   ├── workers/          # Celery app 與 run_experiment task
 │   ├── db.py             # SQLAlchemy engine、Project、Experiment
 │   └── main.py           # FastAPI application entry point
-├── docs/                 # 契約、ADR、研究界線、Gateway、分工與路線圖
-├── tests/                # API、engine 與 MySQL tests
+├── docs/                 # 契約、ADR、研究界線、Gateway、Agent、Modal LLM、分工與路線圖
+├── modal_app/            # Modal GPU 上的 vLLM + Qwen 部署檔
+├── tests/                # API、engine、MySQL、Agent 與 sandbox tests
 ├── .github/workflows/    # SQLite unit + MySQL integration CI
 ├── docker-compose.yml    # MySQL、Redis、API、Worker、選用 digiRunner
 ├── Dockerfile
@@ -489,15 +519,17 @@ CORS_ORIGINS=http://localhost:3000
 
 更多細節請閱讀：
 
+- `docs/AGENTS.md`：Agent 人口模型、行為策略、與引擎的約定、sandbox
 - `docs/CONTRACTS.md`
 - `docs/DECISIONS.md`
 - `docs/DIGIRUNNER.md`
+- `docs/MODAL_LLM.md`：在 Modal GPU 部署 Qwen 並連線
 - `docs/RESEARCH_GUARDRAILS.md`
 - `docs/ROADMAP.md`
 - `docs/TEAM_HANDOFF.md`
 
 ## 15. 目前最重要的事實
 
-現在可以展示的是：**一個有 API、MySQL、Redis/Celery、最小 EventSim-IR 與可重現 activity/resource demo 的後端骨架。**
+現在可以展示的是：**一個有 API、MySQL、Redis/Celery、最小 EventSim-IR 與可重現 activity/resource demo 的後端骨架；以及可設定的異質 Agent 人口與規則式行為策略，能在 sandbox 中讓約 200 位 agent 走完整場活動，呈現模型假設下報到延誤如何傳到後續活動。**
 
-現在還不能宣稱的是：**已能從真實企劃自動建立完整活動數位分身、模擬 200–1000 位具人因行為的 Agent、發現可信的湧現風險，或自動提出並驗證最佳改善方案。**
+現在還不能宣稱的是：**已能從真實企劃自動建立完整活動數位分身、以經過校準的人因行為模擬 200–1000 位 Agent、發現可信的湧現風險，或自動提出並驗證最佳改善方案。** Agent 參數目前都是未校準的示意值，sandbox 也是簡化的世界，結果只能解讀為「在指定模型與假設下」的模擬。
