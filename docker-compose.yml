@@ -1,4 +1,10 @@
 name: plan2sim-backend
+x-backend-env: &backend_env
+  DATABASE_URL: "mysql+pymysql://${MYSQL_USER:-plan2sim}:${MYSQL_PASSWORD:-dev_change_me}@mysql:3306/${MYSQL_DATABASE:-plan2sim}?charset=utf8mb4"
+  CELERY_BROKER_URL: redis://redis:6379/0
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+  DB_AUTO_MIGRATE: "0" # the migrate service applies Alembic migrations first
 services:
   mysql:
     image: mysql:8.4
@@ -31,14 +37,17 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  migrate:
+    build: .
+    command: ["python", "-m", "app.migrate"]
+    environment: *backend_env
+    depends_on:
+      mysql:
+        condition: service_healthy
   api:
     build: .
     restart: unless-stopped
-    environment: &backend_env
-      DATABASE_URL: "mysql+pymysql://${MYSQL_USER:-plan2sim}:${MYSQL_PASSWORD:-dev_change_me}@mysql:3306/${MYSQL_DATABASE:-plan2sim}?charset=utf8mb4"
-      CELERY_BROKER_URL: redis://redis:6379/0
-      CELERY_RESULT_BACKEND: redis://redis:6379/1
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    environment: *backend_env
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -46,6 +55,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
   worker:
     build: .
     restart: unless-stopped
@@ -56,6 +67,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
   digirunner:
     image: tpisoftwareopensource/digirunner-open-source
     profiles: ["gateway"]

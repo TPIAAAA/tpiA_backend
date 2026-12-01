@@ -74,6 +74,8 @@ pip install -r requirements.txt
 DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 ```
 
+資料表結構變更必須新增 Alembic migration，流程見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)。Docker Compose 會先執行 `migrate` 服務，再啟動 API 與 Worker。
+
 SQLite 只用於快速單元測試，**不是正式／開發資料庫**。GitHub Actions 另設 `mysql-integration` job，以 MySQL 8.4 執行測試。`.github/workflows/ci.yml` 說明實際測試環境。
 
 若本機未安裝 Python，可在後端根目錄用 Docker 執行測試（macOS／Linux shell）：
@@ -133,4 +135,4 @@ git commit -m "Initialize Plan2Sim backend with MySQL"
 # 然後在 GitHub 建立 plan2sim-backend，依 GitHub 提供的指令設定 origin 並 push
 ```
 
-**不要把 `.env`、本機資料庫或密碼加入 Git。** 資料庫 migration 與正式權限機制仍是後續開發任務。
+**不要把 `.env`、本機資料庫或密碼加入 Git。** 資料表結構由 Alembic migration 管理，見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)；正式權限機制仍是後續開發任務。
