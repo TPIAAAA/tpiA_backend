@@ -1,18 +1,23 @@
 {
-  "note": "程式依機率分布抽樣的虛擬人物，不是真實人員；參數未校準，人數為示範用假設值。",
+  "note": "虛擬人物；人數與小隊編制來自企劃書，數值特徵為未校準的假設分布，goals 為 LLM 產生。",
   "seed": 42,
-  "generator": "population-v3",
-  "config": "conference",
-  "config_fingerprint": "64ce74ff3072",
+  "config": "my_plan_camp",
   "counts": {
-    "參與者": 32,
-    "工作人員": 29
+    "學員": 32,
+    "隊輔": 25,
+    "工作人員": 7
   },
+  "archetypes_model": "Qwen/Qwen2.5-7B-Instruct",
   "profiles": [
     {
       "agent_id": "participant_0001",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
         "walking_speed_mps": 1.553,
         "participation_willingness": 0.337,
@@ -25,15 +30,15 @@
           "social": 0.066
         },
         "group_id": "participant_g0_0000",
-        "group_size": 2,
+        "group_size": 4,
         "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -115,22 +120,35 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "participant_0002",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "親自操作密室設備",
+        "學習越獄技巧",
+        "workshop",
+        "lecture"
+      ],
       "attributes": {
         "walking_speed_mps": 1.144,
         "participation_willingness": 0.367,
@@ -143,15 +161,15 @@
           "social": 0.7
         },
         "group_id": "participant_g0_0000",
-        "group_size": 2,
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -233,26 +251,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "實踐派學員",
+          "interests": [
+            "workshop",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "participant_0003",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.401,
-        "participation_willingness": 0.155,
-        "arrival_offset_min": -1.46,
+        "walking_speed_mps": 1.492,
+        "participation_willingness": 0.116,
+        "arrival_offset_min": -12.03,
         "patience_min": 4.71,
         "info_seeking": 0.473,
         "topic_preferences": {
@@ -260,16 +291,16 @@
           "workshop": 0.281,
           "social": 0.327
         },
-        "group_id": "participant_g0_0001",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -351,26 +382,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "participant_0004",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "提出問題並獲得解答",
+        "參加QA問答",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 0.906,
-        "participation_willingness": 0.792,
-        "arrival_offset_min": -16.68,
+        "walking_speed_mps": 1.328,
+        "participation_willingness": 0.473,
+        "arrival_offset_min": -8.38,
         "patience_min": 13.59,
         "info_seeking": 0.217,
         "topic_preferences": {
@@ -378,16 +422,16 @@
           "workshop": 0.154,
           "social": 0.176
         },
-        "group_id": "participant_g0_0002",
-        "group_size": 2,
-        "group_role": "leader",
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -469,26 +513,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "問題解決者",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "participant_0005",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "提升團隊合作能力",
+        "享受團康遊戲",
+        "social",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 0.991,
-        "participation_willingness": 0.796,
-        "arrival_offset_min": -21.26,
+        "walking_speed_mps": 1.348,
+        "participation_willingness": 0.884,
+        "arrival_offset_min": -12.64,
         "patience_min": 19.31,
         "info_seeking": 0.494,
         "topic_preferences": {
@@ -496,16 +553,16 @@
           "workshop": 0.532,
           "social": 0.359
         },
-        "group_id": "participant_g0_0002",
-        "group_size": 2,
-        "group_role": "member",
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -587,26 +644,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "團隊合作推手",
+          "interests": [
+            "social",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "participant_0006",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "享受午餐",
+        "與他人交流",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.612,
-        "participation_willingness": 0.94,
-        "arrival_offset_min": -23.39,
+        "walking_speed_mps": 1.587,
+        "participation_willingness": 0.956,
+        "arrival_offset_min": -14.84,
         "patience_min": 5.13,
         "info_seeking": 0.164,
         "topic_preferences": {
@@ -614,16 +684,16 @@
           "workshop": 0.532,
           "social": 0.142
         },
-        "group_id": "participant_g0_0003",
-        "group_size": 3,
-        "group_role": "leader",
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -705,26 +775,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "午餐美食家",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "participant_0007",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗各種遊戲活動",
+        "享受時段一和時段二",
+        "workshop",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.609,
-        "participation_willingness": 0.843,
-        "arrival_offset_min": -19.35,
+        "walking_speed_mps": 1.584,
+        "participation_willingness": 0.886,
+        "arrival_offset_min": -10.8,
         "patience_min": 5.74,
         "info_seeking": 0.384,
         "topic_preferences": {
@@ -732,16 +815,16 @@
           "workshop": 0.515,
           "social": 0.274
         },
-        "group_id": "participant_g0_0003",
-        "group_size": 3,
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -823,26 +906,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲愛好者",
+          "interests": [
+            "workshop",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "participant_0008",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "享受午餐",
+        "與他人交流",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.555,
-        "participation_willingness": 0.922,
-        "arrival_offset_min": -23.98,
+        "walking_speed_mps": 1.53,
+        "participation_willingness": 0.944,
+        "arrival_offset_min": -15.44,
         "patience_min": 8.32,
         "info_seeking": 0.421,
         "topic_preferences": {
@@ -850,16 +946,16 @@
           "workshop": 0.195,
           "social": 0.208
         },
-        "group_id": "participant_g0_0003",
-        "group_size": 3,
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -941,26 +1037,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "午餐美食家",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "participant_0009",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.274,
-        "participation_willingness": 0.515,
-        "arrival_offset_min": 1.84,
+        "walking_speed_mps": 0.989,
+        "participation_willingness": 0.666,
+        "arrival_offset_min": -19.28,
         "patience_min": 6.31,
         "info_seeking": 0.201,
         "topic_preferences": {
@@ -968,16 +1077,16 @@
           "workshop": 0.037,
           "social": 0.626
         },
-        "group_id": "participant_g0_0004",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1059,26 +1168,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "participant_0010",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗各種遊戲活動",
+        "享受時段一和時段二",
+        "workshop",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.37,
-        "participation_willingness": 0.896,
-        "arrival_offset_min": -2.68,
+        "walking_speed_mps": 1.05,
+        "participation_willingness": 0.912,
+        "arrival_offset_min": -20.71,
         "patience_min": 18.01,
         "info_seeking": 0.393,
         "topic_preferences": {
@@ -1086,16 +1208,16 @@
           "workshop": 0.233,
           "social": 0.606
         },
-        "group_id": "participant_g0_0005",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1177,26 +1299,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲愛好者",
+          "interests": [
+            "workshop",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "participant_0011",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "了解密室脫逃背後的科學原理",
+        "參加大課程",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.123,
-        "participation_willingness": 0.954,
-        "arrival_offset_min": -7.9,
+        "walking_speed_mps": 1.05,
+        "participation_willingness": 0.956,
+        "arrival_offset_min": -23.44,
         "patience_min": 13.26,
         "info_seeking": 0.329,
         "topic_preferences": {
@@ -1204,16 +1339,16 @@
           "workshop": 0.334,
           "social": 0.463
         },
-        "group_id": "participant_g0_0006",
-        "group_size": 3,
-        "group_role": "leader",
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1295,26 +1430,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "知識探索者",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "participant_0012",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.219,
-        "participation_willingness": 0.738,
-        "arrival_offset_min": -6.45,
+        "walking_speed_mps": 1.147,
+        "participation_willingness": 0.748,
+        "arrival_offset_min": -21.99,
         "patience_min": 16.24,
         "info_seeking": 0.298,
         "topic_preferences": {
@@ -1322,16 +1470,16 @@
           "workshop": 0.5,
           "social": 0.276
         },
-        "group_id": "participant_g0_0006",
-        "group_size": 3,
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1413,26 +1561,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "participant_0013",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.011,
-        "participation_willingness": 0.914,
-        "arrival_offset_min": -4.19,
+        "walking_speed_mps": 1.32,
+        "participation_willingness": 0.937,
+        "arrival_offset_min": -19.65,
         "patience_min": 16.98,
         "info_seeking": 0.233,
         "topic_preferences": {
@@ -1440,16 +1601,16 @@
           "workshop": 0.672,
           "social": 0.167
         },
-        "group_id": "participant_g0_0006",
-        "group_size": 3,
-        "group_role": "member",
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1531,26 +1692,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "participant_0014",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "了解密室脫逃背後的科學原理",
+        "參加大課程",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.567,
-        "participation_willingness": 0.7,
-        "arrival_offset_min": 2.0,
+        "walking_speed_mps": 1.556,
+        "participation_willingness": 0.833,
+        "arrival_offset_min": -19.16,
         "patience_min": 6.21,
         "info_seeking": 0.108,
         "topic_preferences": {
@@ -1558,16 +1732,16 @@
           "workshop": 0.407,
           "social": 0.106
         },
-        "group_id": "participant_g0_0007",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1649,26 +1823,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "知識探索者",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "participant_0015",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗密室脫逃的刺激感",
+        "學習解謎技巧",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.657,
-        "participation_willingness": 0.927,
-        "arrival_offset_min": -8.27,
+        "walking_speed_mps": 1.613,
+        "participation_willingness": 0.948,
+        "arrival_offset_min": -22.4,
         "patience_min": 11.18,
         "info_seeking": 0.023,
         "topic_preferences": {
@@ -1676,16 +1863,16 @@
           "workshop": 0.383,
           "social": 0.331
         },
-        "group_id": "participant_g0_0008",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1767,26 +1954,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "密室解謎高手",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "participant_0016",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.184,
-        "participation_willingness": 0.726,
-        "arrival_offset_min": 2.07,
+        "walking_speed_mps": 1.31,
+        "participation_willingness": 0.853,
+        "arrival_offset_min": -24.49,
         "patience_min": 8.37,
         "info_seeking": 0.49,
         "topic_preferences": {
@@ -1794,16 +1994,16 @@
           "workshop": 0.158,
           "social": 0.514
         },
-        "group_id": "participant_g0_0009",
-        "group_size": 2,
-        "group_role": "leader",
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -1885,26 +2085,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "participant_0017",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "親自操作密室設備",
+        "學習越獄技巧",
+        "workshop",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.082,
-        "participation_willingness": 0.494,
-        "arrival_offset_min": 4.82,
+        "walking_speed_mps": 1.206,
+        "participation_willingness": 0.292,
+        "arrival_offset_min": -5.78,
         "patience_min": 9.83,
         "info_seeking": 0.34,
         "topic_preferences": {
@@ -1912,16 +2125,16 @@
           "workshop": 0.148,
           "social": 0.825
         },
-        "group_id": "participant_g0_0009",
-        "group_size": 2,
-        "group_role": "member",
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2003,26 +2216,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "實踐派學員",
+          "interests": [
+            "workshop",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "participant_0018",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "認識新朋友",
+        "享受午餐時間",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.822,
-        "participation_willingness": 0.858,
-        "arrival_offset_min": -12.47,
+        "walking_speed_mps": 1.714,
+        "participation_willingness": 0.656,
+        "arrival_offset_min": -7.76,
         "patience_min": 6.11,
         "info_seeking": 0.207,
         "topic_preferences": {
@@ -2030,16 +2256,16 @@
           "workshop": 0.401,
           "social": 0.073
         },
-        "group_id": "participant_g0_0010",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2121,26 +2347,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "社交達人",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "participant_0019",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗密室脫逃的刺激感",
+        "學習解謎技巧",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.26,
-        "participation_willingness": 0.746,
-        "arrival_offset_min": 16.67,
+        "walking_speed_mps": 1.358,
+        "participation_willingness": 0.531,
+        "arrival_offset_min": 1.46,
         "patience_min": 12.98,
         "info_seeking": 0.474,
         "topic_preferences": {
@@ -2148,16 +2387,16 @@
           "workshop": 0.678,
           "social": 0.231
         },
-        "group_id": "participant_g0_0011",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2239,26 +2478,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "密室解謎高手",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "participant_0020",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "享受午餐",
+        "與他人交流",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.038,
-        "participation_willingness": 0.109,
-        "arrival_offset_min": -11.43,
+        "walking_speed_mps": 1.294,
+        "participation_willingness": 0.099,
+        "arrival_offset_min": -6.0,
         "patience_min": 15.31,
         "info_seeking": 0.157,
         "topic_preferences": {
@@ -2266,16 +2518,16 @@
           "workshop": 0.658,
           "social": 0.069
         },
-        "group_id": "participant_g0_0012",
-        "group_size": 2,
-        "group_role": "leader",
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2357,26 +2609,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "午餐美食家",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "participant_0021",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "了解密室脫逃背後的科學原理",
+        "參加大課程",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.174,
-        "participation_willingness": 0.313,
-        "arrival_offset_min": -14.81,
+        "walking_speed_mps": 1.32,
+        "participation_willingness": 0.215,
+        "arrival_offset_min": -19.65,
         "patience_min": 13.6,
         "info_seeking": 0.134,
         "topic_preferences": {
@@ -2384,16 +2649,16 @@
           "workshop": 0.123,
           "social": 0.263
         },
-        "group_id": "participant_g0_0012",
-        "group_size": 2,
-        "group_role": "member",
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2475,26 +2740,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "知識探索者",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "participant_0022",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "認識新朋友",
+        "享受午餐時間",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.35,
-        "participation_willingness": 0.284,
-        "arrival_offset_min": -18.43,
+        "walking_speed_mps": 1.319,
+        "participation_willingness": 0.145,
+        "arrival_offset_min": -20.38,
         "patience_min": 13.81,
         "info_seeking": 0.446,
         "topic_preferences": {
@@ -2502,16 +2780,16 @@
           "workshop": 0.133,
           "social": 0.376
         },
-        "group_id": "participant_g0_0013",
-        "group_size": 3,
-        "group_role": "leader",
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2593,26 +2871,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "社交達人",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "participant_0023",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "提升團隊合作能力",
+        "享受團康遊戲",
+        "social",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.328,
-        "participation_willingness": 0.356,
-        "arrival_offset_min": -15.51,
+        "walking_speed_mps": 1.297,
+        "participation_willingness": 0.189,
+        "arrival_offset_min": -17.46,
         "patience_min": 5.28,
         "info_seeking": 0.188,
         "topic_preferences": {
@@ -2620,16 +2911,16 @@
           "workshop": 0.8,
           "social": 0.068
         },
-        "group_id": "participant_g0_0013",
-        "group_size": 3,
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2711,26 +3002,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "團隊合作推手",
+          "interests": [
+            "social",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "participant_0024",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "享受午餐",
+        "與他人交流",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.439,
-        "participation_willingness": 0.464,
-        "arrival_offset_min": -12.29,
+        "walking_speed_mps": 1.407,
+        "participation_willingness": 0.265,
+        "arrival_offset_min": -14.24,
         "patience_min": 25.58,
         "info_seeking": 0.093,
         "topic_preferences": {
@@ -2738,16 +3042,16 @@
           "workshop": 0.053,
           "social": 0.525
         },
-        "group_id": "participant_g0_0013",
-        "group_size": 3,
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2829,26 +3133,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "午餐美食家",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "participant_0025",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "親自操作密室設備",
+        "學習越獄技巧",
+        "workshop",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.29,
-        "participation_willingness": 0.843,
-        "arrival_offset_min": -12.98,
+        "walking_speed_mps": 0.892,
+        "participation_willingness": 0.708,
+        "arrival_offset_min": -8.82,
         "patience_min": 13.1,
         "info_seeking": 0.071,
         "topic_preferences": {
@@ -2856,16 +3173,16 @@
           "workshop": 0.234,
           "social": 0.531
         },
-        "group_id": "participant_g0_0014",
-        "group_size": 3,
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
         "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -2947,26 +3264,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "實踐派學員",
+          "interests": [
+            "workshop",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "participant_0026",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "深入角色扮演",
+        "享受劇情導入",
+        "lecture",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.519,
-        "participation_willingness": 0.32,
-        "arrival_offset_min": -9.82,
+        "walking_speed_mps": 1.121,
+        "participation_willingness": 0.186,
+        "arrival_offset_min": -5.66,
         "patience_min": 8.47,
         "info_seeking": 0.244,
         "topic_preferences": {
@@ -2974,16 +3304,16 @@
           "workshop": 0.147,
           "social": 0.299
         },
-        "group_id": "participant_g0_0014",
-        "group_size": 3,
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3065,26 +3395,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "角色扮演狂熱者",
+          "interests": [
+            "lecture",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "participant_0027",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "親自操作密室設備",
+        "學習越獄技巧",
+        "workshop",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.576,
-        "participation_willingness": 0.865,
-        "arrival_offset_min": -8.88,
+        "walking_speed_mps": 1.178,
+        "participation_willingness": 0.742,
+        "arrival_offset_min": -4.73,
         "patience_min": 13.5,
         "info_seeking": 0.083,
         "topic_preferences": {
@@ -3092,16 +3435,16 @@
           "workshop": 0.571,
           "social": 0.146
         },
-        "group_id": "participant_g0_0014",
-        "group_size": 3,
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3183,26 +3526,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "實踐派學員",
+          "interests": [
+            "workshop",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "participant_0028",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "提出問題並獲得解答",
+        "參加QA問答",
+        "lecture",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.324,
-        "participation_willingness": 0.799,
-        "arrival_offset_min": 6.37,
+        "walking_speed_mps": 1.093,
+        "participation_willingness": 0.844,
+        "arrival_offset_min": -2.31,
         "patience_min": 8.25,
         "info_seeking": 0.373,
         "topic_preferences": {
@@ -3210,16 +3566,16 @@
           "workshop": 0.397,
           "social": 0.45
         },
-        "group_id": "participant_g0_0015",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3301,26 +3657,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "問題解決者",
+          "interests": [
+            "lecture",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "participant_0029",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "鼓勵團隊成員",
+        "參加團康遊戲",
+        "social",
+        "workshop"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.551,
-        "participation_willingness": 0.606,
-        "arrival_offset_min": -18.26,
+        "walking_speed_mps": 1.355,
+        "participation_willingness": 0.813,
+        "arrival_offset_min": -6.87,
         "patience_min": 9.36,
         "info_seeking": 0.297,
         "topic_preferences": {
@@ -3328,16 +3697,16 @@
           "workshop": 0.394,
           "social": 0.392
         },
-        "group_id": "participant_g0_0016",
-        "group_size": 3,
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
         "group_role": "leader",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3419,26 +3788,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "團隊精神倡導者",
+          "interests": [
+            "social",
+            "workshop"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "participant_0030",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗各種遊戲活動",
+        "享受時段一和時段二",
+        "workshop",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.325,
-        "participation_willingness": 0.929,
-        "arrival_offset_min": -23.34,
+        "walking_speed_mps": 1.13,
+        "participation_willingness": 0.969,
+        "arrival_offset_min": -11.95,
         "patience_min": 12.29,
         "info_seeking": 0.442,
         "topic_preferences": {
@@ -3446,16 +3828,16 @@
           "workshop": 0.337,
           "social": 0.561
         },
-        "group_id": "participant_g0_0016",
-        "group_size": 3,
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3537,26 +3919,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲愛好者",
+          "interests": [
+            "workshop",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "participant_0031",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "享受午餐",
+        "與他人交流",
+        "social",
+        "lecture"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.538,
-        "participation_willingness": 0.83,
-        "arrival_offset_min": -24.84,
+        "walking_speed_mps": 1.343,
+        "participation_willingness": 0.935,
+        "arrival_offset_min": -13.44,
         "patience_min": 9.24,
         "info_seeking": 0.362,
         "topic_preferences": {
@@ -3564,16 +3959,16 @@
           "workshop": 0.345,
           "social": 0.395
         },
-        "group_id": "participant_g0_0016",
-        "group_size": 3,
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
         "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3655,26 +4050,39 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "午餐美食家",
+          "interests": [
+            "social",
+            "lecture"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "participant_0032",
-      "role": "參與者",
-      "goals": [],
+      "role": "學員",
+      "goals": [
+        "體驗各種遊戲活動",
+        "享受時段一和時段二",
+        "workshop",
+        "social"
+      ],
       "attributes": {
-        "walking_speed_mps": 1.235,
-        "participation_willingness": 0.489,
-        "arrival_offset_min": -2.96,
+        "walking_speed_mps": 1.218,
+        "participation_willingness": 0.713,
+        "arrival_offset_min": -9.8,
         "patience_min": 10.1,
         "info_seeking": 0.113,
         "topic_preferences": {
@@ -3682,16 +4090,16 @@
           "workshop": 0.063,
           "social": 0.735
         },
-        "group_id": "participant_g0_0017",
-        "group_size": 1,
-        "group_role": "solo",
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
+        "group_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 0,
-          "template_role": "參與者",
+          "template_role": "學員",
           "role_kind": "participant",
           "behavior_modules": []
         },
@@ -3773,36 +4181,48 @@
             "distribution": "categorical_group_sizes",
             "params": {
               "weights": {
-                "1": 0.4,
-                "2": 0.3,
-                "3": 0.15,
-                "4": 0.1,
-                "5": 0.05
+                "4": 1.0
               }
             },
             "calibrated": false
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲愛好者",
+          "interests": [
+            "workshop",
+            "social"
+          ],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "staff_0001",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.522,
         "experience_level": "regular",
         "service_time_mean_min": 2.27,
         "responsiveness": 0.645,
-        "team_id": "staff_t1_00",
+        "team_id": "counselor_team_01",
         "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -3861,32 +4281,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "staff_0002",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有電子設備正常運行",
+        "提供技術問題解決方案",
+        "協助學員進行密室脫逃與越獄遊戲"
+      ],
       "attributes": {
         "walking_speed_mps": 1.441,
         "experience_level": "senior",
         "service_time_mean_min": 2.02,
         "responsiveness": 0.784,
-        "team_id": "staff_t1_00",
+        "team_id": "counselor_team_01",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -3945,32 +4388,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "staff_0003",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.346,
         "experience_level": "regular",
         "service_time_mean_min": 1.97,
         "responsiveness": 0.87,
-        "team_id": "staff_t1_00",
+        "team_id": "counselor_team_01",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4029,32 +4495,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 1
       }
     },
     {
       "agent_id": "staff_0004",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.386,
         "experience_level": "regular",
         "service_time_mean_min": 1.66,
         "responsiveness": 0.638,
-        "team_id": "staff_t1_00",
-        "team_role": "member",
+        "team_id": "counselor_team_02",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4113,32 +4602,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "staff_0005",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.689,
         "experience_level": "regular",
         "service_time_mean_min": 1.96,
         "responsiveness": 0.801,
-        "team_id": "staff_t1_01",
-        "team_role": "lead",
+        "team_id": "counselor_team_02",
+        "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4197,32 +4709,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "staff_0006",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.337,
         "experience_level": "novice",
         "service_time_mean_min": 4.01,
         "responsiveness": 0.802,
-        "team_id": "staff_t1_01",
+        "team_id": "counselor_team_02",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4281,32 +4816,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 2
       }
     },
     {
       "agent_id": "staff_0007",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.42,
         "experience_level": "regular",
         "service_time_mean_min": 2.64,
         "responsiveness": 0.698,
-        "team_id": "staff_t1_01",
-        "team_role": "member",
+        "team_id": "counselor_team_03",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4365,32 +4923,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "staff_0008",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.296,
         "experience_level": "novice",
         "service_time_mean_min": 2.61,
         "responsiveness": 0.817,
-        "team_id": "staff_t1_01",
+        "team_id": "counselor_team_03",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4449,32 +5030,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "staff_0009",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.303,
         "experience_level": "novice",
         "service_time_mean_min": 3.54,
         "responsiveness": 0.873,
-        "team_id": "staff_t1_02",
-        "team_role": "lead",
+        "team_id": "counselor_team_03",
+        "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4533,32 +5137,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 3
       }
     },
     {
       "agent_id": "staff_0010",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.431,
         "experience_level": "regular",
         "service_time_mean_min": 2.42,
         "responsiveness": 0.982,
-        "team_id": "staff_t1_02",
-        "team_role": "member",
+        "team_id": "counselor_team_04",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4617,32 +5244,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "staff_0011",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.31,
         "experience_level": "regular",
         "service_time_mean_min": 3.16,
         "responsiveness": 0.675,
-        "team_id": "staff_t1_02",
+        "team_id": "counselor_team_04",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4701,32 +5351,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "staff_0012",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.384,
         "experience_level": "senior",
         "service_time_mean_min": 1.01,
         "responsiveness": 0.514,
-        "team_id": "staff_t1_02",
+        "team_id": "counselor_team_04",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4785,32 +5458,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 4
       }
     },
     {
       "agent_id": "staff_0013",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.465,
         "experience_level": "regular",
         "service_time_mean_min": 2.65,
         "responsiveness": 0.277,
-        "team_id": "staff_t1_03",
+        "team_id": "counselor_team_05",
         "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4869,32 +5565,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "staff_0014",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有電子設備正常運行",
+        "提供技術問題解決方案",
+        "協助學員進行密室脫逃與越獄遊戲"
+      ],
       "attributes": {
         "walking_speed_mps": 1.457,
         "experience_level": "novice",
         "service_time_mean_min": 3.09,
         "responsiveness": 0.838,
-        "team_id": "staff_t1_03",
+        "team_id": "counselor_team_05",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -4953,32 +5672,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "staff_0015",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有活動區域的安全與順暢運作",
+        "處理現場突發狀況",
+        "維持活動秩序"
+      ],
       "attributes": {
         "walking_speed_mps": 1.408,
         "experience_level": "regular",
         "service_time_mean_min": 3.62,
         "responsiveness": 0.771,
-        "team_id": "staff_t1_03",
+        "team_id": "counselor_team_05",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5037,32 +5779,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "場地管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "staff_0016",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.176,
         "experience_level": "regular",
         "service_time_mean_min": 2.04,
         "responsiveness": 0.872,
-        "team_id": "staff_t1_03",
+        "team_id": "counselor_team_05",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5121,32 +5886,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 5
       }
     },
     {
       "agent_id": "staff_0017",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.671,
         "experience_level": "novice",
         "service_time_mean_min": 2.36,
         "responsiveness": 0.821,
-        "team_id": "staff_t1_04",
+        "team_id": "counselor_team_06",
         "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5205,32 +5993,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "staff_0018",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有活動區域的安全與順暢運作",
+        "處理現場突發狀況",
+        "維持活動秩序"
+      ],
       "attributes": {
         "walking_speed_mps": 1.525,
         "experience_level": "novice",
         "service_time_mean_min": 3.12,
         "responsiveness": 0.885,
-        "team_id": "staff_t1_04",
+        "team_id": "counselor_team_06",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5289,32 +6100,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "場地管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "staff_0019",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.375,
         "experience_level": "novice",
         "service_time_mean_min": 2.84,
         "responsiveness": 0.746,
-        "team_id": "staff_t1_04",
+        "team_id": "counselor_team_06",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5373,32 +6207,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 6
       }
     },
     {
       "agent_id": "staff_0020",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.444,
         "experience_level": "novice",
         "service_time_mean_min": 2.52,
         "responsiveness": 0.791,
-        "team_id": "staff_t1_04",
-        "team_role": "member",
+        "team_id": "counselor_team_07",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5457,32 +6314,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "staff_0021",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.409,
         "experience_level": "novice",
         "service_time_mean_min": 3.47,
         "responsiveness": 0.736,
-        "team_id": "staff_t1_05",
-        "team_role": "lead",
+        "team_id": "counselor_team_07",
+        "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5541,32 +6421,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "staff_0022",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有活動區域的安全與順暢運作",
+        "處理現場突發狀況",
+        "維持活動秩序"
+      ],
       "attributes": {
         "walking_speed_mps": 1.468,
         "experience_level": "regular",
         "service_time_mean_min": 1.7,
         "responsiveness": 0.676,
-        "team_id": "staff_t1_05",
+        "team_id": "counselor_team_07",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5625,32 +6528,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "場地管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 7
       }
     },
     {
       "agent_id": "staff_0023",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保所有電子設備正常運行",
+        "提供技術問題解決方案",
+        "協助學員進行密室脫逃與越獄遊戲"
+      ],
       "attributes": {
         "walking_speed_mps": 1.29,
         "experience_level": "regular",
         "service_time_mean_min": 1.54,
         "responsiveness": 0.788,
-        "team_id": "staff_t1_05",
-        "team_role": "member",
+        "team_id": "counselor_team_08",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5709,32 +6635,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "staff_0024",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.238,
         "experience_level": "novice",
         "service_time_mean_min": 1.42,
         "responsiveness": 0.398,
-        "team_id": "staff_t1_05",
+        "team_id": "counselor_team_08",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5793,32 +6742,55 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "staff_0025",
-      "role": "工作人員",
-      "goals": [],
+      "role": "隊輔",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.407,
         "experience_level": "regular",
         "service_time_mean_min": 1.59,
         "responsiveness": 0.825,
-        "team_id": "staff_t1_06",
-        "team_role": "lead",
+        "team_id": "counselor_team_08",
+        "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
           "template_index": 1,
-          "template_role": "工作人員",
+          "template_role": "隊輔",
           "role_kind": "staff",
           "behavior_modules": []
         },
@@ -5877,31 +6849,54 @@
             "calibrated": false
           },
           "team_id": {
-            "distribution": "sequential",
+            "distribution": "from_plan",
             "params": {
-              "team_size": 4
-            }
+              "sizes": [
+                3,
+                3,
+                3,
+                3,
+                4,
+                3,
+                3,
+                3
+              ]
+            },
+            "source": "企劃書小隊名單人數；隊長為程式假設"
           }
-        }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        },
+        "camp_team": 8
       }
     },
     {
       "agent_id": "staff_0026",
       "role": "工作人員",
-      "goals": [],
+      "goals": [
+        "確保午餐及茶點的品質與數量",
+        "維護用餐環境的清潔",
+        "滿足學員的特殊飲食需求"
+      ],
       "attributes": {
         "walking_speed_mps": 1.591,
         "experience_level": "novice",
         "service_time_mean_min": 4.11,
         "responsiveness": 0.409,
-        "team_id": "staff_t1_06",
-        "team_role": "member",
+        "team_id": "staff_t2_00",
+        "team_role": "lead",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
-          "template_index": 1,
+          "template_index": 2,
           "template_role": "工作人員",
           "role_kind": "staff",
           "behavior_modules": []
@@ -5966,26 +6961,38 @@
               "team_size": 4
             }
           }
+        },
+        "archetype": {
+          "label": "餐飲服務員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
         }
       }
     },
     {
       "agent_id": "staff_0027",
       "role": "工作人員",
-      "goals": [],
+      "goals": [
+        "確保所有電子設備正常運行",
+        "提供技術問題解決方案",
+        "協助學員進行密室脫逃與越獄遊戲"
+      ],
       "attributes": {
         "walking_speed_mps": 1.257,
         "experience_level": "regular",
         "service_time_mean_min": 1.59,
         "responsiveness": 0.753,
-        "team_id": "staff_t1_06",
+        "team_id": "staff_t2_00",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
-          "template_index": 1,
+          "template_index": 2,
           "template_role": "工作人員",
           "role_kind": "staff",
           "behavior_modules": []
@@ -6050,26 +7057,38 @@
               "team_size": 4
             }
           }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
         }
       }
     },
     {
       "agent_id": "staff_0028",
       "role": "工作人員",
-      "goals": [],
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.487,
         "experience_level": "senior",
         "service_time_mean_min": 1.63,
         "responsiveness": 0.855,
-        "team_id": "staff_t1_06",
+        "team_id": "staff_t2_00",
         "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
-          "template_index": 1,
+          "template_index": 2,
           "template_role": "工作人員",
           "role_kind": "staff",
           "behavior_modules": []
@@ -6134,26 +7153,38 @@
               "team_size": 4
             }
           }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
         }
       }
     },
     {
       "agent_id": "staff_0029",
       "role": "工作人員",
-      "goals": [],
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
       "attributes": {
         "walking_speed_mps": 1.318,
         "experience_level": "regular",
         "service_time_mean_min": 1.99,
         "responsiveness": 0.855,
-        "team_id": "staff_t1_07",
-        "team_role": "lead",
+        "team_id": "staff_t2_00",
+        "team_role": "member",
         "population_meta": {
           "generator": "population-v3",
-          "config": "conference",
-          "config_fingerprint": "64ce74ff3072",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
           "seed": 42,
-          "template_index": 1,
+          "template_index": 2,
           "template_role": "工作人員",
           "role_kind": "staff",
           "behavior_modules": []
@@ -6218,6 +7249,302 @@
               "team_size": 4
             }
           }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0030",
+      "role": "工作人員",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.269,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.2,
+        "responsiveness": 0.863,
+        "team_id": "staff_t2_01",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
+          "seed": 42,
+          "template_index": 2,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0031",
+      "role": "工作人員",
+      "goals": [
+        "引導學員理解科學原理",
+        "激發學員對科學的興趣",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.234,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.07,
+        "responsiveness": 0.755,
+        "team_id": "staff_t2_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
+          "seed": 42,
+          "template_index": 2,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "教育導師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0032",
+      "role": "工作人員",
+      "goals": [
+        "設計並調整密室脫逃與越獄遊戲的難度",
+        "確保遊戲流程順利進行",
+        "收集學員反饋以改善未來活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.421,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.43,
+        "responsiveness": 0.359,
+        "team_id": "staff_t2_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "my_plan_camp",
+          "config_fingerprint": "73237a00ffec",
+          "seed": 42,
+          "template_index": 2,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "遊戲設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "71511cdf4147081ef0ab9842b1a5ae24db983e372c0c7dc54ef520835cfd9db5",
+          "seed": 42
         }
       }
     }
