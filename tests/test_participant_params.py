@@ -3,6 +3,7 @@ import math
 
 import pytest
 
+from app.agents.population import PopulationGenerator
 from app.agents.population_config import PopulationConfig
 from app.agents.runtime import AgentRuntime
 from app.agents.sandbox import Sandbox
@@ -174,10 +175,32 @@ def _camp_model():
                       agents=[AgentTemplate(role="小隊員", count=32), AgentTemplate(role="隊輔", count=4)])
 
 
-def test_camp_preset_keeps_every_camper_to_the_end():
-    r = Sandbox(_camp_model(), config="camp", seed=1).run()
+@pytest.mark.parametrize("seed", range(1, 6))
+def test_camp_preset_keeps_early_leaving_within_five_percent(seed):
+    r = Sandbox(_camp_model(), config="camp", seed=seed).run()
     assert r.warnings == []
     assert r.agents == {"participant": 32, "staff": 4}
+    reasons = r.participants["leave_reasons"]
+    assert set(reasons) <= {"agenda_finished", "low_willingness"}
+    assert reasons.get("low_willingness", 0) <= 32 * 0.05
+
+
+def test_camp_leave_rate_rarely_exceeds_five_percent_in_one_event():
+    """32 人、8.25 小時：單場 2 人以上（> 5%）提早離開的機率應低於 1%（精確計算，不靠抽樣）。"""
+    cfg = PopulationConfig.preset("camp")
+    rate = cfg.behavior_of("participant")[1]["leave_rate_per_hour"]
+    people = PopulationGenerator(config=cfg).generate([AgentTemplate(role="學員", count=32)], 42)
+    none, one = 1.0, 0.0
+    for person in people:
+        p = _hourly_probability(rate, person.attributes["participation_willingness"], 8.25)
+        none, one = none * (1 - p), one * (1 - p) + none * p
+    assert 0 < 1 - none - one < 0.01
+
+
+def test_camp_can_be_set_to_full_attendance():
+    cfg = PopulationConfig.preset("camp").with_overrides(
+        {"roles": {"participant": {"behavior_params": {"leave_rate_per_hour": 0.0}}}})
+    r = Sandbox(_camp_model(), config=cfg, seed=1).run()
     assert r.participants["leave_reasons"] == {"agenda_finished": 32}
     assert r.participants["mean_activities"] == 19
 
