@@ -1,0 +1,6225 @@
+{
+  "note": "程式依機率分布抽樣的虛擬人物，不是真實人員；參數未校準，人數為示範用假設值。",
+  "seed": 42,
+  "generator": "population-v3",
+  "config": "conference",
+  "config_fingerprint": "64ce74ff3072",
+  "counts": {
+    "參與者": 32,
+    "工作人員": 29
+  },
+  "profiles": [
+    {
+      "agent_id": "participant_0001",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.553,
+        "participation_willingness": 0.337,
+        "arrival_offset_min": -13.14,
+        "patience_min": 6.3,
+        "info_seeking": 0.212,
+        "topic_preferences": {
+          "lecture": 0.544,
+          "workshop": 0.39,
+          "social": 0.066
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 2,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0002",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.144,
+        "participation_willingness": 0.367,
+        "arrival_offset_min": -12.07,
+        "patience_min": 9.25,
+        "info_seeking": 0.406,
+        "topic_preferences": {
+          "lecture": 0.175,
+          "workshop": 0.125,
+          "social": 0.7
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 2,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0003",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.401,
+        "participation_willingness": 0.155,
+        "arrival_offset_min": -1.46,
+        "patience_min": 4.71,
+        "info_seeking": 0.473,
+        "topic_preferences": {
+          "lecture": 0.391,
+          "workshop": 0.281,
+          "social": 0.327
+        },
+        "group_id": "participant_g0_0001",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0004",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 0.906,
+        "participation_willingness": 0.792,
+        "arrival_offset_min": -16.68,
+        "patience_min": 13.59,
+        "info_seeking": 0.217,
+        "topic_preferences": {
+          "lecture": 0.67,
+          "workshop": 0.154,
+          "social": 0.176
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 2,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0005",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 0.991,
+        "participation_willingness": 0.796,
+        "arrival_offset_min": -21.26,
+        "patience_min": 19.31,
+        "info_seeking": 0.494,
+        "topic_preferences": {
+          "lecture": 0.109,
+          "workshop": 0.532,
+          "social": 0.359
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 2,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0006",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.612,
+        "participation_willingness": 0.94,
+        "arrival_offset_min": -23.39,
+        "patience_min": 5.13,
+        "info_seeking": 0.164,
+        "topic_preferences": {
+          "lecture": 0.326,
+          "workshop": 0.532,
+          "social": 0.142
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 3,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0007",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.609,
+        "participation_willingness": 0.843,
+        "arrival_offset_min": -19.35,
+        "patience_min": 5.74,
+        "info_seeking": 0.384,
+        "topic_preferences": {
+          "lecture": 0.211,
+          "workshop": 0.515,
+          "social": 0.274
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0008",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.555,
+        "participation_willingness": 0.922,
+        "arrival_offset_min": -23.98,
+        "patience_min": 8.32,
+        "info_seeking": 0.421,
+        "topic_preferences": {
+          "lecture": 0.596,
+          "workshop": 0.195,
+          "social": 0.208
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0009",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.274,
+        "participation_willingness": 0.515,
+        "arrival_offset_min": 1.84,
+        "patience_min": 6.31,
+        "info_seeking": 0.201,
+        "topic_preferences": {
+          "lecture": 0.337,
+          "workshop": 0.037,
+          "social": 0.626
+        },
+        "group_id": "participant_g0_0004",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0010",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.37,
+        "participation_willingness": 0.896,
+        "arrival_offset_min": -2.68,
+        "patience_min": 18.01,
+        "info_seeking": 0.393,
+        "topic_preferences": {
+          "lecture": 0.161,
+          "workshop": 0.233,
+          "social": 0.606
+        },
+        "group_id": "participant_g0_0005",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0011",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.123,
+        "participation_willingness": 0.954,
+        "arrival_offset_min": -7.9,
+        "patience_min": 13.26,
+        "info_seeking": 0.329,
+        "topic_preferences": {
+          "lecture": 0.203,
+          "workshop": 0.334,
+          "social": 0.463
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 3,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0012",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.219,
+        "participation_willingness": 0.738,
+        "arrival_offset_min": -6.45,
+        "patience_min": 16.24,
+        "info_seeking": 0.298,
+        "topic_preferences": {
+          "lecture": 0.224,
+          "workshop": 0.5,
+          "social": 0.276
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0013",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.011,
+        "participation_willingness": 0.914,
+        "arrival_offset_min": -4.19,
+        "patience_min": 16.98,
+        "info_seeking": 0.233,
+        "topic_preferences": {
+          "lecture": 0.161,
+          "workshop": 0.672,
+          "social": 0.167
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0014",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.567,
+        "participation_willingness": 0.7,
+        "arrival_offset_min": 2.0,
+        "patience_min": 6.21,
+        "info_seeking": 0.108,
+        "topic_preferences": {
+          "lecture": 0.486,
+          "workshop": 0.407,
+          "social": 0.106
+        },
+        "group_id": "participant_g0_0007",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0015",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.657,
+        "participation_willingness": 0.927,
+        "arrival_offset_min": -8.27,
+        "patience_min": 11.18,
+        "info_seeking": 0.023,
+        "topic_preferences": {
+          "lecture": 0.286,
+          "workshop": 0.383,
+          "social": 0.331
+        },
+        "group_id": "participant_g0_0008",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0016",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.184,
+        "participation_willingness": 0.726,
+        "arrival_offset_min": 2.07,
+        "patience_min": 8.37,
+        "info_seeking": 0.49,
+        "topic_preferences": {
+          "lecture": 0.328,
+          "workshop": 0.158,
+          "social": 0.514
+        },
+        "group_id": "participant_g0_0009",
+        "group_size": 2,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0017",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.082,
+        "participation_willingness": 0.494,
+        "arrival_offset_min": 4.82,
+        "patience_min": 9.83,
+        "info_seeking": 0.34,
+        "topic_preferences": {
+          "lecture": 0.027,
+          "workshop": 0.148,
+          "social": 0.825
+        },
+        "group_id": "participant_g0_0009",
+        "group_size": 2,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0018",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.822,
+        "participation_willingness": 0.858,
+        "arrival_offset_min": -12.47,
+        "patience_min": 6.11,
+        "info_seeking": 0.207,
+        "topic_preferences": {
+          "lecture": 0.526,
+          "workshop": 0.401,
+          "social": 0.073
+        },
+        "group_id": "participant_g0_0010",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0019",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.26,
+        "participation_willingness": 0.746,
+        "arrival_offset_min": 16.67,
+        "patience_min": 12.98,
+        "info_seeking": 0.474,
+        "topic_preferences": {
+          "lecture": 0.091,
+          "workshop": 0.678,
+          "social": 0.231
+        },
+        "group_id": "participant_g0_0011",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0020",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.038,
+        "participation_willingness": 0.109,
+        "arrival_offset_min": -11.43,
+        "patience_min": 15.31,
+        "info_seeking": 0.157,
+        "topic_preferences": {
+          "lecture": 0.274,
+          "workshop": 0.658,
+          "social": 0.069
+        },
+        "group_id": "participant_g0_0012",
+        "group_size": 2,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0021",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.174,
+        "participation_willingness": 0.313,
+        "arrival_offset_min": -14.81,
+        "patience_min": 13.6,
+        "info_seeking": 0.134,
+        "topic_preferences": {
+          "lecture": 0.615,
+          "workshop": 0.123,
+          "social": 0.263
+        },
+        "group_id": "participant_g0_0012",
+        "group_size": 2,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0022",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.35,
+        "participation_willingness": 0.284,
+        "arrival_offset_min": -18.43,
+        "patience_min": 13.81,
+        "info_seeking": 0.446,
+        "topic_preferences": {
+          "lecture": 0.491,
+          "workshop": 0.133,
+          "social": 0.376
+        },
+        "group_id": "participant_g0_0013",
+        "group_size": 3,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0023",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.328,
+        "participation_willingness": 0.356,
+        "arrival_offset_min": -15.51,
+        "patience_min": 5.28,
+        "info_seeking": 0.188,
+        "topic_preferences": {
+          "lecture": 0.132,
+          "workshop": 0.8,
+          "social": 0.068
+        },
+        "group_id": "participant_g0_0013",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0024",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.439,
+        "participation_willingness": 0.464,
+        "arrival_offset_min": -12.29,
+        "patience_min": 25.58,
+        "info_seeking": 0.093,
+        "topic_preferences": {
+          "lecture": 0.422,
+          "workshop": 0.053,
+          "social": 0.525
+        },
+        "group_id": "participant_g0_0013",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0025",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.29,
+        "participation_willingness": 0.843,
+        "arrival_offset_min": -12.98,
+        "patience_min": 13.1,
+        "info_seeking": 0.071,
+        "topic_preferences": {
+          "lecture": 0.234,
+          "workshop": 0.234,
+          "social": 0.531
+        },
+        "group_id": "participant_g0_0014",
+        "group_size": 3,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0026",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.519,
+        "participation_willingness": 0.32,
+        "arrival_offset_min": -9.82,
+        "patience_min": 8.47,
+        "info_seeking": 0.244,
+        "topic_preferences": {
+          "lecture": 0.554,
+          "workshop": 0.147,
+          "social": 0.299
+        },
+        "group_id": "participant_g0_0014",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0027",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.576,
+        "participation_willingness": 0.865,
+        "arrival_offset_min": -8.88,
+        "patience_min": 13.5,
+        "info_seeking": 0.083,
+        "topic_preferences": {
+          "lecture": 0.283,
+          "workshop": 0.571,
+          "social": 0.146
+        },
+        "group_id": "participant_g0_0014",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0028",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.324,
+        "participation_willingness": 0.799,
+        "arrival_offset_min": 6.37,
+        "patience_min": 8.25,
+        "info_seeking": 0.373,
+        "topic_preferences": {
+          "lecture": 0.154,
+          "workshop": 0.397,
+          "social": 0.45
+        },
+        "group_id": "participant_g0_0015",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0029",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.551,
+        "participation_willingness": 0.606,
+        "arrival_offset_min": -18.26,
+        "patience_min": 9.36,
+        "info_seeking": 0.297,
+        "topic_preferences": {
+          "lecture": 0.214,
+          "workshop": 0.394,
+          "social": 0.392
+        },
+        "group_id": "participant_g0_0016",
+        "group_size": 3,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0030",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.325,
+        "participation_willingness": 0.929,
+        "arrival_offset_min": -23.34,
+        "patience_min": 12.29,
+        "info_seeking": 0.442,
+        "topic_preferences": {
+          "lecture": 0.102,
+          "workshop": 0.337,
+          "social": 0.561
+        },
+        "group_id": "participant_g0_0016",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0031",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.538,
+        "participation_willingness": 0.83,
+        "arrival_offset_min": -24.84,
+        "patience_min": 9.24,
+        "info_seeking": 0.362,
+        "topic_preferences": {
+          "lecture": 0.261,
+          "workshop": 0.345,
+          "social": 0.395
+        },
+        "group_id": "participant_g0_0016",
+        "group_size": 3,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0032",
+      "role": "參與者",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.235,
+        "participation_willingness": 0.489,
+        "arrival_offset_min": -2.96,
+        "patience_min": 10.1,
+        "info_seeking": 0.113,
+        "topic_preferences": {
+          "lecture": 0.202,
+          "workshop": 0.063,
+          "social": 0.735
+        },
+        "group_id": "participant_g0_0017",
+        "group_size": 1,
+        "group_role": "solo",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "參與者",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "1": 0.4,
+                "2": 0.3,
+                "3": 0.15,
+                "4": 0.1,
+                "5": 0.05
+              }
+            },
+            "calibrated": false
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0001",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.522,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.27,
+        "responsiveness": 0.645,
+        "team_id": "staff_t1_00",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0002",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.441,
+        "experience_level": "senior",
+        "service_time_mean_min": 2.02,
+        "responsiveness": 0.784,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0003",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.346,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.97,
+        "responsiveness": 0.87,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0004",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.386,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.66,
+        "responsiveness": 0.638,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0005",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.689,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.96,
+        "responsiveness": 0.801,
+        "team_id": "staff_t1_01",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0006",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.337,
+        "experience_level": "novice",
+        "service_time_mean_min": 4.01,
+        "responsiveness": 0.802,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0007",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.42,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.64,
+        "responsiveness": 0.698,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0008",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.296,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.61,
+        "responsiveness": 0.817,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0009",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.303,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.54,
+        "responsiveness": 0.873,
+        "team_id": "staff_t1_02",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0010",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.431,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.42,
+        "responsiveness": 0.982,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0011",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.31,
+        "experience_level": "regular",
+        "service_time_mean_min": 3.16,
+        "responsiveness": 0.675,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0012",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.384,
+        "experience_level": "senior",
+        "service_time_mean_min": 1.01,
+        "responsiveness": 0.514,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0013",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.465,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.65,
+        "responsiveness": 0.277,
+        "team_id": "staff_t1_03",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0014",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.457,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.09,
+        "responsiveness": 0.838,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0015",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.408,
+        "experience_level": "regular",
+        "service_time_mean_min": 3.62,
+        "responsiveness": 0.771,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0016",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.176,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.04,
+        "responsiveness": 0.872,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0017",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.671,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.36,
+        "responsiveness": 0.821,
+        "team_id": "staff_t1_04",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0018",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.525,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.12,
+        "responsiveness": 0.885,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0019",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.375,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.84,
+        "responsiveness": 0.746,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0020",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.444,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.52,
+        "responsiveness": 0.791,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0021",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.409,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.47,
+        "responsiveness": 0.736,
+        "team_id": "staff_t1_05",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0022",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.468,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.7,
+        "responsiveness": 0.676,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0023",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.29,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.54,
+        "responsiveness": 0.788,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0024",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.238,
+        "experience_level": "novice",
+        "service_time_mean_min": 1.42,
+        "responsiveness": 0.398,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0025",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.407,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.59,
+        "responsiveness": 0.825,
+        "team_id": "staff_t1_06",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0026",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.591,
+        "experience_level": "novice",
+        "service_time_mean_min": 4.11,
+        "responsiveness": 0.409,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0027",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.257,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.59,
+        "responsiveness": 0.753,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0028",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.487,
+        "experience_level": "senior",
+        "service_time_mean_min": 1.63,
+        "responsiveness": 0.855,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0029",
+      "role": "工作人員",
+      "goals": [],
+      "attributes": {
+        "walking_speed_mps": 1.318,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.99,
+        "responsiveness": 0.855,
+        "team_id": "staff_t1_07",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "conference",
+          "config_fingerprint": "64ce74ff3072",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "工作人員",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        }
+      }
+    }
+  ]
+}
