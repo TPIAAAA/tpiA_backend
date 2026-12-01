@@ -285,12 +285,20 @@ ParticipantPolicy.from_model(model, **kwargs)
 
 | 情況 | 行動 | `reason` |
 |---|---|---|
-| 等候時間 ≤ `patience_min` | WAIT | `queuing` |
-| 超過耐心，且平行活動少等超過 `switch_margin_min`（預設 2 分鐘） | MOVE 到該活動 | `switch_queue` |
+| 等候時間 ≤ `patience_min`，且沒有抽到離開 | WAIT | `queuing` |
+| 超過耐心或抽到離開，且平行活動少等超過 `switch_margin_min`（預設 2 分鐘） | MOVE 到該活動 | `switch_queue` |
 | 超過耐心，依 `info_seeking` 機率（每個活動只問一次） | ASK | `impatient_ask` |
 | 超過耐心，但是必要活動 | WAIT（不會離開） | `impatient_but_required` |
-| 超過耐心，依 `impatient_leave_scale` ×（1 − 參與意願）的機率 | LEAVE | `impatient_leave` |
+| 抽到離開（見下方公式），且不是必要活動 | LEAVE | `impatient_leave` |
 | 其他 | WAIT | `impatient_but_staying` |
+
+**因等候離開的機率**從 0 開始，隨等候時間連續增加；耐心越高，累加越慢：
+
+```
+P(等候 w 分鐘內離開) = 1 − exp(−impatient_leave_scale × (1 − 參與意願) × w ÷ patience_min)
+```
+
+每人每個活動只抽一個固定亂數，累積機率超過它時離開，所以結果不受 tick 頻率影響。這個公式和倍率都是未校準的假設。
 
 ### 3.3 可重現與可追溯
 
@@ -306,7 +314,7 @@ ParticipantPolicy.from_model(model, **kwargs)
 | `leave_rate_per_hour` | 0.3 | 提早離開的每小時發生率；0 代表不會因意願低而離開 |
 | `rest_rate_per_hour` | 0.3 | 自行休息的每小時發生率；0 代表不會自行休息 |
 | `rest_duration_min` | [5, 15] | 休息分鐘數的範圍 |
-| `impatient_leave_scale` | 1.0 | 等太久時離開的機率倍數（0–1）；0 代表不會因等候離開 |
+| `impatient_leave_scale` | 1.0 | 因等候離開的累加速度倍率（≥ 0，見 3.2）；0 代表不會因等候離開 |
 | `wait_penalty` | 0.5 | 選活動時，等候時間的權重 |
 | `choice_noise` | 0.05 | 選活動時的個人隨機擾動 |
 | `goal_bonus` | 0.5 | 活動符合 `goals` 時的加分 |
@@ -589,8 +597,8 @@ print(result.summary())
 
 | 情境 | 報到（預定 0–20） | keynote（預定 15–45） | 因等太久離開 | 平均參加活動數 |
 |---|---|---|---|---|
-| demo 原設定：8 名工作人員 | 0–68，平均排隊 29.7 分 | 68–98 | 68 人 | 2.23 |
-| 20 名工作人員 | 0–21，平均排隊 12.0 分 | 21–51 | 4 人 | 2.84 |
+| demo 原設定：8 名工作人員 | 0–68，平均排隊 29.7 分 | 68–98 | 119 人 | 1.74 |
+| 20 名工作人員 | 0–21，平均排隊 12.0 分 | 21–51 | 33 人 | 2.57 |
 
 在這組**未校準**的服務時間假設下，8 名工作人員會讓報到多拖 48 分鐘，延誤再傳到後面所有活動。這是單一 seed 的模型結果，不能直接當成真實活動的人力結論。
 

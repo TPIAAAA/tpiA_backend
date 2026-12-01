@@ -169,7 +169,7 @@ def test_waiting_before_planned_start_does_not_use_patience():
     """keynote 預定 15 分開始：0 分就排隊，到 16 分只算等了 1 分鐘。"""
     st = AgentState(agent_id="participant_0001", location="keynote", status="QUEUING",
                     active_goal="keynote", beliefs={"completed": ["checkin"], "queue_since_min": 0.0})
-    out = ParticipantPolicy.from_model(demo_model()).decide(
+    out = ParticipantPolicy.from_model(demo_model(), impatient_leave_scale=0.0).decide(
         _participant(), st, Observation(agent_id="participant_0001", sim_time_min=16))
     assert out.payload["reason"] == "queuing" and out.payload["trace"]["waited_min"] == 1.0
 

@@ -6,7 +6,9 @@ import pytest
 from app.agents.population_config import PopulationConfig
 from app.agents.runtime import AgentRuntime
 from app.agents.sandbox import Sandbox
-from app.agents.student_participant_policy import ParticipantPolicy, _hourly_probability
+from app.agents.student_participant_policy import (
+    ParticipantPolicy, _hourly_probability, _waiting_leave_probability,
+)
 from app.contracts.schemas import (
     ActionType, ActivitySpec, AgentProfile, AgentState, AgentTemplate, EventSimIR, Observation,
 )
@@ -96,7 +98,8 @@ def test_rest_duration_range_is_respected():
 @pytest.mark.parametrize("kwargs", [
     {"leave_rate_per_hour": -0.1},
     {"rest_rate_per_hour": -1},
-    {"impatient_leave_scale": 1.5},
+    {"impatient_leave_scale": -0.1},
+    {"impatient_leave_scale": float("nan")},
     {"rest_duration_min": [10, 5]},
     {"switch_margin_min": -1},
 ])
@@ -118,6 +121,50 @@ def test_params_from_config_reach_policy_and_are_validated():
         {"roles": {"participant": {"behavior_params": {"leave_rate": 0}}}})
     with pytest.raises(ValueError, match="參數錯誤"):
         AgentRuntime(demo_model(), config=typo)
+
+
+# ======================================================== 因等候離開：從 0 累加，速度依耐心
+def test_waiting_leave_probability_starts_at_zero_and_grows_slower_with_patience():
+    p = lambda waited, patience: _waiting_leave_probability(1.0, 0.5, waited, patience)
+    assert p(0, 10) == 0.0
+    values = [p(w, 10) for w in range(0, 61, 5)]
+    assert values == sorted(values) and len(set(values)) == len(values)
+    assert all(p(w, 30) < p(w, 10) < p(w, 5) for w in (1, 10, 60))
+    assert p(30, 30) == pytest.approx(p(10, 10))          # 耐心 3 倍 → 累加慢 3 倍
+    assert p(10.01, 10) - p(9.99, 10) < 0.001             # 超過耐心的那一刻沒有跳升
+
+
+def _queue_out(policy, i, waited, patience, willingness=0.5, waits=None):
+    aid = f"participant_{i:04d}"
+    prof = AgentProfile(agent_id=aid, role="participant", attributes={
+        "participation_willingness": willingness, "patience_min": patience, "info_seeking": 0.0})
+    st = AgentState(agent_id=aid, location="workshop_A", status="QUEUING", active_goal="workshop_A",
+                    beliefs={"completed": ["checkin", "keynote"], "queue_since_min": 40.0,
+                             "finished_activities": ["checkin", "keynote"]})
+    return policy.decide(prof, st, Observation(agent_id=aid, sim_time_min=40.0 + waited,
+                                               perceived_waits=waits or {}))
+
+
+def test_population_leave_share_matches_formula():
+    p = ParticipantPolicy(demo_model().activities)
+    for patience in (5, 10, 30):
+        for waited in (0, 5, 20, 60):
+            left = sum(_queue_out(p, i, waited, patience).action_type == ActionType.LEAVE for i in range(1, 2001))
+            assert left / 2000 == pytest.approx(_waiting_leave_probability(1.0, 0.5, waited, patience), abs=0.04)
+
+
+def test_leaving_is_permanent_and_independent_of_tick_size():
+    """機率只增不減：某時刻會離開的人，之後任何時刻問都會離開，與多久問一次無關。"""
+    p = ParticipantPolicy(demo_model().activities)
+    for i in range(1, 50):
+        decisions = [_queue_out(p, i, w / 10, 10).action_type == ActionType.LEAVE for w in range(0, 600)]
+        assert decisions == sorted(decisions)
+
+
+def test_switches_to_shorter_queue_before_leaving():
+    p = ParticipantPolicy(demo_model().activities, impatient_leave_scale=1000.0)
+    out = _queue_out(p, 1, 5, 10, waits={"workshop_A": 20.0, "workshop_B": 0.0})
+    assert out.action_type == ActionType.MOVE and out.payload["reason"] == "switch_queue"
 
 
 # ======================================================== 營隊

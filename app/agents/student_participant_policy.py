@@ -27,6 +27,10 @@ beliefs（由引擎依行動結果更新）：
 --------
 等候時間從「開始排隊」和「活動預定開始」兩者較晚的那一刻起算：
 活動還沒到預定時間就先排隊，不算在等；超過預定時間還沒輪到，才開始消耗耐心。
+因等候而離開的累積機率從 0 開始、隨等候時間連續增加，耐心越高累加越慢：
+    P(等候 w 分鐘內離開) = 1 − exp(−impatient_leave_scale ×（1 − 參與意願）× w ÷ patience_min)
+每人每個活動只抽一個固定亂數 u，P 超過 u 時離開，所以結果不受 tick 頻率影響。
+會離開之前先看有沒有較短的平行隊伍；等候超過 patience_min 後也會考慮換隊與詢問。
 
 必要活動（預設為議程第一個時段，例如報到）
 ------------------------------------------
@@ -78,7 +82,7 @@ GOAL_BONUS = 0.5            # 活動符合 profile.goals 時的 utility 加分
 LEAVE_RATE_PER_HOUR = 0.3   # 提早離開的每小時發生率（意願 0 的人）；見 _hourly_probability
 REST_RATE_PER_HOUR = 0.3    # 中途休息的每小時發生率（意願 0 的人）
 REST_DURATION_MIN = (5.0, 15.0)  # 休息分鐘數的範圍（均勻分布）
-IMPATIENT_LEAVE_SCALE = 1.0  # 等太久時放棄離開的機率 = 此值 ×（1 − 參與意願）
+IMPATIENT_LEAVE_SCALE = 1.0  # 因等候離開的累加速度倍率；見 _waiting_leave_probability
 SWITCH_MARGIN_MIN = 2.0     # 另一個選項至少要少等這麼多分鐘才換隊
 
 
@@ -89,6 +93,11 @@ def _hourly_probability(rate_per_hour: float, willingness: float, hours: float) 
     累積的離開機率相同；不會因為議程切得細就讓大部分人中途離開。
     """
     return 1.0 - math.exp(-max(rate_per_hour, 0.0) * max(1.0 - willingness, 0.0) * max(hours, 0.0))
+
+
+def _waiting_leave_probability(scale: float, willingness: float, waited: float, patience: float) -> float:
+    """等候 waited 分鐘內離開的累積機率：從 0 連續增加，累加速度與耐心成反比。"""
+    return 1.0 - math.exp(-scale * max(1.0 - willingness, 0.0) * max(waited, 0.0) / max(patience, 0.1))
 
 
 def _infer_topic(activity_id: str) -> str | None:
@@ -124,7 +133,7 @@ class ParticipantPolicy:
         leave_rate_per_hour    提早離開的每小時發生率；全程參加的活動（如營隊）設 0
         rest_rate_per_hour     中途休息的每小時發生率；設 0 代表不會自行休息
         rest_duration_min      休息分鐘數範圍 [最短, 最長]
-        impatient_leave_scale  等太久時放棄離開的機率倍數（0～1）；設 0 代表不會因等候而離開
+        impatient_leave_scale  因等候離開的累加速度倍率（≥ 0）；設 0 代表不會因等候而離開
         wait_penalty / choice_noise / goal_bonus / switch_margin_min  選擇與換隊的權重
         """
         rest_lo, rest_hi = (float(x) for x in rest_duration_min)
@@ -132,7 +141,7 @@ class ParticipantPolicy:
             "leave_rate_per_hour": leave_rate_per_hour >= 0,
             "rest_rate_per_hour": rest_rate_per_hour >= 0,
             "rest_duration_min": 0 <= rest_lo <= rest_hi,
-            "impatient_leave_scale": 0 <= impatient_leave_scale <= 1,
+            "impatient_leave_scale": math.isfinite(impatient_leave_scale) and impatient_leave_scale >= 0,
             "wait_penalty": wait_penalty >= 0,
             "choice_noise": choice_noise >= 0,
             "switch_margin_min": switch_margin_min >= 0,
@@ -310,10 +319,16 @@ class ParticipantPolicy:
                     self.planned_start.get(target, float("-inf")))
         waited = max(0.0, now - since)
         patience = float(attrs.get("patience_min", 10.0))
-        if waited <= patience:
-            return propose(ActionType.WAIT, "queuing", target, waited_min=round(waited, 2))
-
+        over_patience = waited > patience
+        # 必要活動不會因等候離開
+        p_leave = 0.0 if target in self.required else _waiting_leave_probability(
+            self.impatient_leave_scale, float(attrs.get("participation_willingness", 0.7)), waited, patience)
+        roll = _rng(self.seed, profile.agent_id, "give_up", target).random()
+        gives_up = roll < p_leave
         trace = {"waited_min": round(waited, 2), "patience_min": patience}
+        if not over_patience and not gives_up:
+            return propose(ActionType.WAIT, "queuing", target, **trace, p_leave=round(p_leave, 4))
+
         # 換到等候較短的平行選項
         here = observation.perceived_waits.get(target, float("inf"))
         alts = {aid: observation.perceived_waits[aid] for aid in slot.ids
@@ -324,16 +339,13 @@ class ParticipantPolicy:
                 return propose(ActionType.MOVE, "switch_queue", alt, **trace,
                                current_wait=here, alt_wait=alts[alt])
         # 詢問工作人員（每個活動最多一次）
-        if state.beliefs.get("asked_about") != target:
-            roll = _rng(self.seed, profile.agent_id, "ask", target).random()
-            if roll < float(attrs.get("info_seeking", 0.3)):
-                return propose(ActionType.ASK, "impatient_ask", target, **trace, roll=round(roll, 3))
-        # 必要活動繼續等；其他活動依參與意願決定是否離開
+        if over_patience and state.beliefs.get("asked_about") != target:
+            ask_roll = _rng(self.seed, profile.agent_id, "ask", target).random()
+            if ask_roll < float(attrs.get("info_seeking", 0.3)):
+                return propose(ActionType.ASK, "impatient_ask", target, **trace, roll=round(ask_roll, 3))
         if target in self.required:
             return propose(ActionType.WAIT, "impatient_but_required", target, **trace)
-        roll = _rng(self.seed, profile.agent_id, "give_up", target).random()
-        p_leave = self.impatient_leave_scale * (1 - float(attrs.get("participation_willingness", 0.7)))
-        if roll < p_leave:
+        if gives_up:
             return propose(ActionType.LEAVE, "impatient_leave", target, **trace,
                            roll=round(roll, 3), p_leave=round(p_leave, 3))
-        return propose(ActionType.WAIT, "impatient_but_staying", target, **trace)
+        return propose(ActionType.WAIT, "impatient_but_staying", target, **trace, p_leave=round(p_leave, 4))
