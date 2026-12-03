@@ -55,7 +55,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 | `POST` | `/api/v1/simulations/demo/run` | ✅ | 同步執行教學 demo；不包含 Agent 行為。 |
 | `POST` | `/api/v1/projects` | ✅ | 建立只含 `id`、`name`、`created_at` 的 Project。 |
 | `GET` | `/api/v1/projects` | ✅ | 依建立時間列出 Project。 |
-| `POST` | `/api/v1/experiments` | ✅ | 建立 Experiment 並呼叫 Celery task；回傳 HTTP 202。 |
+| `POST` | `/api/v1/experiments` | ✅ | 建立 Experiment 並呼叫 Celery task；回傳 HTTP 202。`seed` 須為 0～2³¹−1（資料庫 INTEGER 欄位），`/agent-runs`、`/studies` 相同。 |
 | `GET` | `/api/v1/experiments/{id}` | ✅ | 查詢 `PENDING／RUNNING／DONE／FAILED` 與結果。 |
 | `POST` | `/api/v1/documents/knowledge` | 🟡 | 企劃書 → 知識庫（呼叫 LLM）；見第 16 節。 |
 | `POST` | `/api/v1/documents/compile` | ✅ | 知識庫 → EventSimIR（只用規則）；見第 16 節。 |

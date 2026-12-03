@@ -429,4 +429,15 @@ A  tests/test_student_d.py
 - tests/test_migrations.py：舊資料庫測試改為只建 projects、experiments（create_all 現在會多建新表）。
 - 測試：tests/test_runs_api.py 新增 31 個；SQLite 420 通過、4 跳過；MySQL 8.4 容器 424 個全部通過。
 - 限制：沒有授權、列表、取消、刪除與保存期限；事件整份存一個 JSON 欄位，分頁時整份載入。
-- 既有問題（未修改）：/experiments 的 seed 沒有範圍限制，超過 32 位元會在寫入時 500。
+- 既有問題：/experiments 的 seed 沒有範圍限制，超過 32 位元會在寫入時 500（已於第十八節修正）。
+
+
+十八、experiments 的 seed 範圍（12-03）
+---------------------------------------
+- 問題：seed 欄位是 32 位元 INTEGER，POST /experiments 沒有範圍檢查。MySQL 上 seed ≥ 2^31 寫入時
+  DataError 1264（Out of range）→ HTTP 500；SQLite 要到 2^63 才出錯，所以單元測試看不到。
+- app/contracts/schemas.py：新增 MAX_SEED（2^31-1）；ExperimentCreate.seed 限 0～MAX_SEED，超出回 422。
+  /agent-runs、/studies 改用同一個常數。demo 同步模擬不寫資料庫，維持不限。
+- 行為改變：/experiments 原本接受負數 seed，現在回 422（與 /agent-runs、/studies 一致）。
+- 測試：tests/test_db_integration.py 新增 12 個（三個端點：上限值可寫入並讀回；-1、2^31、2^63 回 422）。
+  SQLite 432 通過、4 跳過；MySQL 8.4 容器 436 個全部通過，並確認修正前 2^31 在 MySQL 寫入失敗。

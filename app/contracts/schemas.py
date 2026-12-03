@@ -119,13 +119,17 @@ class SimulationResult(BaseModel):
     note: str = "僅活動流程／資源示範；尚無真實 Agent 行為模型。"
 
 
+# 存進資料庫的 seed 欄位是 32 位元 INTEGER（MySQL 超出範圍會寫入失敗）
+MAX_SEED = 2**31 - 1
+
+
 class RunRequest(BaseModel):
-    seed: int = 42
+    seed: int = 42  # demo 不寫資料庫，任何整數都可以
 
 
 class ExperimentCreate(BaseModel):
     model: EventSimIR
-    seed: int = 42
+    seed: int = Field(42, ge=0, le=MAX_SEED)
 
 
 class ExperimentInfo(BaseModel):

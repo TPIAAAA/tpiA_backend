@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app.contracts.schemas import EventSimIR
+from app.contracts.schemas import MAX_SEED, EventSimIR
 from app.db import SimulationRun, get_db
 from app.runs import (AGENT_WORLD, STUDY, AgentRunParams, StudyParams, prepare_agent_world,
                       prepare_study)
@@ -27,7 +27,6 @@ from app.workers.tasks import run_simulation
 
 router = APIRouter(prefix="/api/v1", tags=["simulation runs"])
 
-MAX_SEED = 2**31 - 1  # seed 欄位是 32 位元 INTEGER
 MAX_PAGE = 2000
 
 

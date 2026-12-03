@@ -119,3 +119,28 @@ def test_queue_unavailable_marks_experiment_failed(monkeypatch):
     assert len(rows) == 1
     assert rows[0].status == "FAILED"
     assert rows[0].error == "Queue unavailable: ConnectionError"
+
+
+# seed 欄位是 32 位元 INTEGER：上限值要能真的寫進資料庫（MySQL 上才測得出來），超出範圍要在 API 回 422
+SEED_ENDPOINTS = ["/api/v1/experiments", "/api/v1/agent-runs", "/api/v1/studies"]
+
+
+@pytest.mark.parametrize("path", SEED_ENDPOINTS)
+def test_max_seed_is_stored(path):
+    from app.contracts.schemas import MAX_SEED
+
+    extra = {"replications": 2} if path.endswith("studies") else {}
+    with TestClient(app) as client:
+        r = client.post(path, json={"model": demo_model().model_dump(mode="json"), "seed": MAX_SEED, **extra})
+        assert r.status_code == 202, r.text
+        assert r.json()["status"] == "DONE"
+        assert client.get(f"{path}/{r.json()['id']}").json()["seed"] == MAX_SEED
+
+
+@pytest.mark.parametrize("path", SEED_ENDPOINTS)
+@pytest.mark.parametrize("seed", [-1, 2**31, 2**63])
+def test_out_of_range_seed_is_rejected(path, seed):
+    with TestClient(app) as client:
+        r = client.post(path, json={"model": demo_model().model_dump(mode="json"), "seed": seed})
+    assert r.status_code == 422
+    assert r.json()["detail"][0]["loc"] == ["body", "seed"]
