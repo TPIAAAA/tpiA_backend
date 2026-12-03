@@ -275,7 +275,10 @@ A  tests/test_student_d.py
 ------------------
 - 所有行為與時長參數都未校準，結果只在指定模型與假設下成立。
 - 人口設定預設為 conference（API 與命令列），參與者會依時長提早離開；營隊要改用 camp。
-  12-03 重測：19 個活動、32 人的營隊模型，conference 只有 11～13 人待到最後，camp 有 31～32 人。
+  12-03 以實際企劃書重測（docs/samples/extractor_comparison 的 IR，19 個活動；學員 32、隊輔 25、
+  工作人員 7；my_plan.profiles.json 的人物，seed 42）：學員待到最後一個活動結束，conference 為 14/32
+  （18 人因參與意願低離開），camp 為 31/32；engine、agents 兩種模式相同。
+  原本的 8/32 是離場率改為依時長換算之前的結果。
   企劃書編譯出的模型不會自動選人口設定。離場率可用 leave_rate_per_hour 設定（不再是程式常數）。
 - Agent 預設不影響活動時間（schedule=engine）；schedule=agents 時排隊與講者超時會延後活動。
   兩種模式都沒有空間模型（任兩地距離固定），所有人都看得到全場等候時間（沒有局部資訊）。
@@ -449,7 +452,7 @@ A  tests/test_student_d.py
 ---------------------------
 - 本檔開頭：記錄到 3df70e9，規模與測試數更新（原本停在 0b0155c、373 個、Python 3.11）。
 - 第七節已知問題：
-  - 離場：重測後改寫（見第七節）；離場率已可設定，不再是程式常數，但預設 conference 不適合營隊。
+  - 離場：以實際企劃書重測後改寫（見第七節）；離場率已可設定，不再是程式常數，但預設 conference 不適合營隊。
   - Agent 影響活動時間：第十節已整合人龍、座位、DISPATCH 與 schedule=agents，改為寫明仍缺的空間與局部資訊。
   - 刪除「MODAL_LLM.md 預設 GPU 未更新」（已更新）。
 - README 3.3：WorldEngine 本身不含 Agent，原文容易誤解為整個系統都沒有人龍、DISPATCH；
