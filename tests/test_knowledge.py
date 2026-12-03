@@ -37,10 +37,10 @@ ITEMS = {
 class FakeLLM:
     """依 schema 名稱回答；可用 rows／items 覆寫。"""
 
-    def __init__(self, timeline=None, items=None, risks=(), fallback=()):
+    def __init__(self, timeline=None, items=None, risks=(), fallback=(), roles=()):
         self.timeline = TIMELINE if timeline is None else timeline
         self.items = ITEMS if items is None else items
-        self.risks, self.fallback = list(risks), list(fallback)
+        self.risks, self.fallback, self.roles = list(risks), list(fallback), list(roles)
         self.requests = []
 
     def generate_json(self, purpose, context, schema_name, schema=None):
@@ -55,6 +55,8 @@ class FakeLLM:
             return {"rows": self.fallback}
         if schema_name == "plan2sim_risks":
             return {"risks": self.risks}
+        if schema_name == "plan2sim_roles":
+            return {"roles": [{"inferred": False, "note": None, **r} for r in self.roles]}
         if schema_name == "plan2sim_scenario":
             return {k: "假設" for k in schema["properties"]}
         out = {}
@@ -271,3 +273,102 @@ def test_unverified_timeline_row_stays_unverified_after_render_and_reparse(tmp_p
     assert facts["activities.捏造的典禮.resource_id"] == "unverified"
     assert facts["activities.報到.resource_id"] == "confirmed"
     assert facts["name"] == "confirmed"
+
+
+# ======================================================== 角色人數 → agents
+CAMP = PLAN + "\n學員：8小組(每組4人)\n隊輔共 16 人\n工作人員 7 人\n講師 2 位\n"
+CAMP_ROLES = [
+    {"role": "學員", "kind": "participant", "count": 32, "quote": "8小組(每組4人)", "inferred": True,
+     "note": "8 小組 × 4 人"},
+    {"role": "隊輔", "kind": "staff", "count": 16, "quote": "隊輔共 16 人"},
+    {"role": "工作人員", "kind": "staff", "count": 7, "quote": "工作人員 7 人"},
+    {"role": "講師", "kind": "speaker", "count": 2, "quote": "講師 2 位"},
+]
+CAMP_ASSUMPTIONS = [Assumption("activities.歸賦.duration_min", 15, "test"),
+                    Assumption("resources.中廊.capacity", 1, "test"),
+                    Assumption("resources.崙暉樓.capacity", 1, "test")]
+
+
+def _compile_markdown(tmp_path, kb, assumptions=CAMP_ASSUMPTIONS):
+    md_path = tmp_path / "camp.knowledge.md"
+    md = render_markdown(kb, source_name="camp.txt")
+    md_path.write_text(md, encoding="utf-8")
+    return md, SimulationModelCompiler().compile_with_report(DocumentParser().parse(str(md_path)), assumptions)
+
+
+def test_roles_are_checked_against_the_document():
+    roles = CAMP_ROLES + [{"role": "家長", "kind": "participant", "count": 50, "quote": "家長 50 人"},  # 原文沒有
+                          {"role": "王小明", "kind": "staff", "count": 1, "quote": "隊輔共 16 人"}]
+    _, llm, result = _generate(CAMP + "主持人：王小明、李大華\n", roles=roles)
+    by_role = {r.role: r for r in result.kb.roles}
+    assert by_role["學員"].status == "inferred" and by_role["學員"].note == "8 小組 × 4 人"
+    assert by_role["隊輔"].status == "confirmed" and by_role["隊輔"].pages == []
+    assert by_role["家長"].status == "unverified" and "王小明" not in by_role
+    assert any(r[2] == "plan2sim_roles" and "不可捏造" in r[1]["instructions"] for r in llm.requests)
+
+
+def test_role_count_not_in_quote_is_unverified():
+    _, _, result = _generate(CAMP, roles=[{"role": "隊輔", "kind": "staff", "count": 20, "quote": "隊輔共 16 人"}])
+    assert result.kb.roles[0].status == "unverified" and result.kb.roles[0].note == "人數不在引文中"
+
+
+def test_conflicting_counts_for_one_role_are_reported():
+    plan = CAMP + "隊輔(8*2)\n隊輔名單共 25 人\n"
+    _, _, result = _generate(plan, roles=[{"role": "隊輔", "kind": "staff", "count": 16, "quote": "隊輔共 16 人"},
+                                          {"role": "隊輔", "kind": "staff", "count": 25, "quote": "隊輔名單共 25 人"}])
+    assert result.kb.roles[0].status == "unverified"
+    assert any("隊輔 人數不一致：16、25" == d.description for d in result.kb.data_issues)
+
+
+def test_roles_render_as_an_agents_table_and_compile_to_agents(tmp_path):
+    _, _, result = _generate(CAMP, roles=CAMP_ROLES)
+    md, compiled = _compile_markdown(tmp_path, result.kb)
+    assert "| participant | 32 | 學員 32 | [推算：8 小組 × 4 人] |" in md
+    assert "| staff | 23 | 隊輔 16、工作人員 7 | [推算：隊輔 16 + 工作人員 7] |" in md
+    assert "| speaker | 2 | 講師 2 | [文件] |" in md
+    agents = {a.role: a.count for a in compiled.ir.agents}
+    assert agents == {"participant": 32, "staff": 23, "speaker": 2}
+    review = {r.field_path for r in compiled.needs_review}
+    assert {"agents.participant.count", "agents.staff.count"} <= review
+    assert "agents.speaker.count" not in review
+    assert not any(d.item.startswith("預計參加人數") for d in result.kb.required_data)
+
+
+def test_compiled_agents_run_in_the_agent_world(tmp_path):
+    from app.agents.runtime import AgentRuntime
+    from app.simulation.agent_world import AgentWorld
+
+    _, _, result = _generate(CAMP, roles=CAMP_ROLES)
+    ir = _compile_markdown(tmp_path, result.kb)[1].ir
+    r = AgentWorld(ir, AgentRuntime(ir, config="camp", seed=1)).run(seed=1)
+    kinds = {k.split("_")[0] for k in r.states}
+    assert len(r.states) == 57 and kinds == {"participant", "staff", "speaker"}
+    assert r.rejected == {} and r.completed["始業式"] > 0
+
+
+def test_unverified_role_blocks_compilation_until_reviewed(tmp_path):
+    _, _, result = _generate(CAMP, roles=[{"role": "隊輔", "kind": "staff", "count": 20, "quote": "隊輔共 16 人"}])
+    with pytest.raises(CompilationError) as exc:
+        _compile_markdown(tmp_path, result.kb)
+    assert {(i.field_path, i.code) for i in exc.value.issues} == {("agents.staff.count", "unverified")}
+
+
+def test_fallback_uses_checked_headcount_items():
+    plan = CAMP + "預計參加 120 人\n"
+    items = {**ITEMS, "預計參加人數（不是工作人員）": ("120", "預計參加 120 人", False),
+             "工作人員總數": ("7", "工作人員 7 人", False)}
+    _, _, result = _generate(plan, items=items)
+    assert [(r.kind, r.role, r.count, r.status) for r in result.kb.roles] == [
+        ("participant", "參與者", 120, "confirmed"), ("staff", "工作人員", 7, "confirmed")]
+    # LLM 已列出同類型時，不再用總數補（避免重複計算），但會檢查總數是否一致
+    _, _, result = _generate(plan, items=items, roles=CAMP_ROLES[1:2])
+    assert [(r.kind, r.count) for r in result.kb.roles] == [("staff", 16), ("participant", 120)]
+    assert any("工作人員總數 7 與各角色人數加總 16 不一致" in d.description for d in result.kb.data_issues)
+
+
+def test_no_roles_leaves_a_fill_in_note_and_compiles_without_agents(tmp_path):
+    _, _, result = _generate()
+    md, compiled = _compile_markdown(tmp_path, result.kb)
+    assert result.kb.roles == [] and "## Agents" in md and "文件沒有寫出角色人數" in md
+    assert compiled.ir.agents == []
+    assert [d.item for d in result.kb.required_data if "人數" in d.item] == ["預計參加人數", "工作人員人數（各角色）"]

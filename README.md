@@ -227,7 +227,7 @@ flowchart LR
 | M01 Document Ingestion | 🟡 | PDF／Word／Excel／CSV／Markdown 讀取、來源位置、檔案雜湊。 | OCR、PDF 表格線還原、多日矩陣課表、檔案保存與版本。 |
 | M02 Document Understanding | 🟡 | `ModalLLMAdapter`（Qwen）、規則找時程、分題詢問、引文核對、注入隔離、呼叫紀錄。 | 固定欄位與風險的召回率偏低；只用兩份真實企劃書試過，其中一份讀不出來。 |
 | M03 Assumption & Provenance | 🟡 | `EvidenceSpan`、status、`Assumption`、`needs_review`。 | 持久化、核准狀態、UI 與版本。 |
-| M04 Model Compiler | 🟡 | `SimulationModelCompiler`、缺值／衝突檢查、source mapping、model hash。 | 完整 IR、角色人數自動帶入、一個活動多場地。 |
+| M04 Model Compiler | 🟡 | `SimulationModelCompiler`、缺值／衝突檢查、source mapping、model hash。 | 完整 IR、一個活動多場地。 |
 | M05 Model Validator | 🟡 | ID、resource reference、dependency、cycle、缺值與衝突報告。 | 空間、時序窗口、排班、權限、單位。 |
 | M06 Agent Configuration | 🟡 | 人口設定、四種內建行為、角色對照、人物原型。 | 校準、由 API／IR 選設定、社交與通訊。 |
 | M07 World Simulation | 🟡 | heapq DES、Agent 世界第一版、ActionValidator。 | Agent 與活動雙向影響、空間、訊息、重播。 |
@@ -736,7 +736,9 @@ curl -F "file=@my_plan.knowledge.md" \
 
 標記（`Source` 欄，或寫在值後面）會傳到編譯結果：`[推算]` 最多為 inferred，`[待查證]` 為 unverified，重新解析不會變成 confirmed。只有 unverified 的值時編譯失敗（API 回 422，issue code 為 `unverified`，選填欄位也一樣）。處理方式：核對原文後把標記改成 `[p.N]`、刪除錯誤的列，或以 assumption 逐欄指定。
 
-知識庫的時程表（`Start | End | Activity | Venue | …`）與場地表（`Venue | Usage | Capacity | …`）可直接被規則編譯器讀取。若人工修改，請保留這兩張表的表頭。
+知識庫的時程表（`Start | End | Activity | Venue | …`）、Agents 表（`Role | Count | Includes | Source`）與場地表（`Venue | Usage | Capacity | …`）可直接被規則編譯器讀取。若人工修改，請保留這三張表的表頭。
+
+**角色人數 → `agents`**：產生知識庫時，LLM 另外列出文件中的角色與人數（例如學員、隊輔、講師），每項都要核對引文；用算的（例如 8 小隊 × 4 人）標 `[推算]`，人數不在引文中標 `[待查證]`，同一角色有不同人數也標 `[待查證]` 並列入資料品質問題。LLM 沒列出參加者或工作人員時，退回使用已核對的 Expected Participants／Expected Attendance／Total Staff。Agents 表的 Role 是行為類型（participant、staff、speaker、security、volunteer），同類型的文件角色會加總（加總後標 `[推算]`），所以編譯出的 `agents` 可以直接給 `AgentRuntime` 使用。文件沒有人數時，Agents 表留白，模型不含 agents。
 
 ### 相關程式
 
@@ -763,7 +765,7 @@ LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰�
 - PDF 只讀文字層，不支援掃描檔（沒有 OCR）。
 - 時程要是「每列一個活動」。多日、一欄一天的矩陣課表會直接報錯，不會呼叫 LLM。
 - 固定欄位（人數、目的、器材）與風險常抓不到或標「待查證」；負責人只保留組別，不寫姓名。人名判斷靠規則，可能漏判。
-- 文件中的角色人數目前不會自動變成模型的 `agents`，要跑 Agent 世界需自行加入。
+- 角色人數由 LLM 判讀、程式核對引文；名單要數人頭的人數容易出錯，[推算] 的值都要人工確認。Agents 表以行為類型加總，同類型角色（例如隊輔與工作人員）在模擬中行為相同。
 - `EventSimIR` 一個活動只能對應一個場地，因此「多個教室同時進行的闖關輪替」目前無法模擬；擴充需經全組契約審查（ADR）。
 - 上傳的文件、知識庫和假設目前都不會存進資料庫。
 - 企劃書通常含個資：依 `docs/RESEARCH_GUARDRAILS.md` 第 7 點，送到外部 LLM 前須取得團隊核准；企劃書及產生的 `*.knowledge.*`、`*.extraction.json` 不可 commit。

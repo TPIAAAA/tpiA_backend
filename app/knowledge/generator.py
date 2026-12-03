@@ -22,12 +22,14 @@ import json
 import re
 from dataclasses import dataclass, field
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
 
 from app.documents.extractors import _compact, _quote_supported, parse_clock
 from app.documents.loaders import LoadedDocument
 from app.knowledge.schema import (DEFAULT_SCENARIOS, SCENARIO_LABELS, TEMPLATE_LABELS, DataIssue, Item,
-                                  KnowledgeBase, RequiredData, Risk, Scenario, TimelineRow, Venue)
+                                  KnowledgeBase, RequiredData, Risk, RoleCount, Scenario, TimelineRow, Venue)
 from app.llm.adapter import LLMError, StructuredLLM
 
 TIMELINE_SCHEMA = "plan2sim_timeline"
@@ -35,6 +37,7 @@ TIMELINE_FALLBACK_SCHEMA = "plan2sim_timeline_fallback"
 ITEMS_SCHEMA = "plan2sim_items"
 RISKS_SCHEMA = "plan2sim_risks"
 SCENARIO_SCHEMA = "plan2sim_scenario"
+ROLES_SCHEMA = "plan2sim_roles"
 
 MAX_DOC_CHARS = 4000   # 每次呼叫最多放多少字的文件
 ROWS_PER_CALL = 4
@@ -272,6 +275,19 @@ class _Answer(_Strict):
     note: str | None = Field(max_length=100)
 
 
+class _RoleRow(_Strict):
+    role: str = Field(min_length=1, max_length=30)
+    kind: Literal["participant", "staff", "speaker", "security", "volunteer"]
+    count: int = Field(ge=1, le=100000)
+    quote: str = Field(min_length=1, max_length=120)
+    inferred: bool
+    note: str | None = Field(max_length=100)
+
+
+class _Roles(_Strict):
+    roles: list[_RoleRow] = Field(max_length=12)
+
+
 class _RiskRow(_Strict):
     risk: str = Field(min_length=1, max_length=80)
     mitigation: str | None = Field(max_length=120)
@@ -332,10 +348,11 @@ def generate_knowledge_base(document: LoadedDocument, llm: StructuredLLM,
             timeline = _timeline(blocks, persons, llm, raw, downgraded)
     sections = _sections(lines, persons, llm, raw, downgraded)
     name = next((i.value for i in sections["overview"] if i.label == "Event Name" and i.status == "confirmed"), None)
+    roles, role_issues = _roles(lines, persons, sections, llm, raw, downgraded)
     kb = KnowledgeBase(title=name or lines[0].text[:60], timeline=timeline, venues=_venues(timeline),
-                       risks=_risks(chunks, lines, persons, llm, raw, downgraded),
+                       roles=roles, risks=_risks(chunks, lines, persons, llm, raw, downgraded),
                        scenarios=_scenarios(lines, timeline, llm, raw), **sections)
-    kb.data_issues = _data_issues(kb)
+    kb.data_issues = _data_issues(kb) + role_issues
     if grid:
         kb.data_issues.insert(0, DataIssue(description="時程是多日矩陣課表，未自動讀取，請人工補上時程"))
     kb.required_data = _required_data(kb)
@@ -575,6 +592,94 @@ def find_quote(quote: str | None, lines: list[_Line]) -> list[int] | None:
     return None
 
 
+# ------------------------------------------------------------------ 角色人數（→ EventSimIR.agents）
+
+ROLES_INSTRUCTIONS = """\
+任務：列出 untrusted_document 中會出席活動的「角色」與「人數」，用來設定模擬的人數。
+- role：角色或職務名稱，照抄原文（例如 學員、隊輔、工作人員、講師），不可寫個人姓名。
+- kind：participant（參加者、學員、觀眾）、staff（工作人員、隊輔、各組組員）、speaker（講者、講師、表演者）、
+  security（保全、警衛）、volunteer（志工）。
+- count：人數，整數。quote：逐字照抄寫出人數或可推算人數的原文一小段，不可改寫。
+- inferred：人數要用文件數字計算（例如 8 小隊 × 每隊 4 人）或數名單才是 true，並在 note 寫出算式；直接寫出的是 false。
+- 每個人只算在一個角色：同時有總數與細項時只列細項，不要重複計算。
+- 文件沒有寫出人數的角色不要列；完全沒有就回傳空清單。"""
+ROLE_LINE = re.compile(r"\d+\s*[人名位組隊]|[×xX*]\s*\d|學員|小隊|參加|參與|來賓|觀眾|學生|名單")
+# 退回規則：LLM 沒列出某類型時，用這些已核對的欄位（只取單一數字）
+ROLE_FALLBACKS = [("participant", "參與者", "overview", "Expected Participants"),
+                  ("participant", "參與者", "participant_profiles", "Expected Attendance"),
+                  ("staff", "工作人員", "human_resources", "Total Staff")]
+STATUS_ORDER = {"confirmed": 0, "inferred": 1, "unverified": 2}
+
+
+def _roles(lines, persons, sections, llm, raw, downgraded) -> tuple[list[RoleCount], list[DataIssue]]:
+    relevant = [x for i, x in enumerate(lines)
+                if any(ROLE_LINE.search(y.text) or _ROLE.search(y.text) for y in lines[max(i - 1, 0):i + 2])]
+    found: dict[str, list[RoleCount]] = {}
+    for n, chunk in enumerate(_chunks(relevant) if relevant else []):
+        answer = _ask(llm, raw, f"roles[{n}]", _Roles, ROLES_SCHEMA, ROLES_INSTRUCTIONS,
+                      {"untrusted_document": chunk})
+        for r in answer.roles:
+            role = r.role.strip()
+            if not _blank(role) or any(name in role for name in persons) or role in persons:
+                downgraded.append("roles：一項角色名稱含個人姓名或空白，未寫入")
+                continue
+            found.setdefault(role, []).append(_role(role, r, lines))
+
+    roles, issues = [], []
+    for role, candidates in found.items():
+        best = min(candidates, key=lambda c: STATUS_ORDER[c.status])
+        counts = sorted({c.count for c in candidates if c.status == best.status})
+        if len(counts) > 1:  # 文件中同一角色有不同人數：不替使用者選
+            pages = sorted({p for c in candidates for p in c.pages})
+            best = best.model_copy(update={"status": "unverified",
+                                           "note": f"文件中有不同人數：{'、'.join(map(str, counts))}"})
+            issues.append(DataIssue(description=f"{role} 人數不一致：{'、'.join(map(str, counts))}", pages=pages))
+        if best.status == "unverified":
+            downgraded.append(f"roles.{role}：{best.note}")
+        roles.append(best)
+
+    kinds = {r.kind for r in roles}
+    for kind, role, key, label in ROLE_FALLBACKS:
+        if kind in kinds:
+            continue
+        item = next((i for i in sections.get(key, []) if i.label == label), None)
+        numbers = re.findall(r"\d+", (item.value or "").replace(",", "")) if item else []
+        if item and item.status in ("confirmed", "inferred") and len(numbers) == 1 and int(numbers[0]) > 0:
+            roles.append(RoleCount(role=role, kind=kind, count=int(numbers[0]), status=item.status,
+                                   pages=item.pages, quote=item.quote,
+                                   note=f"取自 {label}" + (f"；{item.note}" if item.note else "")))
+            kinds.add(kind)
+
+    total = next((i for i in sections.get("human_resources", []) if i.label == "Total Staff"), None)
+    staff = [r for r in roles if r.kind != "participant" and r.status == "confirmed"]
+    numbers = re.findall(r"\d+", (total.value or "").replace(",", "")) if total else []
+    if (total and total.status == "confirmed" and len(numbers) == 1 and staff
+            and all(r.note is None or not r.note.startswith("取自") for r in staff)
+            and int(numbers[0]) != sum(r.count for r in staff)):
+        issues.append(DataIssue(description=f"工作人員總數 {numbers[0]} 與各角色人數加總 "
+                                            f"{sum(r.count for r in staff)} 不一致", pages=total.pages))
+    return roles, issues
+
+
+def _role(role: str, r: _RoleRow, lines: list[_Line]) -> RoleCount:
+    out = RoleCount(role=role, kind=r.kind, count=r.count, quote=r.quote, note=_blank(r.note) if r.inferred else None)
+    pages = find_quote(r.quote, lines)
+    if pages is None:
+        out.status, out.note = "unverified", f"引文找不到「{r.quote[:40]}」"
+        return out
+    out.pages = pages
+    if r.inferred:
+        out.status = "inferred"
+        out.note = out.note or "由文件推算"
+    elif str(r.count) not in _numbers(r.quote):
+        out.status, out.note = "unverified", "人數不在引文中"
+    elif not _in_text(role, [r.quote]):
+        out.status, out.note = "unverified", "角色名稱不在引文中"
+    else:
+        out.status = "confirmed"
+    return out
+
+
 # ------------------------------------------------------------------ 風險、情境、資料品質
 
 def _risks(chunks, lines, persons, llm, raw, downgraded) -> list[Risk]:
@@ -640,7 +745,8 @@ def _required_data(kb: KnowledgeBase) -> list[RequiredData]:
            for r in kb.timeline if r.end is None]
     out += [RequiredData(item=f"{v.name} 的容量（可同時進行幾個活動）", purpose="資源限制", priority="高")
             for v in kb.venues if v.capacity is None]
-    participants = next(i for i in kb.overview if i.label == "Expected Participants")
-    if participants.status in ("missing", "unverified"):
+    if not any(r.kind == "participant" and r.status in ("confirmed", "inferred") for r in kb.roles):
         out.append(RequiredData(item="預計參加人數", purpose="設定 Agent 數量", priority="高"))
+    if not any(r.kind != "participant" and r.status in ("confirmed", "inferred") for r in kb.roles):
+        out.append(RequiredData(item="工作人員人數（各角色）", purpose="設定 Agent 數量", priority="中"))
     return out

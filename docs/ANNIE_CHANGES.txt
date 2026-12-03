@@ -278,7 +278,7 @@ A  tests/test_student_d.py
 - Agent 不影響活動時間；沒有每人容量、人龍、空間、DISPATCH。
 - 知識庫 [待查證] 的值會擋下編譯；待查證的場地若不在場地表，確認後可能再要求補容量。
 - POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權與請求限制。
-- 文件中的角色人數不會自動帶入模型的 agents；一個活動只能對應一個場地。
+- 一個活動只能對應一個場地。（角色人數已會自動帶入 agents，見第十一節）
 - 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
 - 最佳化只調整容量，未使用 OR-Tools。
@@ -341,3 +341,18 @@ A  tests/test_student_d.py
   - 行為改變：補報到預設受理，遲到者不再直接 required_closed 離開（傳 grant_late_required=False 可恢復）；
     demo 的事件時間可能是負數（提早到）。
   - 測試：tests/test_agent_world.py 40 個（含 sandbox 情境移植），全部 365 個通過（Python 3.14，SQLite）。
+
+
+十一、角色人數自動帶入 agents（12-03）
+--------------------------------------
+- app/knowledge/schema.py：新增 RoleCount（role、kind、count，帶來源狀態）與 KnowledgeBase.roles。
+- app/knowledge/generator.py：新增一次 LLM 呼叫列出角色與人數（plan2sim_roles），逐項核對：
+  引文找不到、人數不在引文、角色名稱不在引文 → unverified；用算的 → inferred（note 寫算式）；
+  同一角色不同人數 → unverified 並列入資料品質問題；含個人姓名的不寫入。
+  LLM 沒列出參加者／工作人員時，退回已核對的 Expected Participants、Expected Attendance、Total Staff。
+  Total Staff 與各角色加總不一致時列入資料品質問題。
+- app/knowledge/render.py：第 3 節新增「## Agents」表 | Role | Count | Includes | Source |，
+  Role 是行為類型，同類型的文件角色加總（加總標 [推算]）。現有 TableFactExtractor 就能讀，編譯器未修改。
+- 測試：tests/test_knowledge.py 新增 7 個（核對、衝突、渲染與編譯、接上 Agent 世界、待查證擋下編譯、
+  退回規則、沒有人數時）；全部 373 個通過（Python 3.14，SQLite）。尚未用真實企劃書與 Modal Qwen 實測。
+

@@ -43,6 +43,18 @@ class Venue(Sourced):
     capacity: int | None = None  # 同時可容納的活動數；文件沒寫為 None
 
 
+# 角色類型：對應人口設定（app/agents/population_config.py）的角色 key，決定 Agent 用哪種行為
+AgentKind = Literal["participant", "staff", "speaker", "security", "volunteer"]
+AGENT_KINDS: list[str] = ["participant", "staff", "speaker", "security", "volunteer"]
+
+
+class RoleCount(Sourced):
+    """文件中的一個角色與人數，例如「隊輔 25 人」。渲染時同類型的角色會加總成一列 Agents。"""
+    role: str                 # 原文的角色名稱（職務，不是個人姓名）
+    kind: AgentKind
+    count: int = Field(ge=1)
+
+
 class Scenario(BaseModel):
     title: str
     fields: list[Item] = Field(default_factory=list)
@@ -79,6 +91,7 @@ class KnowledgeBase(BaseModel):
     timeline: list[TimelineRow] = Field(default_factory=list)
     timeline_notes: list[Item] = Field(default_factory=list)  # 例如闖關輪替等子流程
     human_resources: list[Item] = Field(default_factory=list)
+    roles: list[RoleCount] = Field(default_factory=list)  # 會編譯成 EventSimIR.agents
     venues: list[Venue] = Field(default_factory=list)
     equipment: list[Item] = Field(default_factory=list)
     budget: list[Item] = Field(default_factory=list)

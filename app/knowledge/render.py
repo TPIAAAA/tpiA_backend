@@ -1,17 +1,18 @@
 """KnowledgeBase → Activity Knowledge Base markdown（固定結構）。
 
-時程表與場地表的欄位名稱刻意對應 ``TableFactExtractor`` 的表頭辨識，
+時程表、Agents 表與場地表的欄位名稱刻意對應 ``TableFactExtractor`` 的表頭辨識，
 所以產出的 markdown 可以不經 LLM、直接用規則編譯成 EventSimIR：
 
     | Start | End | Activity | Venue | Location Detail | Responsible | Source |
+    | Role | Count | Includes | Source |      → agents（Role 是行為類型，同類型的文件角色加總）
     | Venue | Usage | Capacity | Source |
 """
 from __future__ import annotations
 
 from datetime import date
 
-from app.knowledge.schema import (DEFAULT_SCENARIOS, SCENARIO_LABELS, TEMPLATE_LABELS, Item,
-                                  KnowledgeBase, Sourced)
+from app.knowledge.schema import (AGENT_KINDS, DEFAULT_SCENARIOS, SCENARIO_LABELS, TEMPLATE_LABELS, Item,
+                                  KnowledgeBase, RoleCount, Sourced)
 
 MISSING = "[待補]"
 
@@ -106,6 +107,7 @@ def render_markdown(kb: KnowledgeBase, *, source_name: str, version: str = "1.0"
 
     out += ["", "# 3. Resource Allocation", "", "## Human Resources", "",
             *_items(kb.human_resources, TEMPLATE_LABELS["human_resources"]),
+            "", *_agents(kb.roles),
             "", "## Venues", "", "| Venue | Usage | Capacity | Source |", "|---|---|---|---|"]
     for v in kb.venues:
         cap = str(v.capacity) if v.capacity is not None else MISSING
@@ -155,8 +157,44 @@ def render_markdown(kb: KnowledgeBase, *, source_name: str, version: str = "1.0"
     return "\n".join(out) + "\n"
 
 
+def agent_rows(roles: list[RoleCount]) -> list[tuple[str, int, str, Sourced]]:
+    """同類型的文件角色加總成一列：(類型, 人數, 包含哪些角色, 來源)。
+
+    只有一個角色時沿用它的來源；多個角色的加總是計算出來的，最多算 inferred，
+    任何一個待查證，整列就待查證（編譯時會擋下，請人工核對）。
+    """
+    out = []
+    for kind in AGENT_KINDS:
+        parts = [r for r in roles if r.kind == kind]
+        if not parts:
+            continue
+        total = sum(r.count for r in parts)
+        includes = "、".join(f"{r.role} {r.count}" for r in parts)
+        if len(parts) == 1:
+            src: Sourced = parts[0]
+        else:
+            pages = sorted({p for r in parts for p in r.pages})
+            status = "unverified" if any(r.status == "unverified" for r in parts) else "inferred"
+            src = Sourced(status=status, pages=pages, note=" + ".join(f"{r.role} {r.count}" for r in parts))
+        out.append((kind, total, includes, src))
+    return out
+
+
+def _agents(roles: list[RoleCount]) -> list[str]:
+    out = ["## Agents", "",
+           "> 編譯成模擬的 Agent 人數。Role 是行為類型（participant／staff／speaker／security／volunteer），"
+           "同類型的文件角色會加總；修改人數請直接改這張表。"]
+    rows = agent_rows(roles)
+    if not rows:
+        return out + ["", f"{MISSING} 文件沒有寫出角色人數；需要模擬 Agent 時，請依上述格式補上 "
+                          "`| Role | Count | Includes | Source |` 表格。"]
+    out += ["", "| Role | Count | Includes | Source |", "|---|---|---|---|"]
+    out += [f"| {kind} | {total} | {_cell(includes)} | {tag(src)} |" for kind, total, includes, src in rows]
+    return out
+
+
 def _has_gaps(kb: KnowledgeBase) -> bool:
-    sourced: list[Sourced] = [*kb.overview, *kb.timeline, *kb.venues, *kb.human_resources,
+    sourced: list[Sourced] = [*kb.overview, *kb.timeline, *kb.venues, *kb.human_resources, *kb.roles,
                               *kb.equipment, *kb.constraints]
     return bool(kb.data_issues) or any(s.status in ("missing", "unverified") for s in sourced) \
         or any(r.end is None or r.start is None for r in kb.timeline) \
