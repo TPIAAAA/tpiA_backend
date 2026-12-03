@@ -37,4 +37,6 @@ jobs:
       - run: pytest -q tests
         env:
           DATABASE_URL: mysql+pymysql://plan2sim:ci_password@127.0.0.1:3306/plan2sim_ci?charset=utf8mb4
+          # Migration tests create and drop their own scratch databases with this account.
+          MYSQL_ADMIN_URL: mysql+pymysql://root:ci_root_password@127.0.0.1:3306/?charset=utf8mb4
           CELERY_ALWAYS_EAGER: '1'

@@ -401,6 +401,21 @@ pytest -q
 
 `tests/conftest.py` 在沒有設定 `DATABASE_URL` 時自動改用暫存 SQLite，並設 `CELERY_ALWAYS_EAGER=1`，所以不需要啟動 MySQL 或 Redis。要對 MySQL 跑測試時，自行設定 `DATABASE_URL` 即可（conftest 不會覆蓋）。
 
+對 MySQL 跑完整測試（含 migration 測試的 MySQL 版本），可用一個用完即刪的容器，不影響 compose 的開發資料庫：
+
+```bash
+docker run -d --rm --name plan2sim-mysql-test -p 127.0.0.1:3399:3306 \
+  -e MYSQL_ROOT_PASSWORD=ci_root_password -e MYSQL_DATABASE=plan2sim_ci \
+  -e MYSQL_USER=plan2sim -e MYSQL_PASSWORD=ci_password mysql:8.4
+# 等容器就緒（約 10 秒）後：
+DATABASE_URL='mysql+pymysql://plan2sim:ci_password@127.0.0.1:3399/plan2sim_ci?charset=utf8mb4' \
+MYSQL_ADMIN_URL='mysql+pymysql://root:ci_root_password@127.0.0.1:3399/?charset=utf8mb4' \
+pytest -q
+docker stop plan2sim-mysql-test
+```
+
+`MYSQL_ADMIN_URL` 是可建立資料庫的帳號；migration 測試用它建立並刪除自己的暫存資料庫。沒設定時這幾個測試會跳過。
+
 資料表結構變更必須新增 Alembic migration，流程見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)。
 
 若本機未安裝 Python，可在後端根目錄用 Docker 執行測試（macOS／Linux shell）：

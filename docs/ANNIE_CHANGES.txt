@@ -363,3 +363,15 @@ A  tests/test_student_d.py
 - 沒有設定 DATABASE_URL 時改用暫存 SQLite（測試結束後刪除），並預設 CELERY_ALWAYS_EAGER=1；
   本機直接 `pytest -q` 不需要 MySQL、Redis。已設定 DATABASE_URL 時不覆蓋（CI 的 MySQL job 不受影響）。
 - README 測試指令同步簡化。全部 373 個通過（Python 3.14，SQLite）。
+
+
+十三、MySQL 整合測試補強（12-03）
+---------------------------------
+- tests/test_db_integration.py（新增，在 DATABASE_URL 指向的資料庫上跑）：
+  MySQL 資料表為 utf8mb4；中文＋emoji＋罕用字（𠮷）的 Project 名稱、JSON、error 存取不變（含繞過 ORM 讀取）；
+  Project API；Experiment API → Celery → DONE 並寫入結果；task 失敗寫入 FAILED 與 error；
+  佇列不可用時回 503 且資料庫標 FAILED。
+- tests/test_migrations.py：全新資料庫、舊 create_all 資料庫升級、升降級三個測試改為 SQLite 與 MySQL 各跑一次。
+  MySQL 版本用 MYSQL_ADMIN_URL 建立並刪除暫存資料庫，未設定時跳過，不會動到開發資料庫。
+- CI mysql-integration job 加上 MYSQL_ADMIN_URL（root）。
+- 結果：SQLite 378 通過、4 跳過（MySQL 專用）；本機 MySQL 8.4 容器 382 個全部通過、無跳過。
