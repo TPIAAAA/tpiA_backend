@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "tpiA Backend — main 現況架構",
+    "locale": "zh-TW",
+    "output": ".archify/architecture-current-main-20261119-161054/architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/TPIAAAA/tpiA_backend.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "ed99f98e55c7c473802dbe45bc8edce076cc8572"
+    }
+  },
+  "components": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "API 使用端",
+      "sublabel": "前端 / curl / Swagger UI",
+      "pos": [40, 330],
+      "size": [160, 82],
+      "sources": [
+        { "path": "README.md", "line": 270, "end_line": 296, "label": "服務入口與呼叫範例" }
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "cloud",
+      "label": "digiRunner Gateway",
+      "sublabel": "選用 profile；Proxy Path 手動註冊",
+      "tag": "尚未完成端到端驗收",
+      "pos": [260, 100],
+      "size": [205, 88],
+      "sources": [
+        { "path": "docker-compose.yml", "line": 63, "end_line": 70, "label": "gateway profile" },
+        { "path": "README.md", "line": 226, "end_line": 250, "label": "整合狀態" }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI Service",
+      "sublabel": "/api/v1 routes / CORS / lifespan init_db",
+      "pos": [260, 330],
+      "size": [205, 92],
+      "sources": [
+        { "path": "app/main.py", "line": 9, "end_line": 18, "label": "應用入口" },
+        { "path": "app/api/routes.py", "line": 12, "end_line": 72, "label": "API routes" },
+        { "path": "docker-compose.yml", "line": 34, "end_line": 52, "label": "API container" }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "messagebus",
+      "label": "Redis 7",
+      "sublabel": "Celery broker / result backend",
+      "pos": [540, 100],
+      "size": [185, 82],
+      "sources": [
+        { "path": "docker-compose.yml", "line": 26, "end_line": 33, "label": "Redis service" },
+        { "path": "app/workers/celery_app.py", "line": 1, "end_line": 6, "label": "Celery configuration" }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Celery Worker",
+      "sublabel": "run_experiment / status / result",
+      "pos": [800, 330],
+      "size": [195, 92],
+      "sources": [
+        { "path": "app/workers/tasks.py", "line": 7, "end_line": 24, "label": "Experiment task" },
+        { "path": "docker-compose.yml", "line": 53, "end_line": 62, "label": "Worker container" }
+      ]
+    },
+    {
+      "id": "sharedCore",
+      "type": "backend",
+      "label": "共用應用核心",
+      "sublabel": "WorldEngine / EventSim-IR / SQLAlchemy",
+      "tag": "API 與 Worker 共用",
+      "pos": [530, 500],
+      "size": [220, 96],
+      "sources": [
+        { "path": "app/simulation/engine.py", "line": 16, "end_line": 81, "label": "WorldEngine" },
+        { "path": "app/contracts/schemas.py", "line": 26, "end_line": 61, "label": "EventSim-IR" },
+        { "path": "app/db.py", "line": 9, "end_line": 43, "label": "Persistence layer" }
+      ]
+    },
+    {
+      "id": "mysql",
+      "type": "database",
+      "label": "MySQL 8.4",
+      "sublabel": "projects / experiments / JSON result",
+      "pos": [545, 685],
+      "size": [190, 88],
+      "sources": [
+        { "path": "app/db.py", "line": 20, "end_line": 38, "label": "Project / Experiment" },
+        { "path": "docker-compose.yml", "line": 3, "end_line": 25, "label": "MySQL service" }
+      ]
+    },
+    {
+      "id": "research",
+      "type": "backend",
+      "label": "研究擴充模組",
+      "sublabel": "Document / Compiler / Agents / Risk / Optimization",
+      "tag": "多數仍為 TODO / NotImplementedError",
+      "pos": [260, 900],
+      "size": [265, 96],
+      "sources": [
+        { "path": "README.md", "line": 211, "end_line": 224, "label": "模組進度" },
+        { "path": "app/documents/parser.py", "line": 17, "end_line": 20, "label": "DocumentParser stub" },
+        { "path": "app/risks/analyzer.py", "line": 11, "end_line": 14, "label": "RiskAnalyzer stub" }
+      ]
+    },
+    {
+      "id": "llmAdapter",
+      "type": "backend",
+      "label": "StudentLLMAdapter",
+      "sublabel": "JSON-only OpenAI-compatible client",
+      "tag": "目前主路徑無 caller",
+      "pos": [570, 900],
+      "size": [220, 96],
+      "sources": [
+        { "path": "app/llm/adapter.py", "line": 22, "end_line": 74, "label": "HTTP adapter" },
+        { "path": "docker-compose.yml", "line": 37, "end_line": 45, "label": "LLM environment" }
+      ]
+    },
+    {
+      "id": "modalLlm",
+      "type": "cloud",
+      "label": "Modal GPU LLM",
+      "sublabel": "vLLM + Qwen / OpenAI-compatible API",
+      "tag": "L4 / bearer secret / cold start",
+      "pos": [950, 900],
+      "size": [220, 96],
+      "sources": [
+        { "path": "modal_app/llm_server.py", "line": 19, "end_line": 63, "label": "Modal deployment" },
+        { "path": "docs/MODAL_LLM.md", "line": 77, "end_line": 90, "label": "Backend configuration" },
+        { "path": "docs/MODAL_LLM.md", "line": 165, "end_line": 180, "label": "Runtime limits" }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "目前可執行主路徑（Docker Compose + 共用 Python 核心）",
+      "wraps": ["gateway", "api", "redis", "worker", "sharedCore", "mysql"],
+      "pad": 26
+    },
+    {
+      "kind": "region",
+      "label": "已提交但尚未接入主執行路徑",
+      "wraps": ["research", "llmAdapter", "modalLlm"],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "id": "client-api",
+      "from": "client",
+      "to": "api",
+      "label": "REST /api/v1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "client-gateway",
+      "from": "client",
+      "to": "gateway",
+      "label": "選用 proxy",
+      "variant": "dashed"
+    },
+    {
+      "id": "gateway-api",
+      "from": "gateway",
+      "to": "api",
+      "label": "手動註冊路由",
+      "variant": "dashed"
+    },
+    {
+      "id": "api-redis",
+      "from": "api",
+      "to": "redis",
+      "label": "run_experiment.delay",
+      "variant": "dashed"
+    },
+    {
+      "id": "redis-worker",
+      "from": "redis",
+      "to": "worker",
+      "label": "Celery task",
+      "variant": "dashed"
+    },
+    {
+      "id": "api-core",
+      "from": "api",
+      "to": "sharedCore",
+      "label": "同步 demo / CRUD",
+      "variant": "emphasis"
+    },
+    {
+      "id": "worker-core",
+      "from": "worker",
+      "to": "sharedCore",
+      "label": "validate / run / persist"
+    },
+    {
+      "id": "core-mysql",
+      "from": "sharedCore",
+      "to": "mysql",
+      "label": "SQLAlchemy session"
+    },
+    {
+      "id": "llm-modal",
+      "from": "llmAdapter",
+      "to": "modalLlm",
+      "label": "Bearer /v1/chat/completions",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "目前可執行",
+      "items": [
+        "同步 demo：FastAPI → WorldEngine",
+        "非同步 Experiment：API → Redis → Worker",
+        "Project / Experiment 狀態與結果寫入 MySQL"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "main 新增能力",
+      "items": [
+        "StudentLLMAdapter 呼叫 OpenAI-compatible JSON API",
+        "Modal 部署 vLLM + Qwen，支援 bearer secret 與 GPU 自動縮容",
+        "Compose 已注入 LLM_* 環境變數，但 routes / tasks 尚未呼叫 adapter"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "閱讀邊界",
+      "items": [
+        "digiRunner 為選用且需手動建立 Proxy Path",
+        "研究模組與 LLM 能力不代表已完成產品閉環",
+        "Agent 行為、文件編譯、風險與最佳化尚未進入 WorldEngine"
+      ]
+    }
+  ]
+}
