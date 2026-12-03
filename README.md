@@ -396,8 +396,10 @@ API 回傳 Experiment ID 後，以 `GET /api/v1/experiments/{id}` 輪詢。現�
 
 ```bash
 pip install -r requirements.txt
-DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
+pytest -q
 ```
+
+`tests/conftest.py` 在沒有設定 `DATABASE_URL` 時自動改用暫存 SQLite，並設 `CELERY_ALWAYS_EAGER=1`，所以不需要啟動 MySQL 或 Redis。要對 MySQL 跑測試時，自行設定 `DATABASE_URL` 即可（conftest 不會覆蓋）。
 
 資料表結構變更必須新增 Alembic migration，流程見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)。
 
@@ -754,7 +756,7 @@ scripts/         build_knowledge.py、try_compile.py
 ### 測試
 
 ```bash
-DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
+pytest -q
 ```
 
 LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰。

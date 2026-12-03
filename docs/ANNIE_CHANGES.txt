@@ -356,3 +356,10 @@ A  tests/test_student_d.py
 - 測試：tests/test_knowledge.py 新增 7 個（核對、衝突、渲染與編譯、接上 Agent 世界、待查證擋下編譯、
   退回規則、沒有人數時）；全部 373 個通過（Python 3.14，SQLite）。尚未用真實企劃書與 Modal Qwen 實測。
 
+
+
+十二、tests/conftest.py（12-03）
+-------------------------------
+- 沒有設定 DATABASE_URL 時改用暫存 SQLite（測試結束後刪除），並預設 CELERY_ALWAYS_EAGER=1；
+  本機直接 `pytest -q` 不需要 MySQL、Redis。已設定 DATABASE_URL 時不覆蓋（CI 的 MySQL job 不受影響）。
+- README 測試指令同步簡化。全部 373 個通過（Python 3.14，SQLite）。
