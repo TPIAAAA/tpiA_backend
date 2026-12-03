@@ -251,6 +251,20 @@ ParticipantPolicy.from_model(model, **kwargs)
 
 - `activity_topics`：指定活動的主題，例如 `{"workshop_B": "social"}`。沒指定時依活動 id 推測（含 workshop → workshop；keynote/lecture/talk/session → lecture；social/lunch/break → social）。
 - `required_activities`：必要活動，預設為議程第一個時段（demo 中是 `checkin`）。
+- `group_assignments`：`{活動 id: [小隊]}`，只有列出的小隊會去這個活動，用在營隊分組闖關這類「每隊去指定關卡」的議程。
+  小隊寫編號（同一角色內依分組順序，從 1 起算，對應 `group_id` 最後一段 + 1）或完整的 `group_id`。
+  同時段有指派給自己小隊的活動時直接去那裡（`reason = group_assignment`），排隊久了也不會換到別隊的關卡；
+  沒列出的活動不受限制；同時段的活動都指派給別隊時，這個時段直接跳過。
+  小隊編號要和真實小隊對上，人口的小組人數要和小隊人數一致，例如 `group_size_weights: {4: 1.0}`。
+  API 透過 `population_overrides` 傳入：
+
+  ```json
+  {"population": "camp",
+   "population_overrides": {"group_size_weights": {"4": 1.0},
+     "roles": {"participant": {"behavior_params": {
+       "group_assignments": {"時段一A關 1vs2": [1, 2], "時段一B關 3vs4": [3, 4]}}}}},
+   "seats": {"時段一A關 1vs2": 8, "時段一B關 3vs4": 8}}
+  ```
 - 決策參數：見 [3.4](#34-可調整的決策參數)。
 
 ### 3.1 決策流程（依序檢查）
@@ -421,7 +435,7 @@ AgentRuntime(model, config="conference", seed=0)
 
 | `behavior` | policy | 可用參數 |
 |---|---|---|
-| `participant` | `ParticipantPolicy` | `activity_topics`、`required_activities`，以及 3.4 節的決策參數 |
+| `participant` | `ParticipantPolicy` | `activity_topics`、`required_activities`、`group_assignments`，以及 3.4 節的決策參數 |
 | `staff` | `StaffPolicy` | `shift_end_min`、`overload_wait_min`、`break_after_min`、`stations` |
 | `scheduled` | `ScheduledRolePolicy` | `activities`、`assignment`、`arrive_before_min` |
 | `idle` | `NoOpPolicy` | 無，永遠 WAIT |

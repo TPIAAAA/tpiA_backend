@@ -111,6 +111,37 @@ def _infer_topic(activity_id: str) -> str | None:
     return None
 
 
+def _group_keys(profile: AgentProfile) -> set[int | str]:
+    """profile 所屬小隊的識別：完整 group_id，以及從 1 起算的小隊編號（group_id 最後一段 + 1）。"""
+    gid = profile.attributes.get("group_id")
+    if not gid:
+        return set()
+    keys: set[int | str] = {gid}
+    tail = str(gid).rsplit("_", 1)[-1]
+    if tail.isdigit():
+        keys.add(int(tail) + 1)
+    return keys
+
+
+def _parse_assignments(raw: dict[str, Iterable[int | str]] | None,
+                       known: dict[str, float]) -> dict[str, set[int | str]]:
+    if not raw:
+        return {}
+    unknown = sorted(set(raw) - set(known))
+    if unknown:
+        raise ValueError(f"group_assignments 有未定義的活動：{unknown}")
+    out: dict[str, set[int | str]] = {}
+    for aid, groups in raw.items():
+        if isinstance(groups, (str, int)):
+            groups = [groups]
+        items = set(groups)
+        if not items or any(isinstance(g, bool) or not isinstance(g, (int, str))
+                            or (isinstance(g, int) and g < 1) for g in items):
+            raise ValueError(f"group_assignments[{aid!r}] 要列出至少一個小隊（編號 ≥ 1 或 group_id）")
+        out[aid] = items
+    return out
+
+
 class ParticipantPolicy:
     def __init__(
         self,
@@ -127,6 +158,7 @@ class ParticipantPolicy:
         choice_noise: float = CHOICE_NOISE,
         goal_bonus: float = GOAL_BONUS,
         switch_margin_min: float = SWITCH_MARGIN_MIN,
+        group_assignments: dict[str, Iterable[int | str]] | None = None,
     ):
         """決策參數（全部可由設定檔的 behavior_params 指定）：
 
@@ -135,6 +167,10 @@ class ParticipantPolicy:
         rest_duration_min      休息分鐘數範圍 [最短, 最長]
         impatient_leave_scale  因等候離開的累加速度倍率（≥ 0）；設 0 代表不會因等候而離開
         wait_penalty / choice_noise / goal_bonus / switch_margin_min  選擇與換隊的權重
+        group_assignments      {活動 id: [小隊]}：只有列出的小隊會去這個活動，例如營隊的分組闖關。
+                               小隊寫編號（同一角色內依分組順序，從 1 起算）或完整的 group_id。
+                               同時段有指派給自己小隊的活動時直接去那裡，排隊久了也不會換到別隊的關卡；
+                               沒列出的活動不受限制。
         """
         rest_lo, rest_hi = (float(x) for x in rest_duration_min)
         checks = {
@@ -168,6 +204,7 @@ class ParticipantPolicy:
         if required_activities is None:  # 預設第一個時段（例如報到）為必要
             required_activities = self.slots[0].ids if self.slots else []
         self.required = set(required_activities)
+        self.assigned = _parse_assignments(group_assignments, self.duration)
 
     @classmethod
     def from_model(cls, model: EventSimIR, **kwargs) -> "ParticipantPolicy":
@@ -219,7 +256,7 @@ class ParticipantPolicy:
             return self._go(state, rid, reason, {}, propose)
 
         # 4. 下一個時段
-        slot = self._next_slot(completed, state, now)
+        slot = self._next_slot(completed, state, now, profile)
         if slot is None:
             return propose(ActionType.LEAVE, "agenda_finished", completed=completed)
 
@@ -273,14 +310,19 @@ class ParticipantPolicy:
         return [a for a in slot.activities
                 if a.id == keep or activity_phase(a, state.beliefs, now) != FINISHED]
 
-    def _next_slot(self, completed: list[str], state: AgentState, now: float) -> Slot | None:
+    def _allowed(self, profile: AgentProfile, activity_id: str) -> bool:
+        groups = self.assigned.get(activity_id)
+        return groups is None or bool(groups & _group_keys(profile))
+
+    def _next_slot(self, completed: list[str], state: AgentState, now: float,
+                   profile: AgentProfile) -> Slot | None:
         done = set(completed)
         for slot in self.slots:
             if done & set(slot.ids):
                 continue  # 這個時段已參加過其中一個
-            open_acts = self._open_activities(slot, state, now)
+            open_acts = [a for a in self._open_activities(slot, state, now) if self._allowed(profile, a.id)]
             if not open_acts:
-                continue  # 已結束（錯過）
+                continue  # 已結束（錯過），或都指派給別的小隊
             return Slot(slot.start, slot.end, open_acts)
         return None
 
@@ -298,6 +340,9 @@ class ParticipantPolicy:
     def _choose(self, profile, state, observation, slot: Slot) -> tuple[str, str, dict]:
         if state.active_goal in slot.ids:
             return state.active_goal, "continue_goal", {}
+        mine = [aid for aid in slot.ids if aid in self.assigned]
+        if len(mine) == 1:
+            return mine[0], "group_assignment", {"group_id": profile.attributes.get("group_id")}
         if len(slot.ids) == 1:
             return slot.ids[0], "only_option", {}
         group_target = state.beliefs.get("group_target")

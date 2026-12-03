@@ -15,7 +15,7 @@
 
 內建行為
 --------
-participant  ParticipantPolicy     參數：activity_topics, required_activities
+participant  ParticipantPolicy     參數：activity_topics, required_activities, group_assignments
 staff        StaffPolicy           參數：shift_end_min, overload_wait_min, break_after_min, stations
 scheduled    ScheduledRolePolicy   參數：activities, assignment, arrive_before_min
 idle         NoOpPolicy            無參數，永遠 WAIT
