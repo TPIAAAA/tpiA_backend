@@ -126,7 +126,9 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 
 🟡 已完成第一版（詳見 [`docs/AGENTS.md`](docs/AGENTS.md)）：
 
-- `PopulationGenerator`／`PopulationConfig`：可重現的人口，分布、小組、族群、角色都可設定；內建 `conference`、`family`、`senior`、`campus_open_day`。
+- `PopulationGenerator`／`PopulationConfig`：可重現的人口，分布、小組、族群、角色都可設定；內建 `conference`、`camp`、`accompanying_children`、`mobility_assistance`、`campus_open_day`；需求型族群只調整步速與同行人數，不依身分假設個性（[研究界線](docs/RESEARCH_GUARDRAILS.md) 第 3 條）。
+- 參與者決策參數可用設定調整；提早離開與休息依活動時長換算機率（`leave_rate_per_hour`／`rest_rate_per_hour`）。
+- `sandbox.py`：所有 agent 走完整場活動的最小世界，報告延誤、隊伍、離開原因與異常警告。
 - `ParticipantPolicy`、`StaffPolicy`、`ScheduledRolePolicy`（講者），由 `AgentRuntime` 依角色分派；支援中文角色名。
 - `ActionValidator`：檢查 agent ID、目的地、活動狀態、是否在現場、離場後不可行動、資源。
 - 行動欄位統一為 `payload.target`（ADR-007，提案）。
@@ -333,6 +335,17 @@ uvicorn app.main:app --reload
 celery -A app.workers.celery_app worker --loglevel=info
 ```
 
+### 7.3 Agent 整場模擬（不需要資料庫）
+
+```bash
+pip install -r requirements.txt
+python -m app.agents.sandbox --config conference --seed 1         # demo 活動 + 預設人口，印出摘要
+python -m app.agents.sandbox --config campus_open_day --seed 1    # 混合族群
+python -m app.agents.sandbox --seed 1 --json                      # 完整 JSON 報告
+```
+
+摘要會列出每個活動預定與實際的開始／結束時間、人數、最長隊伍、參與者離開原因、工作人員求助與派遣次數，以及異常警告。以 demo 原設定（200 位參與者、8 名工作人員、seed 1）為例，在未校準的參數假設下，報到會從預定的 20 分鐘拖到 68 分鐘，後面所有活動跟著延後；把工作人員增加到 20 名後，報到在 21 分結束。營隊等全程參加的活動請用 `--config camp`，否則長時間累積下來會有很多人提早離開。座位上限、指定延誤、講者等情境的用法見 [`docs/AGENTS.md`](docs/AGENTS.md) 第 8 節。
+
 ## 8. 非同步 Experiment 範例
 
 先取得 demo model：
@@ -373,6 +386,7 @@ API 回傳 Experiment ID 後，以 `GET /api/v1/experiments/{id}` 輪詢。現�
 - activity dependency、resource capacity 與結果可重現性。
 - EventSim-IR 循環依賴拒絕。
 - Agent contract、人口、參與者／工作人員／排程行為、`AgentRuntime` 與 Agent 世界的不變量。
+- 參與者決策參數設定與 Sandbox 整場模擬（無人卡住、不超過座位、沒報到不進場、所有人最後離開、可重現）。
 - policy 與 `ActionValidator` 的整合。
 - 文件讀取、知識庫生成、編譯與文件 API；LLM 一律用假回應。
 - 情境、Monte Carlo、KPI、風險與最佳化。
@@ -479,7 +493,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 
 - 導入 SimPy adapter 或明確保留 heapq 引擎的 ADR。
 - 建立區域圖、移動、資源取得／釋放、事件重播。
-- Participant／Staff policy、Synthetic Population 與 Action Validator。
+- ✅ Participant／Staff policy、Synthetic Population（Agent 端已完成，見 `docs/AGENTS.md`）；⬜ WorldEngine 接入與 Action Validator 擴充。
 - 局部 Observation、群組與 Communication Engine。
 
 ### Phase 3：完成情境、風險與比較
@@ -503,7 +517,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 ```text
 tpiA_backend/
 ├── app/
-│   ├── agents/           # 人口、policy、AgentRuntime、人物原型
+│   ├── agents/           # 人口、policy、AgentRuntime、人物原型、sandbox
 │   ├── api/              # FastAPI routes（含 documents）
 │   ├── compiler/         # 事實 → EventSimIR、缺值／衝突檢查
 │   ├── contracts/        # EventSim-IR、Agent、Experiment 共用 schema

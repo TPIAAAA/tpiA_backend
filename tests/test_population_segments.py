@@ -23,23 +23,22 @@ def _by_segment(profiles):
 def test_person_share_matches_segment_weights():
     ps = _gen("campus_open_day")
     share = {k: len(v) / len(ps) for k, v in _by_segment(ps).items()}
-    assert share == pytest.approx({"student": 0.6, "family": 0.3, "senior": 0.1}, abs=0.03)
+    assert share == pytest.approx({"student": 0.6, "accompanying_children": 0.3,
+                                   "mobility_assistance": 0.1}, abs=0.03)
 
 
 def test_segments_have_their_own_traits():
     seg = _by_segment(_gen("campus_open_day"))
     speed = {k: mean(p.attributes["walking_speed_mps"] for p in v) for k, v in seg.items()}
     groups = {k: mean(p.attributes["group_size"] for p in v) for k, v in seg.items()}
-    arrival = {k: mean(p.attributes["arrival_offset_min"] for p in v) for k, v in seg.items()}
-    assert speed["senior"] < speed["family"] < speed["student"]
-    assert groups["family"] > groups["student"]
-    assert arrival["senior"] < arrival["student"] - 5
+    assert speed["mobility_assistance"] < speed["accompanying_children"] < speed["student"]
+    assert groups["accompanying_children"] > groups["student"]
 
 
 def test_segment_matches_standalone_preset():
     """混合情境裡的族群參數要和單一族群 preset 一致。"""
-    seg = PopulationConfig.preset("campus_open_day").roles["participant"].attributes_for("family")
-    fam = PopulationConfig.preset("family").roles["participant"].attributes
+    seg = PopulationConfig.preset("campus_open_day").roles["participant"].attributes_for("accompanying_children")
+    fam = PopulationConfig.preset("accompanying_children").roles["participant"].attributes
     assert {k: v.model_dump() for k, v in seg.items()} == {k: v.model_dump() for k, v in fam.items()}
 
 
@@ -52,11 +51,11 @@ def test_groups_are_homogeneous():
 
 def test_segment_provenance_reflects_segment_params():
     seg = _by_segment(_gen("campus_open_day", n=500))
-    senior = seg["senior"][0].attributes["provenance"]
+    senior = seg["mobility_assistance"][0].attributes["provenance"]
     student = seg["student"][0].attributes["provenance"]
-    assert senior["walking_speed_mps"]["params"]["mean"] == 0.95
+    assert senior["walking_speed_mps"]["params"]["mean"] == 0.80
     assert student["walking_speed_mps"]["params"]["mean"] == 1.34
-    assert senior["segment"]["value"] == "senior"
+    assert senior["segment"]["value"] == "mobility_assistance"
     assert senior["segment"]["params"]["assigned_by"] == "group"
 
 

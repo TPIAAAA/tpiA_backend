@@ -24,17 +24,25 @@ def test_presets_are_valid_and_generate(name):
 
 def test_presets_produce_different_populations():
     conf = PopulationGenerator(config="conference").generate(PARTICIPANTS, 7)
-    fam = PopulationGenerator(config="family").generate(PARTICIPANTS, 7)
-    senior = PopulationGenerator(config="senior").generate(PARTICIPANTS, 7)
-    assert mean(_attr(fam, "walking_speed_mps")) < mean(_attr(conf, "walking_speed_mps")) - 0.15
-    assert mean(_attr(senior, "walking_speed_mps")) < mean(_attr(conf, "walking_speed_mps")) - 0.3
-    assert mean(_attr(fam, "group_size")) > mean(_attr(conf, "group_size"))
-    assert mean(_attr(senior, "arrival_offset_min")) < mean(_attr(conf, "arrival_offset_min")) - 5
+    kids = PopulationGenerator(config="accompanying_children").generate(PARTICIPANTS, 7)
+    mobility = PopulationGenerator(config="mobility_assistance").generate(PARTICIPANTS, 7)
+    assert mean(_attr(kids, "walking_speed_mps")) < mean(_attr(conf, "walking_speed_mps")) - 0.15
+    assert mean(_attr(mobility, "walking_speed_mps")) < mean(_attr(conf, "walking_speed_mps")) - 0.4
+    assert mean(_attr(kids, "group_size")) > mean(_attr(conf, "group_size"))
+
+
+@pytest.mark.parametrize("name", ["accompanying_children", "mobility_assistance"])
+def test_need_based_presets_do_not_change_personality_traits(name):
+    """研究界線第 3 條：只依需求調整可及性（步速、同行），不依身分改變耐心、發問、守時、參與意願。"""
+    base = PopulationConfig.preset("conference").roles["participant"].attributes
+    need = PopulationConfig.preset(name).roles["participant"].attributes
+    for trait in ("patience_min", "info_seeking", "arrival_offset_min", "participation_willingness"):
+        assert need[trait] == base[trait]
 
 
 def test_same_config_and_seed_reproducible():
-    a = PopulationGenerator(config="family").generate(PARTICIPANTS[:1], 3)
-    b = PopulationGenerator(config=PopulationConfig.preset("family")).generate(PARTICIPANTS[:1], 3)
+    a = PopulationGenerator(config="accompanying_children").generate(PARTICIPANTS[:1], 3)
+    b = PopulationGenerator(config=PopulationConfig.preset("accompanying_children")).generate(PARTICIPANTS[:1], 3)
     assert [p.model_dump() for p in a] == [p.model_dump() for p in b]
 
 
@@ -63,9 +71,9 @@ def test_weight_tables_are_replaced_not_merged():
 
 def test_json_file_roundtrip(tmp_path):
     path = tmp_path / "event.json"
-    PopulationConfig.preset("senior").to_file(path)
+    PopulationConfig.preset("mobility_assistance").to_file(path)
     from_file = PopulationGenerator(config=str(path)).generate(PARTICIPANTS[:1], 5)
-    from_preset = PopulationGenerator(config="senior").generate(PARTICIPANTS[:1], 5)
+    from_preset = PopulationGenerator(config="mobility_assistance").generate(PARTICIPANTS[:1], 5)
     assert [p.model_dump() for p in from_file] == [p.model_dump() for p in from_preset]
 
 

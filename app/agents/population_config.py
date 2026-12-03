@@ -3,7 +3,7 @@
 同一套 PopulationGenerator 可以用在不同主題的活動：每個情境選一份設定
 （內建 preset、JSON 檔，或在 preset 上覆蓋部分值），不需要改程式。
 
-    PopulationConfig.preset("family")
+    PopulationConfig.preset("campus_open_day")
     PopulationConfig.from_file("configs/my_event.json")
     PopulationConfig.preset("conference").with_overrides(
         {"roles": {"participant": {"attributes": {"walking_speed_mps": {"mean": 1.2}}}}})
@@ -108,7 +108,7 @@ def _check_size_weights(weights: dict[int, float], where: str) -> None:
 
 
 class SegmentSpec(BaseModel):
-    """角色裡的一個族群，例如參與者中的「學生」「家長」「長者」。"""
+    """角色裡的一個族群，例如參與者中的「學生」「帶小孩同行」「需要行動協助」。"""
     weight: float = Field(gt=0)        # 此族群佔該角色「人數」的比例（會自動正規化）
     description: str = ""
     # 對角色基本特徵的覆蓋（只寫要改的參數）；也可以新增特徵，或設 None 刪除
@@ -403,30 +403,30 @@ def _derive(base: dict, overrides: dict) -> dict:
     return _deep_merge(copy.deepcopy(base), overrides)
 
 
-_FAMILY = _derive(_CONFERENCE, {
-    "name": "family",
-    "description": "親子活動：家庭結伴為主（3~4 人最多），帶小孩步行較慢、較沒耐心。",
+# 依「需求」而非年齡、性別、障礙等身分建模（docs/RESEARCH_GUARDRAILS.md 第 3 條）：
+# 只調整可及性與情境需求（步速、同行人數、是否一起行動），不依身分假設耐心、發問、守時等個性。
+# 任何年齡的人都可能有這些需求。
+
+_ACCOMPANYING_CHILDREN = _derive(_CONFERENCE, {
+    "name": "accompanying_children",
+    "description": "帶小孩同行：配合小孩或推嬰兒車，步行較慢；多為 3~4 人一起行動。",
     "group_size_weights": {1: 0.05, 2: 0.20, 3: 0.35, 4: 0.30, 5: 0.10},
-    "group_member_corr": {"walking_speed_mps": 0.8, "participation_willingness": 0.5,
+    # 同行者一起移動、一起抵達，所以步速與抵達時間的組內相關更高
+    "group_member_corr": {"walking_speed_mps": 0.8, "participation_willingness": 0.4,
                           "arrival_offset_min": 0.95},
     "roles": {"participant": {"attributes": {
-        "walking_speed_mps": {"mean": 1.10, "sd": 0.25, "clip": [0.4, 1.8]},
-        "participation_willingness": {"shift": 0.2},
-        "arrival_offset_min": {"sd": 12.0},
-        "patience_min": {"median": 7.0, "clip": [1.0, 45.0]},
-        "info_seeking": {"a": 3.0, "b": 4.0},
+        "walking_speed_mps": {"mean": 1.10, "sd": 0.25, "clip": [0.4, 1.8],
+                              "note": "配合小孩或推嬰兒車的步速（示意值）"},
     }}},
 })
 
-_SENIOR = _derive(_CONFERENCE, {
-    "name": "senior",
-    "description": "長者活動：步行較慢、習慣提早到、較常詢問工作人員。",
-    "group_size_weights": {1: 0.35, 2: 0.40, 3: 0.15, 4: 0.07, 5: 0.03},
+_MOBILITY_ASSISTANCE = _derive(_CONFERENCE, {
+    "name": "mobility_assistance",
+    "description": "需要行動協助：使用助行器、輪椅或行動較不便，步行較慢；常有一位同行者協助。",
+    "group_size_weights": {1: 0.30, 2: 0.55, 3: 0.15},
     "roles": {"participant": {"attributes": {
-        "walking_speed_mps": {"mean": 0.95, "sd": 0.20, "clip": [0.4, 1.6]},
-        "arrival_offset_min": {"mean": -15.0},
-        "patience_min": {"median": 12.0},
-        "info_seeking": {"a": 3.0, "b": 3.0},
+        "walking_speed_mps": {"mean": 0.80, "sd": 0.20, "clip": [0.3, 1.4],
+                              "note": "需要行動協助時的步速（示意值）"},
     }}},
 })
 
@@ -445,16 +445,34 @@ def _segment_from(preset: dict, weight: float, description: str) -> dict[str, An
 
 _CAMPUS_OPEN_DAY = _derive(_CONFERENCE, {
     "name": "campus_open_day",
-    "description": "校園開放日：學生、親子家庭、長者混合（依人數 60% / 30% / 10%）。",
+    "description": "校園開放日：學生、帶小孩同行、需要行動協助的參與者混合（依人數 60% / 30% / 10%）。",
     "roles": {"participant": {"segments": {
         "student": {"weight": 0.6, "description": "學生，多單獨或與同學同行",
                     "group_size_weights": {1: 0.30, 2: 0.35, 3: 0.20, 4: 0.10, 5: 0.05}},
-        "family": _segment_from(_FAMILY, 0.3, "親子家庭"),
-        "senior": _segment_from(_SENIOR, 0.1, "長者"),
+        "accompanying_children": _segment_from(_ACCOMPANYING_CHILDREN, 0.3, "帶小孩同行"),
+        "mobility_assistance": _segment_from(_MOBILITY_ASSISTANCE, 0.1, "需要行動協助"),
+    }}},
+})
+
+_CAMP = _derive(_CONFERENCE, {
+    "name": "camp",
+    "description": "營隊：學員幾乎全程參加，極少提早離開，不會因等候而離開，休息由議程安排。",
+    "role_aliases": {**{a: "participant" for a in (
+                        "camper", "campers", "隊員", "小隊員", "學員", "營員", "營隊學員")},
+                     **{a: "staff" for a in ("counselor", "counselors", "隊輔", "小隊輔", "輔導員")}},
+    "roles": {"participant": {"behavior_params": {
+        # 依使用者提供的條件「每場提早離開 ≤ 5%」選定：32 人、約 8 小時的營隊，
+        # 單場超過 5%（2 人以上）的機率約 0.4%。只有上限，不足以估計確切值，不算已校準。
+        "leave_rate_per_hour": 0.001,
+        "rest_rate_per_hour": 0.0,       # 休息排在議程裡，不會自行脫隊休息
+        "impatient_leave_scale": 0.0,    # 等候久也不會離營
     }}},
 })
 
 PRESETS: dict[str, dict[str, Any]] = {
-    "conference": _CONFERENCE, "family": _FAMILY, "senior": _SENIOR,
+    "conference": _CONFERENCE,
+    "camp": _CAMP,
+    "accompanying_children": _ACCOMPANYING_CHILDREN,
+    "mobility_assistance": _MOBILITY_ASSISTANCE,
     "campus_open_day": _CAMPUS_OPEN_DAY,
 }
