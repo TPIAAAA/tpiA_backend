@@ -1,0 +1,7262 @@
+{
+  "note": "虛擬人物；人數來自企劃書，數值特徵為未校準的假設分布，label／goals 由 LLM 產生。",
+  "seed": 42,
+  "archetypes_model": "Qwen/Qwen2.5-7B-Instruct",
+  "event": "國中單日科學營，主題是密室脫逃與越獄風雲。學員 32 人分 8 小隊、每隊 4 人，由隊輔帶領；工作人員 32 人（隊輔 25、其他 7）。流程：報到、始業式、團康遊戲、劇情導入、時段一闖關、休息、時段二闖關、獄友幫幫忙、午餐、時段三闖關、時段四闖關、大課程、QA問答、頒獎、歸賦",
+  "runs": {
+    "without_archetypes/engine": {
+      "makespan_min": 510.0,
+      "joined": {
+        "報到": 32,
+        "始業式": 32,
+        "團康遊戲": 32,
+        "劇情導入": 32,
+        "時段一A關 1vs2": 8,
+        "時段一B關 3vs4": 8,
+        "時段一C關 5vs6": 8,
+        "時段一D關 7vs8": 8,
+        "1010_休息": 32,
+        "時段二A關 3vs4": 8,
+        "時段二B關 1vs2": 8,
+        "時段二C關 7vs8": 8,
+        "時段二D關 5vs6": 8,
+        "1100_休息": 32,
+        "獄友幫幫忙": 32,
+        "午餐": 32,
+        "時段三A關 5vs6": 8,
+        "時段三B關 3vs4": 8,
+        "時段三C關 1vs2": 8,
+        "時段三D關 7vs8": 8,
+        "1340_休息": 32,
+        "時段四A關 7vs8": 8,
+        "時段四B關 5vs6": 8,
+        "時段四C關 3vs4": 8,
+        "時段四D關 1vs2": 8,
+        "1430_休息": 32,
+        "大課程": 32,
+        "1540_休息": 32,
+        "QA問答": 31,
+        "頒獎": 31,
+        "歸賦": 31
+      },
+      "leave_reasons": {
+        "agenda_finished": 31,
+        "low_willingness": 1,
+        "shift_over": 32
+      },
+      "warnings": [],
+      "max_overflow": {},
+      "checkin_wait_min": 11.5,
+      "events": 3510
+    },
+    "without_archetypes/agents": {
+      "makespan_min": 510.0,
+      "joined": {
+        "報到": 32,
+        "始業式": 32,
+        "團康遊戲": 32,
+        "劇情導入": 32,
+        "時段一A關 1vs2": 8,
+        "時段一B關 3vs4": 8,
+        "時段一C關 5vs6": 8,
+        "時段一D關 7vs8": 8,
+        "1010_休息": 32,
+        "時段二A關 3vs4": 8,
+        "時段二B關 1vs2": 8,
+        "時段二C關 7vs8": 8,
+        "時段二D關 5vs6": 8,
+        "1100_休息": 32,
+        "獄友幫幫忙": 32,
+        "午餐": 32,
+        "時段三A關 5vs6": 8,
+        "時段三B關 3vs4": 8,
+        "時段三C關 1vs2": 8,
+        "時段三D關 7vs8": 8,
+        "1340_休息": 32,
+        "時段四A關 7vs8": 8,
+        "時段四B關 5vs6": 8,
+        "時段四C關 3vs4": 8,
+        "時段四D關 1vs2": 8,
+        "1430_休息": 32,
+        "大課程": 32,
+        "1540_休息": 32,
+        "QA問答": 31,
+        "頒獎": 31,
+        "歸賦": 31
+      },
+      "leave_reasons": {
+        "agenda_finished": 31,
+        "low_willingness": 1,
+        "shift_over": 32
+      },
+      "warnings": [],
+      "max_overflow": {},
+      "checkin_wait_min": 11.5,
+      "events": 3510
+    },
+    "with_archetypes/engine": {
+      "makespan_min": 510.0,
+      "joined": {
+        "報到": 32,
+        "始業式": 32,
+        "團康遊戲": 32,
+        "劇情導入": 32,
+        "時段一A關 1vs2": 8,
+        "時段一B關 3vs4": 8,
+        "時段一C關 5vs6": 8,
+        "時段一D關 7vs8": 8,
+        "1010_休息": 32,
+        "時段二A關 3vs4": 8,
+        "時段二B關 1vs2": 8,
+        "時段二C關 7vs8": 8,
+        "時段二D關 5vs6": 8,
+        "1100_休息": 32,
+        "獄友幫幫忙": 32,
+        "午餐": 32,
+        "時段三A關 5vs6": 8,
+        "時段三B關 3vs4": 8,
+        "時段三C關 1vs2": 8,
+        "時段三D關 7vs8": 8,
+        "1340_休息": 32,
+        "時段四A關 7vs8": 8,
+        "時段四B關 5vs6": 8,
+        "時段四C關 3vs4": 8,
+        "時段四D關 1vs2": 8,
+        "1430_休息": 32,
+        "大課程": 32,
+        "1540_休息": 32,
+        "QA問答": 31,
+        "頒獎": 31,
+        "歸賦": 31
+      },
+      "leave_reasons": {
+        "agenda_finished": 31,
+        "low_willingness": 1,
+        "shift_over": 32
+      },
+      "warnings": [],
+      "max_overflow": {},
+      "checkin_wait_min": 11.5,
+      "events": 3510
+    },
+    "with_archetypes/agents": {
+      "makespan_min": 510.0,
+      "joined": {
+        "報到": 32,
+        "始業式": 32,
+        "團康遊戲": 32,
+        "劇情導入": 32,
+        "時段一A關 1vs2": 8,
+        "時段一B關 3vs4": 8,
+        "時段一C關 5vs6": 8,
+        "時段一D關 7vs8": 8,
+        "1010_休息": 32,
+        "時段二A關 3vs4": 8,
+        "時段二B關 1vs2": 8,
+        "時段二C關 7vs8": 8,
+        "時段二D關 5vs6": 8,
+        "1100_休息": 32,
+        "獄友幫幫忙": 32,
+        "午餐": 32,
+        "時段三A關 5vs6": 8,
+        "時段三B關 3vs4": 8,
+        "時段三C關 1vs2": 8,
+        "時段三D關 7vs8": 8,
+        "1340_休息": 32,
+        "時段四A關 7vs8": 8,
+        "時段四B關 5vs6": 8,
+        "時段四C關 3vs4": 8,
+        "時段四D關 1vs2": 8,
+        "1430_休息": 32,
+        "大課程": 32,
+        "1540_休息": 32,
+        "QA問答": 31,
+        "頒獎": 31,
+        "歸賦": 31
+      },
+      "leave_reasons": {
+        "agenda_finished": 31,
+        "low_willingness": 1,
+        "shift_over": 32
+      },
+      "warnings": [],
+      "max_overflow": {},
+      "checkin_wait_min": 11.5,
+      "events": 3510
+    }
+  },
+  "profiles": [
+    {
+      "agent_id": "participant_0001",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.553,
+        "participation_willingness": 0.337,
+        "arrival_offset_min": -13.14,
+        "patience_min": 6.3,
+        "info_seeking": 0.212,
+        "topic_preferences": {
+          "lecture": 0.544,
+          "workshop": 0.39,
+          "social": 0.066
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0002",
+      "role": "participant",
+      "goals": [
+        "根據場景細節推測出可能的解謎方向",
+        "分析同伴行為，找出關鍵人物或線索"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.144,
+        "participation_willingness": 0.367,
+        "arrival_offset_min": -12.07,
+        "patience_min": 9.25,
+        "info_seeking": 0.406,
+        "topic_preferences": {
+          "lecture": 0.175,
+          "workshop": 0.125,
+          "social": 0.7
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "心理分析師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0003",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.492,
+        "participation_willingness": 0.116,
+        "arrival_offset_min": -12.03,
+        "patience_min": 4.71,
+        "info_seeking": 0.473,
+        "topic_preferences": {
+          "lecture": 0.391,
+          "workshop": 0.281,
+          "social": 0.327
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0004",
+      "role": "participant",
+      "goals": [
+        "制定合理的解謎步驟和時間安排",
+        "根據情況調整策略，確保順利完成任務"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.328,
+        "participation_willingness": 0.473,
+        "arrival_offset_min": -8.38,
+        "patience_min": 13.59,
+        "info_seeking": 0.217,
+        "topic_preferences": {
+          "lecture": 0.67,
+          "workshop": 0.154,
+          "social": 0.176
+        },
+        "group_id": "participant_g0_0000",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "策略規劃者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0005",
+      "role": "participant",
+      "goals": [
+        "確保小隊成員之間有效溝通，共同完成各項任務",
+        "激發小隊成員的潛力，提升團隊默契"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.348,
+        "participation_willingness": 0.884,
+        "arrival_offset_min": -12.64,
+        "patience_min": 19.31,
+        "info_seeking": 0.494,
+        "topic_preferences": {
+          "lecture": 0.109,
+          "workshop": 0.532,
+          "social": 0.359
+        },
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "團隊合作推手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0006",
+      "role": "participant",
+      "goals": [
+        "根據劇情設定扮演特定角色，提供第一手資訊",
+        "通過角色扮演增加解謎趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.587,
+        "participation_willingness": 0.956,
+        "arrival_offset_min": -14.84,
+        "patience_min": 5.13,
+        "info_seeking": 0.164,
+        "topic_preferences": {
+          "lecture": 0.326,
+          "workshop": 0.532,
+          "social": 0.142
+        },
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "角色扮演者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0007",
+      "role": "participant",
+      "goals": [
+        "整理收集到的所有線索，建立有效的資訊系統",
+        "快速找到關鍵資訊，支援決策制定"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.584,
+        "participation_willingness": 0.886,
+        "arrival_offset_min": -10.8,
+        "patience_min": 5.74,
+        "info_seeking": 0.384,
+        "topic_preferences": {
+          "lecture": 0.211,
+          "workshop": 0.515,
+          "social": 0.274
+        },
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "資訊管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0008",
+      "role": "participant",
+      "goals": [
+        "根據劇情設定扮演特定角色，提供第一手資訊",
+        "通過角色扮演增加解謎趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.53,
+        "participation_willingness": 0.944,
+        "arrival_offset_min": -15.44,
+        "patience_min": 8.32,
+        "info_seeking": 0.421,
+        "topic_preferences": {
+          "lecture": 0.596,
+          "workshop": 0.195,
+          "social": 0.208
+        },
+        "group_id": "participant_g0_0001",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "角色扮演者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0009",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 0.989,
+        "participation_willingness": 0.666,
+        "arrival_offset_min": -19.28,
+        "patience_min": 6.31,
+        "info_seeking": 0.201,
+        "topic_preferences": {
+          "lecture": 0.337,
+          "workshop": 0.037,
+          "social": 0.626
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0010",
+      "role": "participant",
+      "goals": [
+        "整理收集到的所有線索，建立有效的資訊系統",
+        "快速找到關鍵資訊，支援決策制定"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.05,
+        "participation_willingness": 0.912,
+        "arrival_offset_min": -20.71,
+        "patience_min": 18.01,
+        "info_seeking": 0.393,
+        "topic_preferences": {
+          "lecture": 0.161,
+          "workshop": 0.233,
+          "social": 0.606
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "資訊管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0011",
+      "role": "participant",
+      "goals": [
+        "根據場景和線索構建出完整的故事情節",
+        "預測故事發展，提前做好準備"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.05,
+        "participation_willingness": 0.956,
+        "arrival_offset_min": -23.44,
+        "patience_min": 13.26,
+        "info_seeking": 0.329,
+        "topic_preferences": {
+          "lecture": 0.203,
+          "workshop": 0.334,
+          "social": 0.463
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "故事構建者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0012",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.147,
+        "participation_willingness": 0.748,
+        "arrival_offset_min": -21.99,
+        "patience_min": 16.24,
+        "info_seeking": 0.298,
+        "topic_preferences": {
+          "lecture": 0.224,
+          "workshop": 0.5,
+          "social": 0.276
+        },
+        "group_id": "participant_g0_0002",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0013",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.32,
+        "participation_willingness": 0.937,
+        "arrival_offset_min": -19.65,
+        "patience_min": 16.98,
+        "info_seeking": 0.233,
+        "topic_preferences": {
+          "lecture": 0.161,
+          "workshop": 0.672,
+          "social": 0.167
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0014",
+      "role": "participant",
+      "goals": [
+        "根據場景和線索構建出完整的故事情節",
+        "預測故事發展，提前做好準備"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.556,
+        "participation_willingness": 0.833,
+        "arrival_offset_min": -19.16,
+        "patience_min": 6.21,
+        "info_seeking": 0.108,
+        "topic_preferences": {
+          "lecture": 0.486,
+          "workshop": 0.407,
+          "social": 0.106
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "故事構建者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0015",
+      "role": "participant",
+      "goals": [
+        "在密室脫逃遊戲中找出所有線索，幫助小隊成功脫逃",
+        "了解密室設計背後的科學原理"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.613,
+        "participation_willingness": 0.948,
+        "arrival_offset_min": -22.4,
+        "patience_min": 11.18,
+        "info_seeking": 0.023,
+        "topic_preferences": {
+          "lecture": 0.286,
+          "workshop": 0.383,
+          "social": 0.331
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "密室解謎高手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0016",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.31,
+        "participation_willingness": 0.853,
+        "arrival_offset_min": -24.49,
+        "patience_min": 8.37,
+        "info_seeking": 0.49,
+        "topic_preferences": {
+          "lecture": 0.328,
+          "workshop": 0.158,
+          "social": 0.514
+        },
+        "group_id": "participant_g0_0003",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0017",
+      "role": "participant",
+      "goals": [
+        "根據場景細節推測出可能的解謎方向",
+        "分析同伴行為，找出關鍵人物或線索"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.206,
+        "participation_willingness": 0.292,
+        "arrival_offset_min": -5.78,
+        "patience_min": 9.83,
+        "info_seeking": 0.34,
+        "topic_preferences": {
+          "lecture": 0.027,
+          "workshop": 0.148,
+          "social": 0.825
+        },
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "心理分析師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0018",
+      "role": "participant",
+      "goals": [
+        "正確操作化學實驗器材，進行現場實驗以獲取線索",
+        "理解實驗結果對解謎的重要性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.714,
+        "participation_willingness": 0.656,
+        "arrival_offset_min": -7.76,
+        "patience_min": 6.11,
+        "info_seeking": 0.207,
+        "topic_preferences": {
+          "lecture": 0.526,
+          "workshop": 0.401,
+          "social": 0.073
+        },
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "實驗操作能手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0019",
+      "role": "participant",
+      "goals": [
+        "在密室脫逃遊戲中找出所有線索，幫助小隊成功脫逃",
+        "了解密室設計背後的科學原理"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.358,
+        "participation_willingness": 0.531,
+        "arrival_offset_min": 1.46,
+        "patience_min": 12.98,
+        "info_seeking": 0.474,
+        "topic_preferences": {
+          "lecture": 0.091,
+          "workshop": 0.678,
+          "social": 0.231
+        },
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "密室解謎高手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0020",
+      "role": "participant",
+      "goals": [
+        "根據劇情設定扮演特定角色，提供第一手資訊",
+        "通過角色扮演增加解謎趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.294,
+        "participation_willingness": 0.099,
+        "arrival_offset_min": -6.0,
+        "patience_min": 15.31,
+        "info_seeking": 0.157,
+        "topic_preferences": {
+          "lecture": 0.274,
+          "workshop": 0.658,
+          "social": 0.069
+        },
+        "group_id": "participant_g0_0004",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "角色扮演者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0021",
+      "role": "participant",
+      "goals": [
+        "根據場景和線索構建出完整的故事情節",
+        "預測故事發展，提前做好準備"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.32,
+        "participation_willingness": 0.215,
+        "arrival_offset_min": -19.65,
+        "patience_min": 13.6,
+        "info_seeking": 0.134,
+        "topic_preferences": {
+          "lecture": 0.615,
+          "workshop": 0.123,
+          "social": 0.263
+        },
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "故事構建者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0022",
+      "role": "participant",
+      "goals": [
+        "正確操作化學實驗器材，進行現場實驗以獲取線索",
+        "理解實驗結果對解謎的重要性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.319,
+        "participation_willingness": 0.145,
+        "arrival_offset_min": -20.38,
+        "patience_min": 13.81,
+        "info_seeking": 0.446,
+        "topic_preferences": {
+          "lecture": 0.491,
+          "workshop": 0.133,
+          "social": 0.376
+        },
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "實驗操作能手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0023",
+      "role": "participant",
+      "goals": [
+        "確保小隊成員之間有效溝通，共同完成各項任務",
+        "激發小隊成員的潛力，提升團隊默契"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.297,
+        "participation_willingness": 0.189,
+        "arrival_offset_min": -17.46,
+        "patience_min": 5.28,
+        "info_seeking": 0.188,
+        "topic_preferences": {
+          "lecture": 0.132,
+          "workshop": 0.8,
+          "social": 0.068
+        },
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "團隊合作推手",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0024",
+      "role": "participant",
+      "goals": [
+        "根據劇情設定扮演特定角色，提供第一手資訊",
+        "通過角色扮演增加解謎趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.407,
+        "participation_willingness": 0.265,
+        "arrival_offset_min": -14.24,
+        "patience_min": 25.58,
+        "info_seeking": 0.093,
+        "topic_preferences": {
+          "lecture": 0.422,
+          "workshop": 0.053,
+          "social": 0.525
+        },
+        "group_id": "participant_g0_0005",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "角色扮演者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0025",
+      "role": "participant",
+      "goals": [
+        "根據場景細節推測出可能的解謎方向",
+        "分析同伴行為，找出關鍵人物或線索"
+      ],
+      "attributes": {
+        "walking_speed_mps": 0.892,
+        "participation_willingness": 0.708,
+        "arrival_offset_min": -8.82,
+        "patience_min": 13.1,
+        "info_seeking": 0.071,
+        "topic_preferences": {
+          "lecture": 0.234,
+          "workshop": 0.234,
+          "social": 0.531
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "心理分析師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0026",
+      "role": "participant",
+      "goals": [
+        "利用科技設備（如掃描儀、顯微鏡）來解開難題",
+        "提出新的解謎策略，提高小隊效率"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.121,
+        "participation_willingness": 0.186,
+        "arrival_offset_min": -5.66,
+        "patience_min": 8.47,
+        "info_seeking": 0.244,
+        "topic_preferences": {
+          "lecture": 0.554,
+          "workshop": 0.147,
+          "social": 0.299
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "科技創新者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0027",
+      "role": "participant",
+      "goals": [
+        "根據場景細節推測出可能的解謎方向",
+        "分析同伴行為，找出關鍵人物或線索"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.178,
+        "participation_willingness": 0.742,
+        "arrival_offset_min": -4.73,
+        "patience_min": 13.5,
+        "info_seeking": 0.083,
+        "topic_preferences": {
+          "lecture": 0.283,
+          "workshop": 0.571,
+          "social": 0.146
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "心理分析師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0028",
+      "role": "participant",
+      "goals": [
+        "制定合理的解謎步驟和時間安排",
+        "根據情況調整策略，確保順利完成任務"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.093,
+        "participation_willingness": 0.844,
+        "arrival_offset_min": -2.31,
+        "patience_min": 8.25,
+        "info_seeking": 0.373,
+        "topic_preferences": {
+          "lecture": 0.154,
+          "workshop": 0.397,
+          "social": 0.45
+        },
+        "group_id": "participant_g0_0006",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "策略規劃者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0029",
+      "role": "participant",
+      "goals": [
+        "運用物理知識解開與物理相關的謎題",
+        "解釋物理現象，支持其他成員的理解"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.355,
+        "participation_willingness": 0.813,
+        "arrival_offset_min": -6.87,
+        "patience_min": 9.36,
+        "info_seeking": 0.297,
+        "topic_preferences": {
+          "lecture": 0.214,
+          "workshop": 0.394,
+          "social": 0.392
+        },
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
+        "group_role": "leader",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "物理學家",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0030",
+      "role": "participant",
+      "goals": [
+        "整理收集到的所有線索，建立有效的資訊系統",
+        "快速找到關鍵資訊，支援決策制定"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.13,
+        "participation_willingness": 0.969,
+        "arrival_offset_min": -11.95,
+        "patience_min": 12.29,
+        "info_seeking": 0.442,
+        "topic_preferences": {
+          "lecture": 0.102,
+          "workshop": 0.337,
+          "social": 0.561
+        },
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "資訊管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0031",
+      "role": "participant",
+      "goals": [
+        "根據劇情設定扮演特定角色，提供第一手資訊",
+        "通過角色扮演增加解謎趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.343,
+        "participation_willingness": 0.935,
+        "arrival_offset_min": -13.44,
+        "patience_min": 9.24,
+        "info_seeking": 0.362,
+        "topic_preferences": {
+          "lecture": 0.261,
+          "workshop": 0.345,
+          "social": 0.395
+        },
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "角色扮演者",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "participant_0032",
+      "role": "participant",
+      "goals": [
+        "整理收集到的所有線索，建立有效的資訊系統",
+        "快速找到關鍵資訊，支援決策制定"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.218,
+        "participation_willingness": 0.713,
+        "arrival_offset_min": -9.8,
+        "patience_min": 10.1,
+        "info_seeking": 0.113,
+        "topic_preferences": {
+          "lecture": 0.202,
+          "workshop": 0.063,
+          "social": 0.735
+        },
+        "group_id": "participant_g0_0007",
+        "group_size": 4,
+        "group_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 0,
+          "template_role": "participant",
+          "role_kind": "participant",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.34,
+              "sd": 0.2
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ],
+            "group_member_corr": 0.6
+          },
+          "participation_willingness": {
+            "distribution": "probit",
+            "params": {
+              "shift": 0.45
+            },
+            "calibrated": false,
+            "clip": [
+              0.05,
+              0.98
+            ],
+            "group_member_corr": 0.4
+          },
+          "arrival_offset_min": {
+            "distribution": "normal",
+            "params": {
+              "mean": -5.0,
+              "sd": 10.0
+            },
+            "calibrated": false,
+            "clip": [
+              -30.0,
+              30.0
+            ],
+            "group_member_corr": 0.9,
+            "note": "相對第一個活動開始時間；負值代表提早"
+          },
+          "patience_min": {
+            "distribution": "lognormal",
+            "params": {
+              "median": 10.0,
+              "sigma": 0.5
+            },
+            "calibrated": false,
+            "clip": [
+              1.0,
+              60.0
+            ],
+            "note": "可容忍的最長等候時間"
+          },
+          "info_seeking": {
+            "distribution": "beta",
+            "params": {
+              "a": 2.0,
+              "b": 5.0
+            },
+            "calibrated": false,
+            "note": "遇到問題時詢問的傾向"
+          },
+          "topic_preferences": {
+            "distribution": "dirichlet",
+            "params": {
+              "alpha": 2.0,
+              "topics": [
+                "lecture",
+                "workshop",
+                "social"
+              ]
+            },
+            "calibrated": false
+          },
+          "group_id": {
+            "distribution": "categorical_group_sizes",
+            "params": {
+              "weights": {
+                "4": 1.0
+              }
+            },
+            "calibrated": false
+          }
+        },
+        "archetype": {
+          "label": "資訊管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0001",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.522,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.27,
+        "responsiveness": 0.645,
+        "team_id": "staff_t1_00",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0002",
+      "role": "staff",
+      "goals": [
+        "根據密室脫逃與越獄風雲主題設計場景",
+        "調整場景氛圍，提升參與感",
+        "設計互動元素，增加遊戲趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.441,
+        "experience_level": "senior",
+        "service_time_mean_min": 2.02,
+        "responsiveness": 0.784,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "情境設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0003",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.346,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.97,
+        "responsiveness": 0.87,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0004",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.386,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.66,
+        "responsiveness": 0.638,
+        "team_id": "staff_t1_00",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0005",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.689,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.96,
+        "responsiveness": 0.801,
+        "team_id": "staff_t1_01",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0006",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.337,
+        "experience_level": "novice",
+        "service_time_mean_min": 4.01,
+        "responsiveness": 0.802,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0007",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.42,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.64,
+        "responsiveness": 0.698,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0008",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.296,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.61,
+        "responsiveness": 0.817,
+        "team_id": "staff_t1_01",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0009",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.303,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.54,
+        "responsiveness": 0.873,
+        "team_id": "staff_t1_02",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0010",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.431,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.42,
+        "responsiveness": 0.982,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0011",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.31,
+        "experience_level": "regular",
+        "service_time_mean_min": 3.16,
+        "responsiveness": 0.675,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0012",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.384,
+        "experience_level": "senior",
+        "service_time_mean_min": 1.01,
+        "responsiveness": 0.514,
+        "team_id": "staff_t1_02",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0013",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.465,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.65,
+        "responsiveness": 0.277,
+        "team_id": "staff_t1_03",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0014",
+      "role": "staff",
+      "goals": [
+        "根據密室脫逃與越獄風雲主題設計場景",
+        "調整場景氛圍，提升參與感",
+        "設計互動元素，增加遊戲趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.457,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.09,
+        "responsiveness": 0.838,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "情境設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0015",
+      "role": "staff",
+      "goals": [
+        "確保所有道具和場景設置準時到位",
+        "隨時處理現場道具損壞問題",
+        "維持場地整潔，確保安全"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.408,
+        "experience_level": "regular",
+        "service_time_mean_min": 3.62,
+        "responsiveness": 0.771,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "道具管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0016",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.176,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.04,
+        "responsiveness": 0.872,
+        "team_id": "staff_t1_03",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0017",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.671,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.36,
+        "responsiveness": 0.821,
+        "team_id": "staff_t1_04",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0018",
+      "role": "staff",
+      "goals": [
+        "確保所有道具和場景設置準時到位",
+        "隨時處理現場道具損壞問題",
+        "維持場地整潔，確保安全"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.525,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.12,
+        "responsiveness": 0.885,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "道具管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0019",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.375,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.84,
+        "responsiveness": 0.746,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0020",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.444,
+        "experience_level": "novice",
+        "service_time_mean_min": 2.52,
+        "responsiveness": 0.791,
+        "team_id": "staff_t1_04",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0021",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.409,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.47,
+        "responsiveness": 0.736,
+        "team_id": "staff_t1_05",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0022",
+      "role": "staff",
+      "goals": [
+        "確保所有道具和場景設置準時到位",
+        "隨時處理現場道具損壞問題",
+        "維持場地整潔，確保安全"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.468,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.7,
+        "responsiveness": 0.676,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "道具管理員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0023",
+      "role": "staff",
+      "goals": [
+        "根據密室脫逃與越獄風雲主題設計場景",
+        "調整場景氛圍，提升參與感",
+        "設計互動元素，增加遊戲趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.29,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.54,
+        "responsiveness": 0.788,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "情境設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0024",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.238,
+        "experience_level": "novice",
+        "service_time_mean_min": 1.42,
+        "responsiveness": 0.398,
+        "team_id": "staff_t1_05",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0025",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.407,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.59,
+        "responsiveness": 0.825,
+        "team_id": "staff_t1_06",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0026",
+      "role": "staff",
+      "goals": [
+        "觀察學員情緒變化，提供必要的支持",
+        "處理學員之間的衝突",
+        "鼓勵學員積極參與活動"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.591,
+        "experience_level": "novice",
+        "service_time_mean_min": 4.11,
+        "responsiveness": 0.409,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "心理輔導員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0027",
+      "role": "staff",
+      "goals": [
+        "根據密室脫逃與越獄風雲主題設計場景",
+        "調整場景氛圍，提升參與感",
+        "設計互動元素，增加遊戲趣味性"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.257,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.59,
+        "responsiveness": 0.753,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "情境設計師",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0028",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.487,
+        "experience_level": "senior",
+        "service_time_mean_min": 1.63,
+        "responsiveness": 0.855,
+        "team_id": "staff_t1_06",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0029",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.318,
+        "experience_level": "regular",
+        "service_time_mean_min": 1.99,
+        "responsiveness": 0.855,
+        "team_id": "staff_t1_07",
+        "team_role": "lead",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0030",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.269,
+        "experience_level": "novice",
+        "service_time_mean_min": 3.2,
+        "responsiveness": 0.863,
+        "team_id": "staff_t1_07",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0031",
+      "role": "staff",
+      "goals": [
+        "監控活動過程中的安全狀況",
+        "處理緊急情況，如學員受傷",
+        "確保所有活動順利進行"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.234,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.07,
+        "responsiveness": 0.755,
+        "team_id": "staff_t1_07",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "安全監督員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    },
+    {
+      "agent_id": "staff_0032",
+      "role": "staff",
+      "goals": [
+        "確保所有電子設備正常運作",
+        "提供即時技術支援，解決問題",
+        "維護音響和燈光效果"
+      ],
+      "attributes": {
+        "walking_speed_mps": 1.421,
+        "experience_level": "regular",
+        "service_time_mean_min": 2.43,
+        "responsiveness": 0.359,
+        "team_id": "staff_t1_07",
+        "team_role": "member",
+        "population_meta": {
+          "generator": "population-v3",
+          "config": "camp+override",
+          "config_fingerprint": "23656242c935",
+          "seed": 42,
+          "template_index": 1,
+          "template_role": "staff",
+          "role_kind": "staff",
+          "behavior_modules": []
+        },
+        "provenance": {
+          "walking_speed_mps": {
+            "distribution": "normal",
+            "params": {
+              "mean": 1.4,
+              "sd": 0.15
+            },
+            "calibrated": false,
+            "clip": [
+              0.6,
+              2.0
+            ]
+          },
+          "experience_level": {
+            "distribution": "categorical",
+            "params": {
+              "weights": {
+                "novice": 0.3,
+                "regular": 0.5,
+                "senior": 0.2
+              }
+            },
+            "calibrated": false
+          },
+          "service_time_mean_min": {
+            "distribution": "lognormal",
+            "params": {
+              "sigma": 0.25,
+              "median_by": {
+                "experience_level": {
+                  "novice": 3.0,
+                  "regular": 2.0,
+                  "senior": 1.5
+                }
+              }
+            },
+            "calibrated": false,
+            "clip": [
+              0.5,
+              10.0
+            ],
+            "depends_on": [
+              "experience_level"
+            ],
+            "note": "服務一位參與者的平均分鐘數"
+          },
+          "responsiveness": {
+            "distribution": "beta",
+            "params": {
+              "a": 5.0,
+              "b": 2.0
+            },
+            "calibrated": false
+          },
+          "team_id": {
+            "distribution": "sequential",
+            "params": {
+              "team_size": 4
+            }
+          }
+        },
+        "archetype": {
+          "label": "技術支援員",
+          "interests": [],
+          "version": "archetype-v2",
+          "model": "Qwen/Qwen2.5-7B-Instruct",
+          "set_sha256": "c19b85071fccc1798066de621b4c643013742444d08d9a83ea3a35de49ad663b",
+          "seed": 42
+        }
+      }
+    }
+  ]
+}
