@@ -10,14 +10,16 @@ import math
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator, model_validator
 
+from app.agents.archetypes import DEFAULT_COUNTS, ArchetypeSet, assign_goals, generate_archetypes, interest_choices
 from app.agents.population_config import PRESETS, PopulationConfig
 from app.agents.runtime import AgentRuntime
 from app.contracts.schemas import EventSimIR
 from app.core import config
 from app.experiments.monte_carlo import DurationNoise
 from app.experiments.study import run_study
+from app.llm.adapter import agent_llm
 from app.optimization.optimizer import ResourceOptimizer
 from app.simulation.agent_world import AGENTS, ENGINE, AgentWorld, AgentWorldResult
 
@@ -25,6 +27,21 @@ AGENT_WORLD, STUDY = "agent_world", "study"
 
 
 # ====================================================================== Agent 世界
+MAX_ARCHETYPES_PER_ROLE = 20
+
+
+class ArchetypeRequest(BaseModel):
+    """用 Modal 上的 Qwen 產生人物原型（label、goals、interests），再依 seed 分配給 Agent。"""
+    model_config = ConfigDict(extra="forbid")
+
+    event: str | None = Field(None, max_length=2000,
+                              description="活動描述（給 LLM 參考）；省略時用模型名稱與活動列表")
+    counts: dict[str, int] | None = Field(
+        None, description="{角色: 原型數}，角色用人口設定的 key（participant、staff…）；省略時每個角色用預設數量")
+    choices: list[str] | None = Field(
+        None, description="參與者 interests 可選的活動 id 或主題；省略時用有平行選項的活動，[] 代表不選")
+
+
 class AgentRunParams(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -37,6 +54,16 @@ class AgentRunParams(BaseModel):
     service_activities: list[str] | None = Field(
         None, description="當作服務台的活動 id；省略時有工作人員就用第一個時段")
     grant_late_required: bool = True
+    generate_archetypes: ArchetypeRequest | None = Field(
+        None, description="用 Qwen 產生人物原型（背景執行，Modal 冷啟動可能要數分鐘）；結果的 archetypes 可傳回重用")
+    archetypes: ArchetypeSet | None = Field(
+        None, description="沿用先前產生的人物原型，不呼叫 LLM（同一組原型 + 同一個 seed → 同樣的分配）")
+
+    @model_validator(mode="after")
+    def _one_archetype_source(self):
+        if self.generate_archetypes is not None and self.archetypes is not None:
+            raise ValueError("generate_archetypes 與 archetypes 只能擇一")
+        return self
 
     @field_validator("population")
     @classmethod
@@ -58,6 +85,8 @@ def prepare_agent_world(model: EventSimIR, seed: int, params: AgentRunParams) ->
     if params.population_overrides:
         population = population.with_overrides(params.population_overrides)
     runtime = AgentRuntime(model, config=population, seed=seed)
+    if params.generate_archetypes is not None:
+        _archetype_request(model, population, params.generate_archetypes)
     return AgentWorld(model, runtime, schedule=params.schedule, seats=params.seats,
                       service_activities=params.service_activities,
                       grant_late_required=params.grant_late_required)
@@ -66,14 +95,51 @@ def prepare_agent_world(model: EventSimIR, seed: int, params: AgentRunParams) ->
 _AGENT_RESULT = TypeAdapter(AgentWorldResult)
 
 
+def _archetype_request(model: EventSimIR, population: PopulationConfig,
+                       req: ArchetypeRequest) -> tuple[str, dict[str, int], list[str]]:
+    """回傳 (event, counts, choices)；設定有問題時丟出 ValueError（建立時就回 422，不必等 worker）。"""
+    if not (config.LLM_BASE_URL and config.LLM_API_KEY):
+        raise ValueError("未設定 LLM_BASE_URL／LLM_API_KEY，無法用 Qwen 產生人物原型")
+    present = list(dict.fromkeys(k for k in (population.resolve_role(a.role) for a in model.agents) if k))
+    counts = req.counts if req.counts is not None else {k: DEFAULT_COUNTS.get(k, 3) for k in present}
+    unknown = sorted(set(counts) - set(present))
+    if unknown:
+        raise ValueError(f"generate_archetypes.counts 的角色不在模型裡：{unknown}；可用：{present}")
+    if not counts or any(not 1 <= n <= MAX_ARCHETYPES_PER_ROLE for n in counts.values()):
+        raise ValueError(f"generate_archetypes.counts 每個角色要 1～{MAX_ARCHETYPES_PER_ROLE} 種原型")
+    event = req.event or f"{model.name}。流程：" + "、".join(a.id for a in model.activities)
+    choices = interest_choices(model) if req.choices is None else list(req.choices)
+    return event, counts, choices
+
+
 def execute_agent_world(model: EventSimIR, seed: int, params: AgentRunParams) -> tuple[dict, dict]:
-    result = prepare_agent_world(model, seed, params).run(seed=seed)
+    world = prepare_agent_world(model, seed, params)
+    population = world.runtime.config
+    archetypes, llm_info = params.archetypes, None
+    if params.generate_archetypes is not None:
+        event, counts, choices = _archetype_request(model, population, params.generate_archetypes)
+        llm = agent_llm()
+        archetypes = generate_archetypes(llm, event, counts, choices)
+        llm_info = {"model": llm.model, "calls": [c.__dict__ for c in llm.calls]}
+    profiles = None
+    if archetypes is not None:
+        profiles = assign_goals(world.runtime.generate_population(seed), archetypes, seed, population)
+    result = world.run(profiles, seed=seed)
+
     data = _AGENT_RESULT.dump_python(result, mode="json")
     events = data.pop("events")
     by_id = data.pop("states")
     states = [by_id[k] for k in sorted(by_id)]
     summary = {"schema_version": "plan2sim.agent_world.v1", "agent_count": len(states),
                "event_count": len(events), **data}
+    if archetypes is not None:
+        by_agent = {p.agent_id: p for p in profiles}
+        for state in states:
+            p = by_agent[state["agent_id"]]
+            state["profile"] = {"role": p.role, "goals": list(p.goals),
+                                "archetype": p.attributes.get("archetype", {}).get("label")}
+        summary["archetypes"] = {"generated": llm_info is not None, "sha256": archetypes.digest,
+                                 "set": archetypes.model_dump(mode="json"), "llm": llm_info}
     return json_safe(summary), json_safe({"events": events, "states": states})
 
 

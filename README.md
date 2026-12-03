@@ -538,7 +538,9 @@ curl -X POST localhost:8000/api/v1/agent-runs -H 'content-type: application/json
                                          # 營隊等全程參加的活動用 camp，否則很多人會提早離開
   "population_overrides": null,          # 深層合併到 preset 的部分設定（同 PopulationConfig.with_overrides）
   "schedule": "engine",                  # 或 "agents"
-  "seats": {"workshop_A": 60}, "service_activities": null, "grant_late_required": true
+  "seats": {"workshop_A": 60}, "service_activities": null, "grant_late_required": true,
+  "generate_archetypes": null,           # 用 Qwen 產生人物原型，例如 {"event": "活動描述", "counts": {"participant": 6, "staff": 4}}
+  "archetypes": null                     # 或沿用上一次結果的 result.archetypes.set（不呼叫 LLM），兩者擇一
 }'
 curl localhost:8000/api/v1/agent-runs/<id>                          # 摘要：人數、各活動參加、離場原因、警告…
 curl 'localhost:8000/api/v1/agent-runs/<id>/events?offset=0&limit=500&agent_id=<agent>'
@@ -554,6 +556,10 @@ curl localhost:8000/api/v1/studies/<id>
 ```
 
 - 人口設定只接受 preset 名稱加 `population_overrides`，不接受檔案路徑（命令列的 `--config` 可以）。
+- 人物原型（Agent profile）：`generate_archetypes` 在 worker 裡呼叫 Modal 上的 Qwen（需要 `LLM_BASE_URL`／`LLM_API_KEY`，
+  冷啟動可能要數分鐘），每個角色一次呼叫；LLM 失敗時這筆執行標 `FAILED`。摘要的 `archetypes.set` 是產生的原型，
+  下次放進 `archetypes` 即可重現同樣的分配。用了原型時 `/agents` 每位 Agent 多一個 `profile`（角色、原型名稱、goals）。
+  goals 是給人看的描述，policy 只看得懂 interests（活動 id 或主題），所以原型通常不改變模擬結果。
 - 規模上限：`MAX_AGENT_RUN_AGENTS`（預設 5000 人）、`MAX_STUDY_REPLICATIONS`（預設 1000 次）。5000 人約 5 秒、事件約 6 萬筆、明細約 10 MB。
 - 逐筆事件與最終狀態整份存在一個 JSON 欄位，每次讀一頁都會載入整份；人數多時分頁較慢。
 - 沒有授權，也沒有列表、取消、刪除與保存期限；結果含完整模型，請勿放入個資。
