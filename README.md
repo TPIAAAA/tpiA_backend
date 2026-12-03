@@ -125,7 +125,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - 只有 activity、dependency、duration 與 resource capacity。
 - 沒有 Authoritative World State 的完整 entity／space／message／belief 狀態。
 - 沒有排隊服務率、取消、恢復流程或空間路徑；移動只是固定距離除以步速，情境的注入事件整場有效。
-- Agent 不影響活動時間；沒有每人容量、人龍與 `DISPATCH` 訊息。`/api/v1` 的模擬端點不含 Agent。
+- `WorldEngine` 本身不含 Agent。人龍、座位上限、`DISPATCH` 與 Agent 影響活動時間（`schedule="agents"`）在 Agent 世界（見 3.4 與「Agent 世界」）。`/simulations/demo/run` 與 `/experiments` 不含 Agent；要模擬 Agent 用 `/agent-runs`。
 - EventLog 尚未持久化為可重播的 run event stream。
 
 ### 3.4 Agent 與人因行為
@@ -534,6 +534,7 @@ result = world.run(seed=42)
 curl -X POST localhost:8000/api/v1/agent-runs -H 'content-type: application/json' -d '{
   "model": {...}, "seed": 42,
   "population": "conference",            # preset 名稱：conference、camp、accompanying_children、mobility_assistance、campus_open_day
+                                         # 營隊等全程參加的活動用 camp，否則很多人會提早離開
   "population_overrides": null,          # 深層合併到 preset 的部分設定（同 PopulationConfig.with_overrides）
   "schedule": "engine",                  # 或 "agents"
   "seats": {"workshop_A": 60}, "service_activities": null, "grant_late_required": true

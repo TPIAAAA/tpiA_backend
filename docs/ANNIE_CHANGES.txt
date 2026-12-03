@@ -2,10 +2,11 @@ Annie 分支改動紀錄
 ==================
 
 比較基準：origin/main（ed99f98，2026-11-18）
-記錄到　：Annie 0b0155c（2026-11-30），另加本次修改（第二節第 9 項）與本檔的更新
-規模　　：63 個檔案，新增 41 個、修改 22 個（9341 行新增、190 行刪除；含本檔）
-測試　　：373 個。本機 Python 3.14（SQLite）通過；170d097 的 GitHub CI 兩個 job 都通過
-          （Python 3.11 + SQLite，以及 Python 3.11 + MySQL 8.4 跑完整測試）。
+記錄到　：Annie 3df70e9（2026-12-03）
+規模　　：95 個檔案，新增 69 個、修改 26 個（23798 行新增、216 行刪除；含本檔）。
+          不含 .archify/（46 個檔案改名）、.agents/ 與 skills-lock.json（Archify skill 檔案）。
+測試　　：SQLite 432 通過、4 跳過（MySQL 專用）；MySQL 8.4 436 個全部通過（Python 3.14）。
+          3df70e9 的 GitHub CI 三個 job 都通過（Python 3.14、3.15 + SQLite；Python 3.14 + MySQL 8.4）。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
 114306064 的部分 commit 以 Claude Code 協助完成，commit 訊息有標註。
@@ -273,9 +274,11 @@ A  tests/test_student_d.py
 七、已知問題與限制
 ------------------
 - 所有行為與時長參數都未校準，結果只在指定模型與假設下成立。
-- 參與者每完成一個活動就可能離場，活動多的營隊會離場過多
-  （19 個活動的企劃書模型中，32 人只有 8 人待到最後）；門檻是程式常數。
-- Agent 不影響活動時間；沒有每人容量、人龍、空間、DISPATCH。
+- 人口設定預設為 conference（API 與命令列），參與者會依時長提早離開；營隊要改用 camp。
+  12-03 重測：19 個活動、32 人的營隊模型，conference 只有 11～13 人待到最後，camp 有 31～32 人。
+  企劃書編譯出的模型不會自動選人口設定。離場率可用 leave_rate_per_hour 設定（不再是程式常數）。
+- Agent 預設不影響活動時間（schedule=engine）；schedule=agents 時排隊與講者超時會延後活動。
+  兩種模式都沒有空間模型（任兩地距離固定），所有人都看得到全場等候時間（沒有局部資訊）。
 - 知識庫 [待查證] 的值會擋下編譯；待查證的場地若不在場地表，確認後可能再要求補容量。
 - POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權；請求限制只有第一版（見第十六節）。
 - 一個活動只能對應一個場地。（角色人數已會自動帶入 agents，見第十一節）
@@ -284,7 +287,6 @@ A  tests/test_student_d.py
 - 最佳化只調整容量，未使用 OR-Tools。
 - Agent 世界與研究的 API 只有第一版（見第十七節）：沒有授權、列表、取消、刪除與保存期限。
 - 人名判斷靠規則，可能漏判；知識庫 JSON 含原文引文，不可 commit 或外傳。
-- docs/MODAL_LLM.md 部分內容（預設 GPU）尚未更新。
 
 
 八、尚未併入
@@ -441,3 +443,17 @@ A  tests/test_student_d.py
 - 行為改變：/experiments 原本接受負數 seed，現在回 422（與 /agent-runs、/studies 一致）。
 - 測試：tests/test_db_integration.py 新增 12 個（三個端點：上限值可寫入並讀回；-1、2^31、2^63 回 422）。
   SQLite 432 通過、4 跳過；MySQL 8.4 容器 436 個全部通過，並確認修正前 2^31 在 MySQL 寫入失敗。
+
+
+十九、過時文件更新（12-03）
+---------------------------
+- 本檔開頭：記錄到 3df70e9，規模與測試數更新（原本停在 0b0155c、373 個、Python 3.11）。
+- 第七節已知問題：
+  - 離場：重測後改寫（見第七節）；離場率已可設定，不再是程式常數，但預設 conference 不適合營隊。
+  - Agent 影響活動時間：第十節已整合人龍、座位、DISPATCH 與 schedule=agents，改為寫明仍缺的空間與局部資訊。
+  - 刪除「MODAL_LLM.md 預設 GPU 未更新」（已更新）。
+- README 3.3：WorldEngine 本身不含 Agent，原文容易誤解為整個系統都沒有人龍、DISPATCH；
+  Agent 世界 API 範例註明營隊用 camp。
+- docs/MODAL_LLM.md：預設 GPU 為 L4、A10、L40S 依序嘗試；同時請求超過 32 個時，
+  因為沒有 max_containers，Modal 會再開新的 GPU 容器（原本寫「排隊」，會低估費用）。
+- 只改文件，未改程式。
