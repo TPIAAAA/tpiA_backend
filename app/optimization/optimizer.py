@@ -35,13 +35,7 @@ class ResourceOptimizer:
         goals: minimize（KPI 名稱，預設 total_delay_min）、min_improvement（預設 0）
         只回傳獨立驗證後改善的 95% 區間不含 0、且不被其他方案支配的方案。"""
         limits, cost, budget = self._constraints(constraints)
-        unknown = set(goals) - {"minimize", "min_improvement"}
-        if unknown:
-            raise ValueError(f"不支援的 goals：{sorted(unknown)}")
-        kpi = goals.get("minimize", "total_delay_min")
-        if kpi not in KPI_NAMES:
-            raise ValueError(f"minimize 必須是 {KPI_NAMES}")
-        min_gain = float(goals.get("min_improvement", 0.0))
+        kpi, min_gain = self._goals(goals)
         ids = sorted(limits)
 
         cache: dict[tuple[int, ...], float] = {}
@@ -87,12 +81,43 @@ class ResourceOptimizer:
                 assumption_notes=[f"以 {self.replications} 次獨立重複驗證；時長分布未校準，僅為模型條件下的結果"]))
         return out
 
+    def validate(self, constraints: dict, goals: dict) -> None:
+        """只檢查 constraints 與 goals，不執行模擬；格式錯誤時丟出 ValueError（API 用來提早回 422）。"""
+        self._constraints(constraints)
+        self._goals(goals)
+
+    @staticmethod
+    def _goals(goals: dict) -> tuple[str, float]:
+        unknown = set(goals) - {"minimize", "min_improvement"}
+        if unknown:
+            raise ValueError(f"不支援的 goals：{sorted(unknown)}")
+        kpi = goals.get("minimize", "total_delay_min")
+        if kpi not in KPI_NAMES:
+            raise ValueError(f"minimize 必須是 {KPI_NAMES}")
+        try:
+            min_gain = float(goals.get("min_improvement", 0.0))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("min_improvement 必須是數字") from exc
+        return kpi, min_gain
+
     def _constraints(self, constraints: dict):
+        if not isinstance(constraints, dict):
+            raise ValueError("constraints 必須是物件")
         unknown = set(constraints) - {"max_added_capacity", "cost_per_unit", "budget"}
         if unknown:
             raise ValueError(f"不支援的 constraints：{sorted(unknown)}")
         limits, cost = constraints.get("max_added_capacity", {}), constraints.get("cost_per_unit")
         budget = constraints.get("budget")
+
+        def is_number(v) -> bool:
+            return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+        if not isinstance(limits, dict):
+            raise ValueError("max_added_capacity 必須是 {資源: 上限} 物件")
+        if cost is not None and not (isinstance(cost, dict) and all(is_number(v) for v in cost.values())):
+            raise ValueError("cost_per_unit 必須是 {資源: 單價} 物件，單價為數字")
+        if budget is not None and not is_number(budget):
+            raise ValueError("budget 必須是數字")
         missing = set(limits) - {r.id for r in self.model.resources}
         if missing:
             raise ValueError(f"未定義的資源：{sorted(missing)}")

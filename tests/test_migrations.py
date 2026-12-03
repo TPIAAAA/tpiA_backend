@@ -10,7 +10,7 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import make_url
 
 from app.db import Base, engine, init_db
-from app.migrate import alembic_config, upgrade_database
+from app.migrate import BASELINE_TABLES, alembic_config, upgrade_database
 
 
 # 有建立資料庫權限的 MySQL 連線（不含資料庫名稱），例如 CI 的 root。
@@ -64,7 +64,8 @@ def test_fresh_database_upgrades_to_head(scratch_engine):
 
 def test_legacy_create_all_database_is_adopted_without_data_loss(scratch_engine):
     eng = scratch_engine
-    Base.metadata.create_all(eng)  # how the starter created tables before Alembic
+    # how the starter created tables before Alembic: only the baseline tables existed then
+    Base.metadata.create_all(eng, tables=[Base.metadata.tables[t] for t in sorted(BASELINE_TABLES)])
     with eng.begin() as conn:
         conn.execute(text("INSERT INTO projects (id, name, created_at) VALUES ('p1', '舊資料', '2026-11-01')"))
     upgrade_database(eng)

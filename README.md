@@ -59,12 +59,18 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 | `GET` | `/api/v1/experiments/{id}` | ✅ | 查詢 `PENDING／RUNNING／DONE／FAILED` 與結果。 |
 | `POST` | `/api/v1/documents/knowledge` | 🟡 | 企劃書 → 知識庫（呼叫 LLM）；見第 16 節。 |
 | `POST` | `/api/v1/documents/compile` | ✅ | 知識庫 → EventSimIR（只用規則）；見第 16 節。 |
+| `POST` | `/api/v1/agent-runs` | ✅ | 建立 Agent 世界執行（Celery）；回 HTTP 202。見「Agent 世界與情境研究 API」。 |
+| `GET` | `/api/v1/agent-runs/{id}` | ✅ | 狀態與摘要（不含逐筆事件）。 |
+| `GET` | `/api/v1/agent-runs/{id}/events` | ✅ | 逐筆事件，分頁，可依 `agent_id` 篩選。 |
+| `GET` | `/api/v1/agent-runs/{id}/agents` | ✅ | 每位 Agent 的最終狀態，分頁。 |
+| `POST` | `/api/v1/studies` | ✅ | 建立情境研究（情境、Monte Carlo、風險、最佳化；Celery）；回 HTTP 202。 |
+| `GET` | `/api/v1/studies/{id}` | ✅ | 狀態與研究報告。 |
 
 ⬜ 尚未完成的主要 API：
 
 - 文件、知識庫與 Assumption 的保存、編輯與核准（目前只在請求中處理，不寫入資料庫）。
 - Model 版本管理。
-- Agent 世界、情境研究與最佳化的端點（目前只有命令列）。
+- Agent 世界與情境研究的列表、取消、刪除與保存期限。
 - Agent Template／Behavior Parameter 編輯。
 - Scenario set、批次 run、事件重播與 KPI。
 - 情境比較、Risk Finding、Recommendation 與報告匯出。
@@ -218,7 +224,7 @@ flowchart LR
 - 獨立前端只能透過 FastAPI／Gateway 存取後端，不直接連 MySQL 或 Redis。
 - digiRunner 是 API Gateway，不是 database、queue、Agent runtime 或 WorldEngine。
 - API 與 Worker 共用同一份 EventSim-IR／SimulationResult 契約及 WorldEngine 程式碼。
-- Agent 世界、情境研究、風險與最佳化都有可執行的第一版，但只能從命令列使用，不在 demo API 的執行路徑上。
+- Agent 世界、情境研究、風險與最佳化都有可執行的第一版，可從命令列或背景執行 API（`/agent-runs`、`/studies`）使用。
 
 ## 5. 對照完整需求的模組進度
 
@@ -519,6 +525,38 @@ result = world.run(seed=42)
 | 報到隊伍沒排完 | 照預定結束，沒排到的人請求補辦 | 延長到隊伍清空（最多 60 分鐘），後面的活動跟著延後 |
 | 講者超時 | 不影響 | 加到活動長度 |
 
+### Agent 世界與情境研究 API
+
+兩者都比照 `/experiments`：`POST` 檢查參數後回 HTTP 202 與 `id`，由 Celery worker 執行，結果存在 `simulation_runs` 資料表（migration `0002`）；再以 `GET` 查詢 `PENDING／RUNNING／DONE／FAILED` 與結果。參數錯誤在建立時就回 422，不會等到背景執行才失敗。
+
+```bash
+# Agent 世界：body 是 EventSimIR（必須有 agents）加上選填參數
+curl -X POST localhost:8000/api/v1/agent-runs -H 'content-type: application/json' -d '{
+  "model": {...}, "seed": 42,
+  "population": "conference",            # preset 名稱：conference、camp、accompanying_children、mobility_assistance、campus_open_day
+  "population_overrides": null,          # 深層合併到 preset 的部分設定（同 PopulationConfig.with_overrides）
+  "schedule": "engine",                  # 或 "agents"
+  "seats": {"workshop_A": 60}, "service_activities": null, "grant_late_required": true
+}'
+curl localhost:8000/api/v1/agent-runs/<id>                          # 摘要：人數、各活動參加、離場原因、警告…
+curl 'localhost:8000/api/v1/agent-runs/<id>/events?offset=0&limit=500&agent_id=<agent>'
+curl 'localhost:8000/api/v1/agent-runs/<id>/agents?offset=0&limit=500'
+
+# 情境研究：同 python -m app.experiments.study 的參數
+curl -X POST localhost:8000/api/v1/studies -H 'content-type: application/json' -d '{
+  "model": {...}, "seed": 42, "replications": 200, "sigma": 0.2, "low": 0.5, "high": 2.0,
+  "constraints": {"max_added_capacity": {"room": 2}, "cost_per_unit": {"room": 100}, "budget": 200},
+  "goals": {"minimize": "total_delay_min"}
+}'
+curl localhost:8000/api/v1/studies/<id>
+```
+
+- 人口設定只接受 preset 名稱加 `population_overrides`，不接受檔案路徑（命令列的 `--config` 可以）。
+- 規模上限：`MAX_AGENT_RUN_AGENTS`（預設 5000 人）、`MAX_STUDY_REPLICATIONS`（預設 1000 次）。5000 人約 5 秒、事件約 6 萬筆、明細約 10 MB。
+- 逐筆事件與最終狀態整份存在一個 JSON 欄位，每次讀一頁都會載入整份；人數多時分頁較慢。
+- 沒有授權，也沒有列表、取消、刪除與保存期限；結果含完整模型，請勿放入個資。
+- 參數與命令列相同，都**未校準**，結果只在模型與假設下成立。
+
 兩種模式共用：有工作人員時第一個時段是服務台（工作人員依 `service_time_mean_min` 服務排隊的人）、座位上限、隊長 DISPATCH 調度、補報到、提早到的前置時間（事件時間換算回原議程，可能是負數）。沒有空間與局部資訊。
 
 CI 設定（`.github/workflows/ci.yml`，`main` 上目前被移到 `.archify/.github`，不會執行）包含：
@@ -660,7 +698,7 @@ CORS_ORIGINS=http://localhost:3000
 
 ## 15. 目前最重要的事實
 
-現在可以展示的是：**一個有 API、MySQL、Redis/Celery 的後端；格式合適的單日企劃書可以經人工補值後編譯成模型並模擬，另可從命令列執行可重現的 Agent 世界、情境比較、風險與容量最佳化。**
+現在可以展示的是：**一個有 API、MySQL、Redis/Celery 的後端；格式合適的單日企劃書可以經人工補值後編譯成模型並模擬，另可從命令列或 API 執行可重現的 Agent 世界、情境比較、風險與容量最佳化。**
 
 現在還不能宣稱的是：**已能從任何真實企劃自動建立完整活動數位分身、模擬經校準的人因行為、發現可信的湧現風險，或自動提出並驗證最佳改善方案。**
 

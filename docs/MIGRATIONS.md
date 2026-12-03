@@ -8,7 +8,7 @@
 |---|---|
 | `alembic.ini` | Alembic CLI 設定；不含資料庫網址，網址一律讀 `DATABASE_URL` |
 | `app/migrations/env.py` | 以 `app.db.Base.metadata` 為目標結構 |
-| `app/migrations/versions/` | 每個 migration 一個檔案；`0001` 是原本 `create_all()` 的結構 |
+| `app/migrations/versions/` | 每個 migration 一個檔案；`0001` 是原本 `create_all()` 的結構，`0002` 新增 `simulation_runs`（Agent 世界與情境研究） |
 | `app/migrate.py` | `python -m app.migrate`：升級到最新版，並接管舊資料庫 |
 
 ## 執行方式

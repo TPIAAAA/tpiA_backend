@@ -282,7 +282,7 @@ A  tests/test_student_d.py
 - 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
 - 最佳化只調整容量，未使用 OR-Tools。
-- Agent 世界、研究與最佳化沒有 API，也不寫入資料庫。
+- Agent 世界與研究的 API 只有第一版（見第十七節）：沒有授權、列表、取消、刪除與保存期限。
 - 人名判斷靠規則，可能漏判；知識庫 JSON 含原文引文，不可 commit 或外傳。
 - docs/MODAL_LLM.md 部分內容（預設 GPU）尚未更新。
 
@@ -411,3 +411,22 @@ A  tests/test_student_d.py
 - 限制：只在單一 API 程序下正確、重啟歸零；經 Gateway 轉送時所有人共用 Gateway 的 IP 額度。
 - 測試：tests/test_rate_limit.py 新增 13 個；全部 389 通過、4 跳過。
   另以 uvicorn 實測：上限 2 時第三次回 429、Retry-After 3600。
+
+
+十七、Agent 世界與情境研究 API（12-03）
+---------------------------------------
+- 團隊決定：背景任務＋存資料庫（比照 /experiments），Agent 世界與 study 一起做。
+- 端點（app/api/runs.py）：POST /agent-runs、GET /agent-runs/{id}、/events（分頁、agent_id 篩選）、
+  /agents（最終狀態，分頁）；POST /studies、GET /studies/{id}。建立回 202，參數錯誤在建立時回 422。
+- app/runs.py（新增）：參數格式、提早驗證（prepare_*）與執行（execute_*），API 與 Celery task 共用。
+  - 人口設定只接受 preset 名稱＋overrides；PopulationConfig.load() 也接受檔案路徑，API 不能用它。
+  - seed 限 0～2^31-1（INTEGER 欄位）；NaN／Infinity 寫入前換成 null（MySQL JSON 不接受）。
+- 資料表 simulation_runs（migration 0002）：kind、status、seed、model、params、summary、detail、error、時間。
+- app/workers/tasks.py：run_simulation；只處理 PENDING（重複投遞不重跑）；寫入失敗也標 FAILED。
+- app/optimization/optimizer.py：新增 validate()（API 用來提早檢查）；constraints 型別錯誤改丟 ValueError
+  （原本可能是 TypeError，經 API 會變成 500）。propose() 行為不變。
+- 規模上限：MAX_AGENT_RUN_AGENTS（5000）、MAX_STUDY_REPLICATIONS（1000）。5000 人約 5 秒、明細約 10 MB。
+- tests/test_migrations.py：舊資料庫測試改為只建 projects、experiments（create_all 現在會多建新表）。
+- 測試：tests/test_runs_api.py 新增 31 個；SQLite 420 通過、4 跳過；MySQL 8.4 容器 424 個全部通過。
+- 限制：沒有授權、列表、取消、刪除與保存期限；事件整份存一個 JSON 欄位，分頁時整份載入。
+- 既有問題（未修改）：/experiments 的 seed 沒有範圍限制，超過 32 位元會在寫入時 500。

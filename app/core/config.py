@@ -18,3 +18,7 @@ LLM_LOG_DIR = os.getenv("LLM_LOG_DIR") or None
 # POST /api/v1/documents/knowledge 的請求限制（見 app/api/limits.py）
 KNOWLEDGE_MAX_CONCURRENT = int(os.getenv("KNOWLEDGE_MAX_CONCURRENT") or "2")  # 全 API 同時處理數
 KNOWLEDGE_HOURLY_LIMIT = int(os.getenv("KNOWLEDGE_HOURLY_LIMIT") or "10")  # 每個來源 IP 每小時次數
+
+# Agent 世界與情境研究 API 的規模上限（見 app/runs.py）；超過時建立請求回 422
+MAX_AGENT_RUN_AGENTS = int(os.getenv("MAX_AGENT_RUN_AGENTS") or "5000")  # 每次 Agent 世界的總人數
+MAX_STUDY_REPLICATIONS = int(os.getenv("MAX_STUDY_REPLICATIONS") or "1000")  # 每個情境的 Monte Carlo 次數
