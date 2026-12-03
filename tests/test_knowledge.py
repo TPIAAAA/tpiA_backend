@@ -447,3 +447,15 @@ def test_simplified_quotes_match_traditional_document():
     _, _, result = _generate(CAMP + "器材：麥克風*2\n策畫組：主任、老師\n", items=items)
     assert _label(result.kb.equipment, "Microphones").status == "confirmed"
     assert _label(result.kb.human_resources, "Event Coordinators").status == "confirmed"
+
+
+def test_work_groups_mislabelled_as_participants_become_staff():
+    """真實企劃書：模型把「攝影組」標成參加者，名單人數不能變成參加者人數，也不能擋掉分組人數規則。"""
+    plan = CAMP + "攝影組   敏坊、奎銘\n"
+    _, _, result = _generate(plan, roles=[
+        {"role": "攝影組", "kind": "participant", "count": 2, "quote": "攝影組   敏坊、奎銘"},
+        {"role": "第一小組", "kind": "participant", "count": 2, "quote": "攝影組   敏坊、奎銘"}])
+    by_role = {r.role: r for r in result.kb.roles}
+    assert (by_role["攝影組"].kind, by_role["攝影組"].status) == ("staff", "inferred")
+    assert by_role["第一小組"].kind == "participant" and by_role["第一小組"].status == "unverified"
+    assert by_role["參與者"].count == 32

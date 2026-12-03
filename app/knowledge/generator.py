@@ -695,8 +695,14 @@ def _role_candidates(lines, persons, llm, raw, downgraded) -> dict[str, list[Rol
             if not _blank(role) or any(name in role for name in persons) or role in persons:
                 downgraded.append("roles：一項角色名稱含個人姓名或空白，未寫入")
                 continue
+            if r.kind == "participant" and _STAFF_ROLE.search(role):
+                r = r.model_copy(update={"kind": "staff"})  # 「攝影組」「隊輔」不是參加者
             found.setdefault(role, []).append(_role(role, r, lines))
     return found
+
+
+# 名稱看得出是工作人員的角色：模型常把「攝影組」「美宣組」標成參加者（「小組」「小隊」除外，那常是學員分組）
+_STAFF_ROLE = re.compile(r"(?<![小])組$|工作人員|隊輔|老師|主任|校長|講師|幹部|志工|主持|司儀|總召")
 
 
 # 「8小組(每組4人)」「8 小隊，每隊 4 人」：程式直接算參加人數（小模型常漏掉要計算的人數）
@@ -785,9 +791,10 @@ def _role(role: str, r: _RoleRow, lines: list[_Line]) -> RoleCount:
     if r.inferred:
         out.status = "inferred"
         out.note = out.note or "由文件推算"
-    elif (str(r.count) not in _numbers(r.quote) and _in_text(role, [r.quote])
+    elif (r.kind != "participant" and str(r.count) not in _numbers(r.quote) and _in_text(role, [r.quote])
           and _listed_count(r.quote) == r.count):
-        # 「攝影組   敏坊、奎銘」：模型數了名單卻沒標 inferred；名單人數對得上就當推算值
+        # 「攝影組   敏坊、奎銘」：模型數了名單卻沒標 inferred；名單人數對得上就當推算值。
+        # 只用在工作人員這類角色：參加者通常不列姓名，且模型會把工作組誤標成參加者
         out.status, out.note = "inferred", f"依名單人數計算（{r.count} 人）"
     elif str(r.count) not in _numbers(r.quote):
         out.status, out.note = "unverified", "人數不在引文中"
