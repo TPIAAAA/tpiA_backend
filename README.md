@@ -640,9 +640,9 @@ CORS_ORIGINS=http://localhost:3000
 - 真實個資、企劃內部文件與密鑰不得提交 Git 或傳給未核准的模型。
 - digiRunner 與應用層各自負責不同安全邊界；Gateway 不取代資料授權。
 - 真實部署前必須更換 `.env` 範例密碼、使用 TLS、最小權限、密鑰輪替與映像掃描。
-- `POST /api/v1/documents/knowledge` 會在 HTTP 請求內同步呼叫 LLM（單次呼叫 timeout 預設 600 秒），目前沒有授權與請求限制。對外部署前必須確認：
-  - **授權**：呼叫端需經驗證，並能追溯是誰上傳、誰可讀取結果。
-  - **請求限制**：每位使用者的頻率、同時執行數與 LLM 用量上限；上傳大小目前只有應用層 20 MB 檢查。
+- `POST /api/v1/documents/knowledge` 會在 HTTP 請求內同步呼叫 LLM（單次呼叫 timeout 預設 600 秒），目前**有基本請求限制、沒有授權**。對外部署前必須確認：
+  - **授權**：預定由 digiRunner Gateway 負責，尚未實作；呼叫端需經驗證，並能追溯是誰上傳、誰可讀取結果。
+  - **請求限制**：已有第一版（`app/api/limits.py`）——全 API 同時最多 `KNOWLEDGE_MAX_CONCURRENT`（預設 2）個請求，每個來源 IP 每小時最多 `KNOWLEDGE_HOURLY_LIMIT`（預設 10）次，超過回 429 與 `Retry-After`，不排隊。計數在記憶體，只在單一 API 程序下正確、重啟歸零；經 Gateway 轉送時所有人共用 Gateway 的 IP 額度。授權完成後應改為依使用者計算，並加上 LLM 用量（token）上限。上傳大小只有應用層 20 MB 檢查。
   - **背景任務**：改為回傳 202 與任務 id，由 Celery worker 執行並提供狀態查詢（可比照 `/experiments`）、逾時、重試與取消；結果含企劃書原文，需訂保存期限。
 
 更多細節請閱讀：

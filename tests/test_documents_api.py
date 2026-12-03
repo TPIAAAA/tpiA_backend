@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.documents import get_llm
+from app.api.limits import RateLimiter, get_knowledge_limiter
 from app.llm.adapter import LLMError
 from app.main import app
 from tests.test_knowledge import PLAN, FakeLLM
@@ -11,6 +12,8 @@ from tests.test_knowledge import PLAN, FakeLLM
 
 @pytest.fixture
 def client():
+    limiter = RateLimiter(max_concurrent=2, hourly_limit=100)  # 每個測試用新的額度，互不影響
+    app.dependency_overrides[get_knowledge_limiter] = lambda: limiter
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()

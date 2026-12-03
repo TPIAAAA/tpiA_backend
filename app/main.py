@@ -16,6 +16,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Plan2Sim API (Starter)", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
-                   allow_methods=["GET", "POST", "PUT", "OPTIONS"], allow_headers=["*"])
+                   allow_methods=["GET", "POST", "PUT", "OPTIONS"], allow_headers=["*"],
+                   expose_headers=["Retry-After"])  # 讓前端讀得到 429 的等待秒數
 app.include_router(router)
 app.include_router(documents_router)

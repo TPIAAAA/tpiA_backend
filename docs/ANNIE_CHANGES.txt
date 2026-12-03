@@ -277,7 +277,7 @@ A  tests/test_student_d.py
   （19 個活動的企劃書模型中，32 人只有 8 人待到最後）；門檻是程式常數。
 - Agent 不影響活動時間；沒有每人容量、人龍、空間、DISPATCH。
 - 知識庫 [待查證] 的值會擋下編譯；待查證的場地若不在場地表，確認後可能再要求補容量。
-- POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權與請求限制。
+- POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權；請求限制只有第一版（見第十六節）。
 - 一個活動只能對應一個場地。（角色人數已會自動帶入 agents，見第十一節）
 - 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
@@ -396,3 +396,18 @@ A  tests/test_student_d.py
   Modal 是公開 CA 憑證，不受影響。
 - 驗證：測試 378 通過、4 跳過，無棄用警告；乾淨 3.14 映像檔（未安裝 httpx）測試通過，HTTPS 請求正常。
   尚未對真實 Modal LLM 實測。
+
+
+十六、knowledge 端點的請求限制（12-03）
+---------------------------------------
+- 原因：每次請求都用 Modal GPU，Modal 沒設容器上限，大量請求會多開 GPU、增加費用。
+- 團隊決定：這次只做請求限制，授權留給 digiRunner Gateway；計數放在記憶體。
+- app/api/limits.py（新增）：RateLimiter，兩層限制，超過回 429＋Retry-After，不排隊。
+  - 併發：全 API 同時最多 KNOWLEDGE_MAX_CONCURRENT 個（預設 2）。
+  - 頻率：每個來源 IP 最近一小時最多 KNOWLEDGE_HOURLY_LIMIT 次（預設 10，滑動視窗）。
+  - 檔案通過讀取檢查後才計次；讀不到時程（422）與 LLM 失敗也算。因忙碌被拒的不計次。
+- app/api/documents.py 接上限制；config、.env.example、docker-compose.yml 加兩個設定；
+  CORS 開放 Retry-After header 給前端讀取。
+- 限制：只在單一 API 程序下正確、重啟歸零；經 Gateway 轉送時所有人共用 Gateway 的 IP 額度。
+- 測試：tests/test_rate_limit.py 新增 13 個；全部 389 通過、4 跳過。
+  另以 uvicorn 實測：上限 2 時第三次回 429、Retry-After 3600。

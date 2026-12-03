@@ -14,3 +14,7 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL") or "Qwen/Qwen2.5-7B-Instruct"
 LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or "600")
 LLM_LOG_DIR = os.getenv("LLM_LOG_DIR") or None
+
+# POST /api/v1/documents/knowledge 的請求限制（見 app/api/limits.py）
+KNOWLEDGE_MAX_CONCURRENT = int(os.getenv("KNOWLEDGE_MAX_CONCURRENT") or "2")  # 全 API 同時處理數
+KNOWLEDGE_HOURLY_LIMIT = int(os.getenv("KNOWLEDGE_HOURLY_LIMIT") or "10")  # 每個來源 IP 每小時次數

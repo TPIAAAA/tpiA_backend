@@ -5,6 +5,7 @@
 
 compile 成功後，前端可把回傳的 ``ir`` 直接送到 ``POST /api/v1/experiments`` 執行模擬。
 目前不寫入資料庫；上傳的檔案只在記憶體中處理。
+knowledge 有請求限制（併發與每 IP 每小時次數，見 ``app/api/limits.py``）；兩個端點都尚未有授權。
 """
 from __future__ import annotations
 
@@ -12,9 +13,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field, TypeAdapter, ValidationError
 
+from app.api.limits import RateLimiter, get_knowledge_limiter
 from app.compiler.compiler import Assumption, CompilationError, SimulationModelCompiler
 from app.documents.export import build_report
 from app.documents.loaders import (MAX_FILE_BYTES, SUPPORTED_SUFFIXES, DocumentLoadError,
@@ -42,12 +44,17 @@ class AssumptionIn(BaseModel):
 _ASSUMPTIONS = TypeAdapter(list[AssumptionIn])
 
 
-@router.post("/knowledge", summary="企劃書 → 知識庫 markdown（呼叫 LLM）")
-def build_knowledge(file: UploadFile = File(..., description=f"支援 {', '.join(SUPPORTED_SUFFIXES)}"),
-                    llm: StructuredLLM = Depends(get_llm)):
+@router.post("/knowledge", summary="企劃書 → 知識庫 markdown（呼叫 LLM）",
+             responses={429: {"description": "超過請求限制（同時處理數或每小時次數）；見 Retry-After header"}})
+def build_knowledge(request: Request,
+                    file: UploadFile = File(..., description=f"支援 {', '.join(SUPPORTED_SUFFIXES)}"),
+                    llm: StructuredLLM = Depends(get_llm),
+                    limiter: RateLimiter = Depends(get_knowledge_limiter)):
     document = _load_upload(file)
+    client = request.client.host if request.client else "unknown"
     try:
-        result = generate_knowledge_base(document, llm)
+        with limiter.slot(client):
+            result = generate_knowledge_base(document, llm)
     except ScheduleError as exc:
         raise HTTPException(422, detail=str(exc)) from exc
     except LLMError as exc:
