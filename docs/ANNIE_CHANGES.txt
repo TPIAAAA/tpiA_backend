@@ -2,11 +2,12 @@ Annie 分支改動紀錄
 ==================
 
 比較基準：origin/main（ed99f98，2026-11-18）
-記錄到　：Annie 3df70e9（2026-12-03）
-規模　　：95 個檔案，新增 69 個、修改 26 個（23798 行新增、216 行刪除；含本檔）。
+記錄到　：Annie 9be4a4d（2026-12-03）
+規模　　：95 個檔案，新增 69 個、修改 26 個（24042 行新增、219 行刪除；含本檔）。
           不含 .archify/（46 個檔案改名）、.agents/ 與 skills-lock.json（Archify skill 檔案）。
-測試　　：SQLite 445 通過、4 跳過（MySQL 專用，見第二十節）；MySQL 8.4 436 個全部通過（3df70e9 時，Python 3.14）。
-          3df70e9 的 GitHub CI 三個 job 都通過（Python 3.14、3.15 + SQLite；Python 3.14 + MySQL 8.4）。
+測試　　：SQLite 445 通過、4 跳過（MySQL 專用）；本機 Python 3.14。
+          9be4a4d 的 GitHub CI 三個 job 都通過（Python 3.14、3.15 + SQLite；Python 3.14 + MySQL 8.4），
+          push 與 pull request 兩次執行皆同。MySQL 8.4 測試數最後一次記錄是 3df70e9 時的 436 個全部通過。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
 114306064 的部分 commit 以 Claude Code 協助完成，commit 訊息有標註。
