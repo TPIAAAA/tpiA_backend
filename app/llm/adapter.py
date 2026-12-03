@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -68,6 +69,8 @@ class ModalLLMAdapter:
     max_retries: int = 4
     client: httpx2.Client | None = None
     calls: list[LLMCallRecord] = field(default_factory=list)
+    # 知識庫會同時送出多個請求（app/knowledge/generator.py）；記錄與寫 log 要一個一個來，避免 JSONL 行交錯
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 
     def generate_json(self, purpose: str, context: dict, schema_name: str,
                       schema: dict | None = None) -> dict:
@@ -111,8 +114,9 @@ class ModalLLMAdapter:
             prompt_sha256=prompt_hash, latency_s=round(latency, 3),
             input_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("completion_tokens"),
         )
-        self.calls.append(record)
-        self._log(record, body, result)
+        with self._lock:
+            self.calls.append(record)
+            self._log(record, body, result)
         return result
 
     # ------------------------------------------------------------ internals

@@ -372,3 +372,78 @@ def test_no_roles_leaves_a_fill_in_note_and_compiles_without_agents(tmp_path):
     assert result.kb.roles == [] and "## Agents" in md and "文件沒有寫出角色人數" in md
     assert compiled.ir.agents == []
     assert [d.item for d in result.kb.required_data if "人數" in d.item] == ["預計參加人數", "工作人員人數（各角色）"]
+
+
+# ---------------------------------------------------------------- 同時呼叫、名單人數、分組人數、簡體字
+
+
+class SlowLLM(FakeLLM):
+    """每次呼叫等一下，記錄同時進行的最大請求數。"""
+
+    def __init__(self, **kw):
+        super().__init__(**kw)
+        import threading
+        self.lock, self.active, self.peak = threading.Lock(), 0, 0
+
+    def generate_json(self, *a, **k):
+        import time
+        with self.lock:
+            self.active += 1
+            self.peak = max(self.peak, self.active)
+        time.sleep(0.05)
+        try:
+            return super().generate_json(*a, **k)
+        finally:
+            with self.lock:
+                self.active -= 1
+
+
+def test_llm_calls_run_concurrently_with_the_same_result():
+    doc = load_bytes(CAMP.encode(), "camp.txt")
+    slow = SlowLLM(roles=CAMP_ROLES)
+    result = generate_knowledge_base(doc, slow)
+    _, _, plain = _generate(CAMP, roles=CAMP_ROLES)
+    assert slow.peak > 1
+    assert result.kb == plain.kb and result.downgraded == plain.downgraded
+    # raw 依固定順序：時程 → 各區段 → 角色 → 風險 → 情境（和逐次呼叫時相同）
+    order = [k.split("[")[0].split(".")[0] for k in result.raw]
+    stages = ["timeline", "overview", "human_resources+equipment", "budget+constraints",
+              "participant_profiles+contingency", "roles", "risks", "scenario"]
+    seen = list(dict.fromkeys(order))
+    assert seen == [s for s in stages if s in seen] and {"timeline", "roles", "scenario"} <= set(seen)
+    assert list(result.raw) == list(plain.raw)
+
+
+def test_role_count_from_name_list_is_inferred():
+    plan = CAMP + "攝影組   敏坊、奎銘\n"
+    _, _, result = _generate(plan, roles=[
+        {"role": "攝影組", "kind": "staff", "count": 2, "quote": "攝影組   敏坊、奎銘"},
+        {"role": "始業式", "kind": "staff", "count": 2, "quote": "攝影組   敏坊、奎銘"},  # 角色不在引文
+        {"role": "美宣組", "kind": "staff", "count": 3, "quote": "攝影組   敏坊、奎銘"}])  # 名單人數不符
+    by_role = {r.role: r for r in result.kb.roles}
+    assert (by_role["攝影組"].status, by_role["攝影組"].note) == ("inferred", "依名單人數計算（2 人）")
+    assert by_role["始業式"].status == "unverified" and by_role["美宣組"].status == "unverified"
+
+
+def test_participants_computed_from_group_size_when_model_misses_them():
+    roles = [{"role": "家長", "kind": "participant", "count": 50, "quote": "家長 50 人"},  # 原文沒有 → 未核實
+             {"role": "隊輔", "kind": "staff", "count": 16, "quote": "隊輔共 16 人"}]
+    _, _, result = _generate(CAMP, roles=roles)
+    group = next(r for r in result.kb.roles if r.role == "參與者")
+    assert (group.kind, group.count, group.status, group.quote) == ("participant", 32, "inferred", "8小組(每組4人)")
+    assert not any(d.item == "預計參加人數" for d in result.kb.required_data)
+    # 模型已找到核對過的參與者人數時，不另外加
+    _, _, with_model = _generate(CAMP, roles=CAMP_ROLES)
+    assert not any(r.role == "參與者" for r in with_model.kb.roles)
+
+
+def test_conflicting_group_sizes_are_not_multiplied():
+    _, _, result = _generate(CAMP + "另有 6 組（每組 5 人）\n", roles=[])
+    assert not any(r.kind == "participant" for r in result.kb.roles)
+
+
+def test_simplified_quotes_match_traditional_document():
+    items = {**ITEMS, "麥克風": ("2", "麦克风*2", False), "負責統籌的組別": ("策劃組", "策畫組：主任、老師", False)}
+    _, _, result = _generate(CAMP + "器材：麥克風*2\n策畫組：主任、老師\n", items=items)
+    assert _label(result.kb.equipment, "Microphones").status == "confirmed"
+    assert _label(result.kb.human_resources, "Event Coordinators").status == "confirmed"
