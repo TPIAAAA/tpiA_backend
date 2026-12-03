@@ -113,6 +113,13 @@ def test_topics_parameter_still_overrides_config():
     ({"group_member_corr": {"walking_speed_mps": 1.5}}, "0~1"),
     ({"group_size_weights": {0: 1.0}}, "人數"),
     ({"roles": {"staff": {"attributes": {"experience_level": None}}}}, "median_by"),
+    # 打錯的欄位不可被默默忽略（否則照預設值執行，使用者以為設定生效）
+    ({"typo_field": 1}, "typo_field"),
+    ({"roles": {"staff": {"atributes": {}}}}, "atributes"),
+    ({"roles": {"staff": {"attributes": {"service_time_mean_min": {"distribution": "fixed"}}}}}, "distribution"),
+    ({"roles": {"participant": {"segments": {"x": {"weight": 1, "wieght": 2}}}}}, "wieght"),
+    ({"roles": {"participant": {"segments": {"x": {"weight": 1, "attributes": {
+        "walking_speed_mps": {"mena": 1.0}}}}}}}, "mena"),
 ])
 def test_invalid_config_rejected(overrides, match):
     with pytest.raises(ValidationError, match=match):

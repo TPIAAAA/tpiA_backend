@@ -20,8 +20,12 @@ from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import (
-    BaseModel, Field, PrivateAttr, ValidationError, field_validator, model_validator,
+    BaseModel, ConfigDict, Field, PrivateAttr, ValidationError, field_validator, model_validator,
 )
+
+# 設定的每一層都拒絕不認得的欄位：覆蓋（with_overrides）或設定檔打錯字時直接報錯，
+# 不會被默默忽略而照預設值執行（behavior_params 由 AgentRuntime 檢查）。
+_STRICT = ConfigDict(extra="forbid")
 
 # 以標準常態 z 為基礎的分布，可以做組內相關
 Z_DISTS = {"normal", "lognormal", "probit"}
@@ -42,6 +46,8 @@ def normalize_role(role: str) -> str:
 
 class AttrSpec(BaseModel):
     """一個特徵怎麼產生。"""
+    model_config = _STRICT
+
     dist: Literal["normal", "lognormal", "probit", "beta", "categorical", "dirichlet"]
     mean: float | None = None
     sd: float | None = Field(default=None, gt=0)
@@ -109,6 +115,8 @@ def _check_size_weights(weights: dict[int, float], where: str) -> None:
 
 class SegmentSpec(BaseModel):
     """角色裡的一個族群，例如參與者中的「學生」「帶小孩同行」「需要行動協助」。"""
+    model_config = _STRICT
+
     weight: float = Field(gt=0)        # 此族群佔該角色「人數」的比例（會自動正規化）
     description: str = ""
     # 對角色基本特徵的覆蓋（只寫要改的參數）；也可以新增特徵，或設 None 刪除
@@ -118,6 +126,8 @@ class SegmentSpec(BaseModel):
 
 class RoleSpec(BaseModel):
     """一種角色會產生哪些特徵（依順序產生，median_by 只能參照前面的特徵）。"""
+    model_config = _STRICT
+
     attributes: dict[str, AttrSpec]
     grouping: Literal["groups", "teams"] | None = None  # groups：結伴小組；teams：依序分隊
     # 族群分層：grouping="groups" 時以小組為單位分配（同組同族群），否則以個人為單位
@@ -164,6 +174,8 @@ class RoleSpec(BaseModel):
 
 
 class PopulationConfig(BaseModel):
+    model_config = _STRICT
+
     name: str
     description: str = ""
     calibrated: bool = False

@@ -751,6 +751,7 @@ python -m app.experiments.study --model my_plan.ir.json --out my_plan.report.jso
 
 - `--assume 欄位=值`：補上文件缺少的值，可重複使用
 - `--allow-incomplete`：時程讀不出來或活動少於 2 個時仍繼續（預設會停止）
+- `--no-infer-dependencies`：不推論單線時程的前置活動（見下方 API 說明）
 - `--default-capacity N`：文件沒寫場地容量時，假設每個場地同時容納 N 個活動（僅供測試）
 - 也可以直接對原始企劃書執行 `try_compile.py <檔案> --llm`，跳過知識庫步驟
 
@@ -772,6 +773,7 @@ curl -F "file=@my_plan.knowledge.md" \
 ```
 
 - compile 成功時回傳 `ir`、`model_hash`、`needs_review`（推論／估計／人工假設，需請使用者確認）、`warnings`、`report`。
+- **前置活動推論**：文件沒寫任何前置活動、且時程是單線（依開始時間排序後不重疊）時，每個活動推論為依賴前一個活動（`inferred`，列在 `needs_review`），延誤會沿時程往後傳。時程有重疊時不推論，`warnings` 會有 `dependencies_not_inferred`；文件有寫前置活動時完全照文件。不成立的連結以 assumption 把 `activities.<id>.depends_on` 設為 `[]`；整個關掉用表單欄位 `infer_dependencies=false`。
 - 將 `ir` 作為 `model` 送到 `POST /api/v1/experiments` 即可執行模擬。
 - 錯誤碼：
   - 415：不支援的檔案格式

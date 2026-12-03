@@ -5,7 +5,7 @@ Annie 分支改動紀錄
 記錄到　：Annie 3df70e9（2026-12-03）
 規模　　：95 個檔案，新增 69 個、修改 26 個（23798 行新增、216 行刪除；含本檔）。
           不含 .archify/（46 個檔案改名）、.agents/ 與 skills-lock.json（Archify skill 檔案）。
-測試　　：SQLite 432 通過、4 跳過（MySQL 專用）；MySQL 8.4 436 個全部通過（Python 3.14）。
+測試　　：SQLite 444 通過、4 跳過（MySQL 專用，見第二十節）；MySQL 8.4 436 個全部通過（3df70e9 時，Python 3.14）。
           3df70e9 的 GitHub CI 三個 job 都通過（Python 3.14、3.15 + SQLite；Python 3.14 + MySQL 8.4）。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
@@ -285,7 +285,8 @@ A  tests/test_student_d.py
 - 知識庫 [待查證] 的值會擋下編譯；待查證的場地若不在場地表，確認後可能再要求補容量。
 - POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權；請求限制只有第一版（見第十六節）。
 - 一個活動只能對應一個場地。（角色人數已會自動帶入 agents，見第十一節）
-- 企劃書編譯出的模型通常沒有活動依賴，延誤只會在同場地的活動間傳遞。
+- 企劃書編譯出的模型：單線時程會推論「依賴前一個活動」（見第二十節）；有平行時段的時程仍沒有依賴，
+  延誤只會在同場地的活動間傳遞。休息時段被當成固定長度的活動，不會吸收延誤。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
 - 最佳化只調整容量，未使用 OR-Tools。
 - Agent 世界與研究的 API 只有第一版（見第十七節）：沒有授權、列表、取消、刪除與保存期限。
@@ -460,3 +461,36 @@ A  tests/test_student_d.py
 - docs/MODAL_LLM.md：預設 GPU 為 L4、A10、L40S 依序嘗試；同時請求超過 32 個時，
   因為沒有 max_containers，Modal 會再開新的 GPU 容器（原本寫「排隊」，會低估費用）。
 - 只改文件，未改程式。
+
+
+二十、以實際企劃書跑完整流程後的修正（12-03）
+---------------------------------------------
+以 my_plan.qwen.knowledge.md（補 4 個 assumption、手動加 Agents 表：學員 32、staff 32）走完
+compile → /experiments → /agent-runs（conference、camp × engine、agents）→ /studies，找到兩個問題：
+
+1. 編譯出的模型沒有前置活動，延誤不會往後傳
+   - 現象：延誤 15 個活動中的任一個 15 分鐘，makespan 都不變；13 個情境的 total_delay 剛好是 baseline＋15。
+     最佳化唯一的建議是「崙暉樓容量 +1」（讓始業式與團康遊戲同時進行，對同一批學員不成立）。
+     schedule=agents 時報到延長到 44 分，始業式仍在 25 分開始。
+   - 修正（app/compiler/compiler.py）：文件沒寫任何前置活動、且時程是單線（依開始時間排序後不重疊）時，
+     每個活動推論為依賴前一個活動，origin=inferred_rule、status=inferred，列入 needs_review，來源是兩個活動的時間。
+     時程有重疊時不推論，warning code dependencies_not_inferred；文件有寫前置活動時完全照文件。
+     assumption 指定的 depends_on 優先（設 [] 可切斷單一連結）。
+   - 關閉：SimulationModelCompiler(infer_sequential_dependencies=False)、
+     POST /documents/compile 的表單欄位 infer_dependencies=false、try_compile.py --no-infer-dependencies。
+   - 行為改變：同一份企劃書的 IR 與 model_hash 會不同。實際企劃書的研究（200 次）：
+     baseline makespan 510.7 → 534.8、total_delay 8.7 → 264.9（時程沒有空檔，超時會一路累積）；
+     最佳化不再提出容量建議；壓力情境的「延後開始」只剩第一個活動（情境產生器只對沒有前置活動的活動產生）。
+
+2. population_overrides 打錯欄位會被默默忽略
+   - 現象：{"typo_field": 1}、分布寫成 distribution（應為 dist）都回 202，照預設值執行。
+   - 修正（app/agents/population_config.py）：AttrSpec、SegmentSpec、RoleSpec、PopulationConfig 改為
+     extra="forbid"；with_overrides、設定檔、API 都會回錯誤並指出路徑（API 422）。內建 preset 都通過。
+     behavior_params 原本就由 AgentRuntime 檢查。
+   - 行為改變：含多餘欄位的自訂設定檔現在會載入失敗。
+
+測試：tests/test_documents_compiler.py 新增 5 個、test_documents_api.py 1 個、test_population_config.py 5 個、
+test_runs_api.py 1 個；SQLite 444 通過、4 跳過。
+
+尚未處理（同一次實測發現）：API 不能傳入已存的 profiles；這份企劃書沒有平行選項，興趣不起作用；
+/agent-runs/{id}/agents 沒有 role；/studies 不含 Agent；休息時段不吸收延誤。

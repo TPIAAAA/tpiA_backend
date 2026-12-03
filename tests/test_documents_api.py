@@ -93,3 +93,21 @@ def test_knowledge_endpoint_rejects_unreadable_schedule(client):
 def test_openapi_lists_document_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
     assert "/api/v1/documents/knowledge" in paths and "/api/v1/documents/compile" in paths
+
+
+def test_compile_infers_dependencies_unless_disabled(client):
+    md = ("| 活動 | 開始時間 | 時長(分鐘) |\n|---|---|---|\n"
+          "| 報到 | 09:00 | 20 |\n| 始業式 | 09:20 | 30 |\n")
+    files = {"file": ("plan.md", md.encode(), "text/markdown")}
+    on = client.post("/api/v1/documents/compile", files=files, data={"assumptions": '[{"field_path":"name","value":"營隊","rationale":"x"}]'})
+    assert on.status_code == 200, on.text
+    assert {a["id"]: a["depends_on"] for a in on.json()["ir"]["activities"]} == {"報到": [], "始業式": ["報到"]}
+    review = {r["field_path"]: r for r in on.json()["needs_review"]}
+    assert review["activities.始業式.depends_on"]["status"] == "inferred"
+    assert "單線時程" in review["activities.始業式.depends_on"]["rationale"]
+
+    off = client.post("/api/v1/documents/compile", files=files,
+                      data={"assumptions": '[{"field_path":"name","value":"營隊","rationale":"x"}]',
+                            "infer_dependencies": "false"})
+    assert off.status_code == 200, off.text
+    assert all(a["depends_on"] == [] for a in off.json()["ir"]["activities"])

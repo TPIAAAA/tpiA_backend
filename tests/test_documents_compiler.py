@@ -461,3 +461,65 @@ def test_llm_cannot_upgrade_unverified_line(tmp_path):
     path = _write(tmp_path, "kb.md", "人數：8 [待查證]\n")
     facts = DocumentParser([LLMFactExtractor(LLM())]).parse(str(path))
     assert [f.status for f in facts if f.field_path == "agents.staff.count"] == ["unverified"]
+
+
+# ---------------------------------------------------------------- 單線時程的依賴推論
+
+
+def _timeline(*rows, deps=None):
+    """rows：(活動, 開始, 時長)；deps：{活動: 前置清單}（文件寫出的前置活動）。"""
+    facts = [_fact("name", "營隊")]
+    for aid, start, dur in rows:
+        facts += [_fact(f"activities.{aid}.planned_start_min", start, text=f"{aid} {start}"),
+                  _fact(f"activities.{aid}.duration_min", dur)]
+    for aid, dep in (deps or {}).items():
+        facts.append(_fact(f"activities.{aid}.depends_on", dep))
+    return facts
+
+
+SEQ = [("報到", 0, 25), ("始業式", 25, 20), ("午餐", 60, 60), ("歸賦", 120, 15)]  # 45–60 有空檔也算單線
+
+
+def test_sequential_timeline_infers_previous_activity_dependency():
+    result = SimulationModelCompiler().compile_with_report(_timeline(*SEQ))
+    deps = {a.id: a.depends_on for a in result.ir.activities}
+    assert deps == {"報到": [], "始業式": ["報到"], "午餐": ["始業式"], "歸賦": ["午餐"]}
+    res = result.resolutions["activities.始業式.depends_on"]
+    assert (res.origin, res.status) == ("inferred_rule", "inferred")
+    assert {s.source_text for s in res.sources} == {"報到 0", "始業式 25"}
+    assert "activities.始業式.depends_on" in {r.field_path for r in result.needs_review}
+    assert result.resolutions["activities.報到.depends_on"].origin == "default"
+    assert result.warnings == []
+
+
+def test_inferred_dependency_propagates_delay_in_engine():
+    ir = SimulationModelCompiler().compile(_timeline(*SEQ))
+    ir.activities[0].duration_min = 40  # 報到多 15 分鐘
+    started = {e.activity_id: e.sim_time_min for e in WorldEngine().run(ir).events
+               if e.event_type == "ACTIVITY_STARTED"}
+    assert started == {"報到": 0, "始業式": 40, "午餐": 60, "歸賦": 120}  # 午餐前的空檔吸收了延誤
+
+    plain = SimulationModelCompiler(infer_sequential_dependencies=False).compile(_timeline(*SEQ))
+    assert all(a.depends_on == [] for a in plain.activities)
+
+
+def test_overlapping_timeline_is_not_chained_and_warns():
+    result = SimulationModelCompiler().compile_with_report(
+        _timeline(("A", 0, 30), ("B", 20, 10), ("C", 40, 10)))
+    assert all(a.depends_on == [] for a in result.ir.activities)
+    assert [(w.field_path, w.code) for w in result.warnings] == [("activities", "dependencies_not_inferred")]
+    assert "A 與 B" in result.warnings[0].message
+
+
+def test_document_dependencies_disable_inference():
+    result = SimulationModelCompiler().compile_with_report(_timeline(*SEQ, deps={"午餐": ["報到"]}))
+    deps = {a.id: a.depends_on for a in result.ir.activities}
+    assert deps == {"報到": [], "始業式": [], "午餐": ["報到"], "歸賦": []}
+
+
+def test_assumption_cuts_single_inferred_link():
+    result = SimulationModelCompiler().compile_with_report(
+        _timeline(*SEQ), [Assumption("activities.午餐.depends_on", [], "午餐不必等始業式結束")])
+    deps = {a.id: a.depends_on for a in result.ir.activities}
+    assert deps == {"報到": [], "始業式": ["報到"], "午餐": [], "歸賦": ["午餐"]}
+    assert result.resolutions["activities.午餐.depends_on"].status == "assumed"

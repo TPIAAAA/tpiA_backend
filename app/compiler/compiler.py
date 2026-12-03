@@ -7,7 +7,10 @@
 3. 必填欄位（name、資源容量、活動開始／時長、角色人數）沒有值時，
    只能由使用者明確提供的 ``Assumption`` 補上，否則編譯失敗並列出全部缺漏。
 4. 選填欄位（活動資源、前置活動、行為模組）沒有值時用空值預設，並在報告中標示。
-5. 每個 IR 欄位都留下 provenance（來源 EvidenceSpan 或 Assumption 理由），
+5. 文件沒有寫任何前置活動、且時程是單線（依開始時間排序後不重疊）時，
+   每個活動推論為依賴前一個活動（inferred，列入 needs_review）；有重疊時不推論並給 warning。
+   可用 ``SimulationModelCompiler(infer_sequential_dependencies=False)`` 關閉。
+6. 每個 IR 欄位都留下 provenance（來源 EvidenceSpan 或 Assumption 理由），
    以及 model_hash，方便實驗重現與 UI 顯示「哪些值還需要人工確認」。
 
 ``compile()`` 維持原介面回傳 ``EventSimIR``；需要報告時用 ``compile_with_report()``。
@@ -46,7 +49,7 @@ class Assumption:
 class FieldResolution:
     field_path: str
     value: object
-    origin: str  # fact / assumption / default
+    origin: str  # fact / assumption / default / inferred_rule（編譯器依規則推論）
     status: str  # confirmed / inferred / estimated / assumed / default
     sources: list[EvidenceSpan] = field(default_factory=list)
     rationale: str | None = None
@@ -55,7 +58,7 @@ class FieldResolution:
 @dataclass
 class CompilationIssue:
     field_path: str
-    code: str  # missing / marked_missing / conflict / invalid_value / unknown_field / undefined_reference / ir_invalid / superseded / overridden / unverified
+    code: str  # missing / marked_missing / conflict / invalid_value / unknown_field / undefined_reference / ir_invalid / superseded / overridden / unverified / dependencies_not_inferred
     message: str
     sources: list[EvidenceSpan] = field(default_factory=list)
 
@@ -81,6 +84,10 @@ class CompilationResult:
 
 
 class SimulationModelCompiler:
+    def __init__(self, infer_sequential_dependencies: bool = True):
+        """infer_sequential_dependencies：見 ``_infer_sequence``；False 時完全照文件，不推論依賴。"""
+        self.infer_sequential_dependencies = infer_sequential_dependencies
+
     def compile(self, facts: list[ExtractedFact]) -> EventSimIR:
         return self.compile_with_report(facts).ir
 
@@ -165,6 +172,9 @@ class SimulationModelCompiler:
         if errors:
             raise CompilationError(errors)
 
+        if self.infer_sequential_dependencies:
+            self._infer_sequence(activities, resolutions, warnings)
+
         ir.update(resources=resources, activities=activities, agents=agents)
         try:
             model = EventSimIR.model_validate(ir)
@@ -242,6 +252,46 @@ class SimulationModelCompiler:
             return None
         return FieldResolution(path, value, "fact", best[0][0].status,
                                sources=_dedupe([f.source for f, _ in best]))
+
+    @staticmethod
+    def _infer_sequence(activities: list[dict], resolutions: dict[str, FieldResolution],
+                        warnings: list[CompilationIssue]) -> None:
+        """單線時程：每個活動依賴前一個活動（標 inferred，需人工確認）。
+
+        企劃書的時程表通常是「全體依序進行」，但不會寫前置活動；沒有依賴時，
+        延誤只會在同場地的活動之間傳遞，前一段晚結束、下一段仍照預定時間開始（同一批人同時在兩處）。
+
+        只在下列條件都成立時推論：
+        - 文件沒有任何前置活動（有寫就完全照文件，不混用）；
+        - 依預定開始時間排序後，每個活動都在前一個結束時或之後才開始（有重疊代表平行進行，不是單線）。
+        已由 Assumption 指定 depends_on 的活動不會被改動，例如以 ``depends_on=[]`` 切斷單一連結。
+        """
+        if len(activities) < 2:
+            return
+        dep_res = {a["id"]: resolutions[make_path("activities", a["id"], "depends_on")] for a in activities}
+        if any(r.origin == "fact" for r in dep_res.values()):
+            return
+        ordered = sorted(activities, key=lambda a: a["planned_start_min"])  # 穩定排序：同時開始時保持文件順序
+        overlaps = [(prev["id"], cur["id"]) for prev, cur in zip(ordered, ordered[1:])
+                    if cur["planned_start_min"] < prev["planned_start_min"] + prev["duration_min"] - 1e-9]
+        if overlaps:
+            warnings.append(CompilationIssue(
+                "activities", "dependencies_not_inferred",
+                "時程有重疊的活動（" + "、".join(f"{a} 與 {b}" for a, b in overlaps[:3])
+                + ("…" if len(overlaps) > 3 else "") + "），不是單線流程，未自動推論前置活動；"
+                "延誤只會在同場地的活動之間傳遞，需要時請以 Assumption 指定 depends_on"))
+            return
+        for prev, cur in zip(ordered, ordered[1:]):
+            path = make_path("activities", cur["id"], "depends_on")
+            if dep_res[cur["id"]].origin != "default":
+                continue  # Assumption 指定的值優先
+            cur["depends_on"] = [prev["id"]]
+            resolutions[path] = FieldResolution(
+                path, [prev["id"]], "inferred_rule", "inferred",
+                sources=_dedupe(resolutions[make_path("activities", prev["id"], "planned_start_min")].sources
+                                + resolutions[make_path("activities", cur["id"], "planned_start_min")].sources),
+                rationale=f"單線時程：{prev['id']} 結束後才開始（編譯器推論；"
+                          f"不成立時以 Assumption 把 {path} 設為 []）")
 
     @staticmethod
     def _sources(resolutions, path) -> list[EvidenceSpan]:

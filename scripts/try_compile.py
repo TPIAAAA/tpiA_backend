@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--json", help="另外把編譯出的 IR 單獨存成 JSON 檔")
     ap.add_argument("--save", help="完整讀取結果的 JSON 路徑（預設：<檔名>.extraction.json，放在企劃書旁邊）")
     ap.add_argument("--allow-incomplete", action="store_true", help="活動少於 2 個時仍繼續模擬")
+    ap.add_argument("--no-infer-dependencies", action="store_true",
+                    help="不推論單線時程的前置活動（預設：文件沒寫前置活動且時程不重疊時，每個活動依賴前一個）")
     args = ap.parse_args()
 
     doc = load_document(args.file)
@@ -74,7 +76,7 @@ def main():
         for r in llm_extractor.rejections:
             print(f"  {r.reason}：{json.dumps(r.raw, ensure_ascii=False)[:120]}")
 
-    compiler = SimulationModelCompiler()
+    compiler = SimulationModelCompiler(infer_sequential_dependencies=not args.no_infer_dependencies)
     assumptions = []
     for item in args.assume:
         path, _, raw = item.partition("=")

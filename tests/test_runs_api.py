@@ -88,6 +88,7 @@ def test_agent_run_schedule_agents_and_overrides(client):
     ({"schedule": "realtime"}, "schedule"),
     ({"seed": -1}, "seed"),
     ({"unknown_field": 1}, "unknown_field"),
+    ({"population_overrides": {"roles": {"staff": {"atributes": {}}}}}, "atributes"),
 ])
 def test_agent_run_rejects_bad_params(client, body, fragment):
     r = _post(client, "/api/v1/agent-runs", **body)

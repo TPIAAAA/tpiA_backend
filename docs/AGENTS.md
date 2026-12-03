@@ -191,6 +191,7 @@ gen = PopulationGenerator(config=cfg)
 - 比例表 `group_size_weights`、`weights`、`median_by` 會**整份取代**，不和原本的合併。
 - 值設成 `None` 代表刪除該欄位。
 - 設定不合法時（缺參數、相關係數超出 0–1、對 beta 分布設組內相關、對照到不存在的角色等），會在載入時就丟出 `ValidationError`。
+- 不認得的欄位（打錯字，例如 `atributes`、分布寫成 `distribution`）也會丟出 `ValidationError`，不會被默默忽略；`behavior_params` 的錯字在建立 `AgentRuntime` 時檢查。
 
 **新增角色**：不用改程式，在設定裡加一個角色，連同它的特徵和行為。範例見 [6.2 新增角色](#62-只改設定就新增角色)。
 

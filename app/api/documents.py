@@ -76,7 +76,9 @@ def build_knowledge(request: Request,
 @router.post("/compile", summary="知識庫 markdown（或其他文件）→ EventSimIR（只用規則，不呼叫 LLM）",
              responses={422: {"description": "缺值、衝突或不合法；detail.issues 列出所有問題"}})
 def compile_document(file: UploadFile = File(...),
-                     assumptions: str = Form("[]", description="JSON 陣列：[{field_path, value, rationale}]")):
+                     assumptions: str = Form("[]", description="JSON 陣列：[{field_path, value, rationale}]"),
+                     infer_dependencies: bool = Form(
+                         True, description="單線時程且文件沒寫前置活動時，推論每個活動依賴前一個（inferred）")):
     try:
         items = _ASSUMPTIONS.validate_json(assumptions)
         parsed = [Assumption(a.field_path, a.value, a.rationale, a.author) for a in items]
@@ -86,7 +88,8 @@ def compile_document(file: UploadFile = File(...),
     document = _load_upload(file)
     facts = DocumentParser().parse_document(document)
     try:
-        result = SimulationModelCompiler().compile_with_report(facts, parsed)
+        result = SimulationModelCompiler(infer_sequential_dependencies=infer_dependencies).compile_with_report(
+            facts, parsed)
     except CompilationError as exc:
         report = build_report(document, facts, error=exc, assumptions=parsed)
         raise HTTPException(422, detail={
