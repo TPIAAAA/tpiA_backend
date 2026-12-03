@@ -4,8 +4,8 @@ Annie 分支改動紀錄
 比較基準：origin/main（ed99f98，2026-11-18）
 記錄到　：Annie 0b0155c（2026-11-30），另加本次修改（第二節第 9 項）與本檔的更新
 規模　　：63 個檔案，新增 41 個、修改 22 個（9341 行新增、190 行刪除；含本檔）
-測試　　：288 個，Python 3.14 通過（SQLite）；本次未重跑 Python 3.11（463a0c3 的 264 個時曾通過）。
-          MySQL 整合測試與 CI 結果未確認。
+測試　　：373 個。本機 Python 3.14（SQLite）通過；170d097 的 GitHub CI 兩個 job 都通過
+          （Python 3.11 + SQLite，以及 Python 3.11 + MySQL 8.4 跑完整測試）。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
 114306064 的部分 commit 以 Claude Code 協助完成，commit 訊息有標註。
@@ -295,7 +295,7 @@ A  tests/test_student_d.py
 九、12-03 全分支合併
 --------------------
 併入 origin/main、Helen、JennieTien、Lele 的所有 commit（modal 原本就已在本分支）。
-合併後 344 個測試通過（Python 3.15，SQLite）。MySQL 整合測試與 CI 結果未確認。
+合併後 344 個測試通過（Python 3.15，SQLite）。MySQL 整合測試與 CI 已於 170d097 確認通過（見檔頭）。
 
 1. main（3d19471 md更動）：.archify 資料夾改名、docs/MODAL_LLM.md 一行。無衝突。
 
