@@ -459,3 +459,12 @@ def test_work_groups_mislabelled_as_participants_become_staff():
     assert (by_role["攝影組"].kind, by_role["攝影組"].status) == ("staff", "inferred")
     assert by_role["第一小組"].kind == "participant" and by_role["第一小組"].status == "unverified"
     assert by_role["參與者"].count == 32
+
+
+def test_unverified_roles_do_not_block_checked_headcount(tmp_path):
+    """真實企劃書：模型多列出「始業式 3」等非角色項目（待查證），不能讓已核對的 32 人也變待查證。"""
+    roles = CAMP_ROLES + [{"role": "始業式", "kind": "participant", "count": 3, "quote": "始業式 3 人"}]
+    _, _, result = _generate(CAMP, roles=roles)
+    md, compiled = _compile_markdown(tmp_path, result.kb)
+    assert "| participant | 32 | 學員 32（未採用待查證：始業式 3） | [推算：8 小組 × 4 人] |" in md
+    assert {a.role: a.count for a in compiled.ir.agents}["participant"] == 32

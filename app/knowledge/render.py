@@ -160,16 +160,23 @@ def render_markdown(kb: KnowledgeBase, *, source_name: str, version: str = "1.0"
 def agent_rows(roles: list[RoleCount]) -> list[tuple[str, int, str, Sourced]]:
     """同類型的文件角色加總成一列：(類型, 人數, 包含哪些角色, 來源)。
 
-    只有一個角色時沿用它的來源；多個角色的加總是計算出來的，最多算 inferred，
-    任何一個待查證，整列就待查證（編譯時會擋下，請人工核對）。
+    只有一個角色時沿用它的來源；多個角色的加總是計算出來的，最多算 inferred。
+    同類型有核對過（confirmed／inferred）的角色時只加總它們，待查證的列在 Includes 註明未採用：
+    小模型常多列出不是角色的項目（例如把「始業式」當成參加者），不能讓它們擋掉已核對的人數。
+    全部都待查證時，整列待查證（編譯時會擋下，請人工核對）。
     """
     out = []
     for kind in AGENT_KINDS:
         parts = [r for r in roles if r.kind == kind]
         if not parts:
             continue
+        checked = [r for r in parts if r.status in ("confirmed", "inferred")]
+        skipped = [r for r in parts if r not in checked] if checked else []
+        parts = checked or parts
         total = sum(r.count for r in parts)
         includes = "、".join(f"{r.role} {r.count}" for r in parts)
+        if skipped:
+            includes += "（未採用待查證：" + "、".join(f"{r.role} {r.count}" for r in skipped) + "）"
         if len(parts) == 1:
             src: Sourced = parts[0]
         else:
