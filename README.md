@@ -110,7 +110,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - 回傳 makespan、完成數、事件與各 activity 延誤。
 - 相同模型目前可得到一致的事件結果。
 
-`app/simulation/agent_world.py` 是疊在引擎之上的第一版 Agent 世界（ADR-008，提案）：先得到活動實際時間，Agent 再逐分鐘觀察、決策、驗證、執行。
+`app/simulation/agent_world.py` 是 Agent 世界（ADR-008，提案）：Agent 逐分鐘觀察、決策、驗證、執行。預設 `schedule="engine"` 由引擎決定活動時間；`schedule="agents"` 讓排隊與講者超時延後活動（雙向）。原本 `app/agents/sandbox.py` 的服務台隊伍、座位、DISPATCH、補報到與前置時間已整合進來。
 
 目前限制：
 
@@ -128,12 +128,12 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 
 - `PopulationGenerator`／`PopulationConfig`：可重現的人口，分布、小組、族群、角色都可設定；內建 `conference`、`camp`、`accompanying_children`、`mobility_assistance`、`campus_open_day`；需求型族群只調整步速與同行人數，不依身分假設個性（[研究界線](docs/RESEARCH_GUARDRAILS.md) 第 3 條）。
 - 參與者決策參數可用設定調整；提早離開與休息依活動時長換算機率（`leave_rate_per_hour`／`rest_rate_per_hour`）。
-- `sandbox.py`：所有 agent 走完整場活動的最小世界，報告延誤、隊伍、離開原因與異常警告。
+- `sandbox.py`：所有 agent 走完整場活動的最小世界（Helen 的參考實作）；功能已整合進 `app/simulation/agent_world.py`，新功能請加在 Agent 世界。
 - `ParticipantPolicy`、`StaffPolicy`、`ScheduledRolePolicy`（講者），由 `AgentRuntime` 依角色分派；支援中文角色名。
 - `ActionValidator`：檢查 agent ID、目的地、活動狀態、是否在現場、離場後不可行動、資源。
 - 行動欄位統一為 `payload.target`（ADR-007，提案）。
 - `archetypes.py`：LLM 產生人物原型與興趣，存檔後以 seed 分配；興趣會影響平行活動的選擇。
-- Agent 世界：抵達、移動、排隊、參加、休息、離場、小組跟隨 leader。
+- Agent 世界：抵達（含提早到的前置時間）、移動、報到服務台隊伍、座位上限、參加、休息、離場、小組跟隨 leader、隊長調度（DISPATCH）、補報到；可選擇讓 Agent 影響活動時間。
 
 ⬜ 尚未完成：
 
@@ -476,14 +476,32 @@ python -m app.experiments.study --model my_ir.json --out report.json \
 - 風險的因果鏈只是候選，反事實結果僅在本模型與假設下成立。
 - 尚未包含 Agent 行為；注入事件整場有效，不支援中途變動。
 
-### Agent 世界（第一版）
+### Agent 世界
 
 ```bash
 python -m app.simulation.agent_world --seed 42
+python -m app.simulation.agent_world --seed 42 --schedule agents --config campus_open_day
 python -m app.simulation.agent_world --model my_ir.json --seed 42   # 模型必須有 agents
 ```
 
-先跑 `WorldEngine` 得到活動實際時間，Agent 再逐分鐘觀察、決策、驗證、執行。Agent 不影響活動時間，也沒有人龍與空間（見 ADR-008）。
+```python
+from app.agents.runtime import AgentRuntime
+from app.simulation.agent_world import AgentWorld
+
+world = AgentWorld(model, AgentRuntime(model, config="conference", seed=42),
+                   schedule="agents",              # 預設 "engine"：活動時間由 WorldEngine 決定
+                   seats={"workshop_A": 60},        # 座位上限（預設不限）
+                   grant_late_required=True)        # 是否受理遲到者補報到
+result = world.run(seed=42)
+```
+
+| 項目 | `schedule="engine"`（預設，ADR-008） | `schedule="agents"` |
+|---|---|---|
+| 活動時間 | `WorldEngine` 決定（含資源互斥容量） | 世界自己決定：預定時間到、依賴結束、資源有空才開始 |
+| 報到隊伍沒排完 | 照預定結束，沒排到的人請求補辦 | 延長到隊伍清空（最多 60 分鐘），後面的活動跟著延後 |
+| 講者超時 | 不影響 | 加到活動長度 |
+
+兩種模式共用：有工作人員時第一個時段是服務台（工作人員依 `service_time_mean_min` 服務排隊的人）、座位上限、隊長 DISPATCH 調度、補報到、提早到的前置時間（事件時間換算回原議程，可能是負數）。沒有空間與局部資訊。
 
 CI 設定（`.github/workflows/ci.yml`，`main` 上目前被移到 `.archify/.github`，不會執行）包含：
 

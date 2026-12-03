@@ -21,3 +21,4 @@
 - ADR-008（提案，2026-11-30，待 B、C 審查）：Agent 第一版以 `app/simulation/agent_world.py` 疊在 `WorldEngine` 之上，單向（Agent 跟著活動走，不影響活動時間）。
   - 取捨：不改 `WorldEngine`、`SimulationResult` 與 API；雙向影響、每人容量、服務時間、空間需擴充 `EventSimIR`，留待另一份 ADR。
   - 回退：移除該檔案，不影響既有模擬。
+  - 補充（2026-12-03）：`app/agents/sandbox.py` 的規則（服務台隊伍、座位、DISPATCH、補報到、前置時間）整合進 `agent_world.py`。單向仍是預設；另加選用的 `schedule="agents"`（雙向：服務台延長、講者超時、依賴與資源互斥由世界判斷），不改 `WorldEngine`、`SimulationResult` 與共用 schema。補報到改為預設受理，與 sandbox 一致。

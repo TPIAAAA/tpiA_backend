@@ -82,8 +82,15 @@ def test_staff_stay_at_a_delayed_activity():
 
 
 def test_late_arrival_after_required_activity_closed_leaves():
-    r = _run(profiles=[_participant(arrival_offset_min=25.0)])
+    r = _run(profiles=[_participant(arrival_offset_min=25.0)], grant_late_required=False)
     assert r.leave_reasons == {"required_closed": 1} and sum(r.joined.values()) == 0
+
+
+def test_late_arrival_gets_late_checkin_and_continues():
+    """補辦預設受理：遲到者補報到後繼續參加後面的活動。"""
+    r = _run(profiles=[_participant(arrival_offset_min=25.0)])
+    assert r.late_granted == {"checkin": 1} and r.joined["checkin"] == 0
+    assert r.completed["keynote"] == 1 and "required_closed" not in r.leave_reasons
 
 
 def test_queue_before_start_then_join():
@@ -155,7 +162,8 @@ def test_cli(capsys):
 
 
 def test_late_request_is_recorded_separately_from_questions():
-    r = _run(profiles=[_participant(arrival_offset_min=600.0)], horizon_after_min=700.0)
+    r = _run(profiles=[_participant(arrival_offset_min=600.0)], horizon_after_min=700.0,
+             grant_late_required=False)
     asks = [e for e in r.events if e.action == "ASK"]
     assert [e.reason for e in asks] == ["required_closed_ask"]
     assert r.states["participant_0001"].beliefs["late_requested"] == "checkin"
@@ -166,7 +174,162 @@ def test_queue_question_does_not_set_late_requested():
     model = demo_model()
     world = AgentWorld(model)
     world.run([])
-    agent = _Agent(_participant(), AgentState(agent_id="participant_0001"), True)
+    agent = _Agent(_participant(), AgentState(agent_id="participant_0001"), "participant")
     world._apply(agent, ActionProposal(agent_id="participant_0001", action_type=ActionType.ASK, payload={
-        "target": "checkin", "reason": "impatient_ask", "trace": {"waited_min": 9}}), 5.0, set())
+        "target": "checkin", "reason": "impatient_ask", "trace": {"waited_min": 9}}), 5.0)
     assert agent.state.beliefs == {"asked_about": "checkin"}
+
+
+# ======================================================== 由 sandbox 整合進來的規則
+from app.agents.population_config import PopulationConfig  # noqa: E402
+from app.contracts.schemas import AgentTemplate  # noqa: E402
+
+
+def _with_agents(model=None, **counts):
+    model = model or demo_model()
+    return model.model_copy(update={"agents": [AgentTemplate(role=r, count=n) for r, n in counts.items()]})
+
+
+def _run_cfg(model, config, seed=1, **kw):
+    return AgentWorld(model, AgentRuntime(model, config=config, seed=seed), **kw).run(seed=seed)
+
+
+@pytest.fixture(scope="module", params=["engine", "agents"])
+def demo_by_mode(request):
+    return request.param, _run(seed=1, schedule=request.param)
+
+
+def test_demo_runs_cleanly_in_both_modes(demo_by_mode):
+    mode, r = demo_by_mode
+    assert r.warnings == [] and r.rejected == {}
+    assert r.activities.completed_activities == 4
+    assert all(s.status == "LEFT" for s in r.states.values())
+    participants = [k for k in r.states if k.startswith("participant")]
+    for k in participants:  # 每位參與者都完成（或補辦）了報到才參加其他活動
+        done = r.states[k].beliefs.get("completed", [])
+        if len(done) > 1:
+            assert done[0] == "checkin"
+
+
+def test_early_arrivals_get_a_lead_in_clock():
+    """demo 的參與者最早提早 30 分到：時鐘往前延伸，事件時間換算回原議程（可能是負數）。"""
+    r = _run(seed=1)
+    assert r.lead_in_min == 30.0
+    assert min(e.sim_time_min for e in r.events) < 0
+    assert r.activities == WorldEngine().run(demo_model(), seed=1)
+    with pytest.raises(ValueError, match="lead_in_min"):
+        AgentWorld(demo_model(), lead_in_min=-1)
+
+
+def test_checkin_is_a_service_queue_served_by_staff():
+    r = _run(seed=1)
+    st = r.activity_stats["checkin"]
+    assert st.kind == "service" and st.max_queue > 50 and st.mean_service_wait_min > 0
+    staffed = _run_cfg(_with_agents(participant=200, staff=20), "conference")
+    assert staffed.activity_stats["checkin"].mean_service_wait_min < st.mean_service_wait_min
+    assert staffed.joined["checkin"] > r.joined["checkin"]
+
+
+def test_engine_mode_unserved_queue_goes_to_late_checkin():
+    """engine 模式：報到照預定 20 分結束，沒排到的人請求補辦。"""
+    r = _run(seed=1)
+    assert r.late_granted["checkin"] > 0
+    assert r.joined["checkin"] + r.late_granted["checkin"] <= 200
+
+
+def test_agents_mode_understaffed_checkin_cascades_delay():
+    """agents 模式：報到要等隊伍清空才結束，依賴它的 keynote 跟著延後。"""
+    r = _run(seed=1, schedule="agents")
+    start = {e.activity_id: e.sim_time_min for e in r.activities.events if e.event_type == "ACTIVITY_STARTED"}
+    end = {e.activity_id: e.sim_time_min for e in r.activities.events if e.event_type == "ACTIVITY_FINISHED"}
+    assert end["checkin"] > 20 + 20 and start["keynote"] >= end["checkin"]
+    assert r.activities.delays_min["keynote"] >= 20
+    assert r.activities.makespan_min > WorldEngine().run(demo_model(), seed=1).makespan_min
+
+
+def test_agents_mode_respects_resource_capacity():
+    """classrooms 容量 1：兩個 workshop 不能同時進行（與 WorldEngine 同規則）。"""
+    model = demo_model()
+    model = model.model_copy(update={"resources": [
+        r.model_copy(update={"capacity": 1}) if r.id == "classrooms" else r for r in model.resources]})
+    r = _run(model, seed=1, schedule="agents")
+    ev = {(e.activity_id, e.event_type): e.sim_time_min for e in r.activities.events}
+    a = (ev["workshop_A", "ACTIVITY_STARTED"], ev["workshop_A", "ACTIVITY_FINISHED"])
+    b = (ev["workshop_B", "ACTIVITY_STARTED"], ev["workshop_B", "ACTIVITY_FINISHED"])
+    assert a[1] <= b[0] or b[1] <= a[0]
+
+
+def test_seats_limit_attendance_and_create_overflow():
+    seats = {"workshop_A": 30, "workshop_B": 30}
+    model = _with_agents(participant=200, staff=20)
+    r = AgentWorld(model, AgentRuntime(model, seed=4), seats=seats).run(seed=4)
+    assert r.warnings == []
+    for ws in seats:
+        assert r.activity_stats[ws].attendance <= 30 and r.completed[ws] <= 30
+    assert max(r.activity_stats[ws].max_overflow for ws in seats) > 0
+
+
+def test_speaker_overrun_only_extends_sessions_in_agents_mode():
+    cfg = PopulationConfig.preset("conference").with_overrides(
+        {"roles": {"speaker": {"behavior_params": {"activities": ["keynote", "workshop_A", "workshop_B"]}}}})
+    model = _with_agents(participant=100, staff=20, speaker=3)
+    two_way = _run_cfg(model, cfg, seed=2, schedule="agents")
+    keynote = two_way.activity_stats["keynote"]
+    assert keynote.speaker_overrun_min > 0
+    ev = {(e.activity_id, e.event_type): e.sim_time_min for e in two_way.activities.events}
+    length = ev["keynote", "ACTIVITY_FINISHED"] - ev["keynote", "ACTIVITY_STARTED"]
+    assert 30 + keynote.speaker_overrun_min <= length < 30 + keynote.speaker_overrun_min + 1
+    one_way = _run_cfg(model, cfg, seed=2)
+    assert one_way.activity_stats["keynote"].speaker_overrun_min == 0
+    assert one_way.leave_reasons.get("schedule_done") == 3
+
+
+def test_staff_leads_dispatch_teams_to_the_overloaded_checkin():
+    r = _run(seed=1)
+    assert r.dispatches > 0
+    staff = [s for k, s in r.states.items() if k.startswith("staff")]
+    assert any(s.beliefs.get("dispatched_to") == "checkin" for s in staff)
+    quiet = AgentWorld(demo_model(), AgentRuntime(demo_model(), seed=1), coordinator=False).run(seed=1)
+    assert quiet.dispatches == 0
+
+
+def test_no_service_desk_without_staff():
+    r = _run_cfg(_with_agents(participant=30), "conference")
+    assert r.activity_stats["checkin"].kind == "session" and r.completed["checkin"] > 0
+
+
+def test_agents_mode_is_reproducible_and_rerun_starts_fresh():
+    world = AgentWorld(demo_model(), AgentRuntime(demo_model(), seed=3), schedule="agents", seats={"workshop_A": 20})
+    first = world.run(seed=3)
+    assert world.run(seed=3) == first
+    assert AgentWorld(demo_model(), AgentRuntime(demo_model(), seed=3), schedule="agents").run(seed=4) != first
+
+
+def test_empty_population_still_runs_the_agenda():
+    r = _run(profiles=[], schedule="agents")
+    assert r.states == {} and r.activities.completed_activities == 4 and r.warnings == []
+
+
+@pytest.mark.parametrize("kwargs", [{"schedule": "both"}, {"seats": {"nowhere": 1}},
+                                    {"service_activities": ["nowhere"]}, {"tick_min": float("nan")},
+                                    {"horizon_after_min": float("inf")}])
+def test_invalid_world_arguments(kwargs):
+    with pytest.raises(ValueError):
+        AgentWorld(demo_model(), **kwargs)
+
+
+def test_custom_runtime_cannot_be_shifted():
+    class Fixed:
+        behaviors = {None: "participant"}
+
+        def role_of(self, profile):
+            return None
+
+    with pytest.raises(ValueError, match="lead_in_min=0"):
+        AgentWorld(demo_model(), Fixed()).run([_participant(arrival_offset_min=-10.0)])
+
+
+def test_cli_agents_mode(capsys):
+    assert main(["--seed", "1", "--schedule", "agents", "--config", "campus_open_day"]) == 0
+    out = capsys.readouterr().out
+    assert "208 位 Agent" in out and "警告：無" in out

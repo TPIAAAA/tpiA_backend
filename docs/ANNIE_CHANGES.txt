@@ -287,12 +287,17 @@ A  tests/test_student_d.py
 - docs/MODAL_LLM.md 部分內容（預設 GPU）尚未更新。
 
 
-八、尚未併入
-------------
-- Helen 分支在 930aef2 之後的 3 個 commit：
-  dd12b67 合併 main、7323d20 Add sandbox simulation loop and fix issues it found、
-  3c3f04b Update README for agent work; make presets need-based per guardrails。
-  其中 late_requested 的修正已在本分支另行套用（第二節第 9 項），合併時可能有小衝突。
-  其中的模擬迴圈可能與 app/simulation/agent_world.py 重複，需先比較再決定保留哪一個。
-- JennieTien 分支的 f72a631（README）。
-- Lele 分支（只有 README 的 Docker 測試指令）。
+八、合併與整合（2026-12-03）
+----------------------------
+- 已併入：Helen 分支（sandbox、參與者參數、camp preset）、JennieTien 的 f72a631（README）、
+  Lele 分支（Alembic migration、Docker 測試指令）。
+- sandbox 與 Agent 世界的整合：app/agents/sandbox.py 的規則搬進 app/simulation/agent_world.py，
+  sandbox.py 本身不動、保留作參考實作。
+  - 搬進來的：前置時間（提早到的人）、報到服務台隊伍（工作人員依 service_time_mean_min 服務）、
+    session 座位上限與遞補、隊長 backup／dispatch 的 DISPATCH 訊息、補報到（預設受理）。
+  - 新增 schedule 參數：engine（預設，ADR-008 單向）與 agents（雙向：報到延長到隊伍清空、
+    講者超時延長 session，依賴與資源互斥由世界判斷，規則與 WorldEngine 相同）。
+  - 結果新增 activity_stats、late_granted、dispatches、lead_in_min、warnings。
+  - 行為改變：補報到預設受理，遲到者不再直接 required_closed 離開（傳 grant_late_required=False 可恢復）；
+    demo 的事件時間可能是負數（提早到）。
+  - 測試：tests/test_agent_world.py 40 個（含 sandbox 情境移植），全部 365 個通過（Python 3.14，SQLite）。
