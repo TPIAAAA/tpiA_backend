@@ -375,3 +375,12 @@ A  tests/test_student_d.py
   MySQL 版本用 MYSQL_ADMIN_URL 建立並刪除暫存資料庫，未設定時跳過，不會動到開發資料庫。
 - CI mysql-integration job 加上 MYSQL_ADMIN_URL（root）。
 - 結果：SQLite 378 通過、4 跳過（MySQL 專用）；本機 MySQL 8.4 容器 382 個全部通過、無跳過。
+
+
+十四、Python 版本統一為 3.14（12-03）
+-------------------------------------
+- 原本 Dockerfile 與 CI 是 3.11、本機 3.14、部分隊友 3.15，專案沒有寫明版本。團隊決定統一 3.14。
+- 新增 .python-version（3.14）；Dockerfile 改 python:3.14-slim。
+- CI：mysql-integration 讀 .python-version；unit-tests 用 3.14 與 3.15 各跑一次，涵蓋用 3.15 的隊友。
+- README 本機安裝改為 python3.14 -m venv。Modal LLM 服務是獨立容器（3.12），不在範圍內。
+- 驗證：3.14 映像檔可建置，容器內 378 通過、4 跳過（MySQL 專用），API health 與 demo 正常。

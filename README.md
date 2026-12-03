@@ -314,7 +314,8 @@ Invoke-RestMethod -Method Post `
 
 ```bash
 docker compose up -d mysql redis
-python -m venv .venv
+# 專案使用 Python 3.14（見 .python-version，與 Dockerfile、CI 相同）
+python3.14 -m venv .venv
 # 啟用虛擬環境後
 pip install -r requirements.txt
 ```
