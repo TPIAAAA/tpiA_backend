@@ -24,14 +24,17 @@ from app.documents.loaders import (MAX_FILE_BYTES, SUPPORTED_SUFFIXES, DocumentL
 from app.documents.parser import DocumentParser
 from app.knowledge.generator import ScheduleError, generate_knowledge_base
 from app.knowledge.render import render_markdown
-from app.llm.adapter import PROMPT_VERSION, LLMError, ModalLLMAdapter, StructuredLLM
+from app.llm.adapter import PROMPT_VERSION, LLMConfigError, LLMError, StructuredLLM, document_llm
 
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 
 
 def get_llm() -> StructuredLLM:
-    """可在測試中以 app.dependency_overrides 換成假的 LLM。"""
-    return ModalLLMAdapter()
+    """文件解析用 Gemini（DOCUMENT_LLM_PROVIDER 可改回 modal）。測試以 app.dependency_overrides 換成假的 LLM。"""
+    try:
+        return document_llm()
+    except LLMConfigError as exc:
+        raise HTTPException(503, detail=f"LLM 處理失敗：{exc}") from exc
 
 
 class AssumptionIn(BaseModel):
@@ -58,7 +61,7 @@ def build_knowledge(request: Request,
     except ScheduleError as exc:
         raise HTTPException(422, detail=str(exc)) from exc
     except LLMError as exc:
-        status = 503 if "LLM_API_KEY" in str(exc) else 502
+        status = 503 if isinstance(exc, LLMConfigError) else 502
         raise HTTPException(status, detail=f"LLM 處理失敗：{exc}") from exc
 
     calls = [c.__dict__ for c in getattr(llm, "calls", [])]

@@ -198,7 +198,8 @@ flowchart LR
     Engine[WorldEngine<br/>EventSim-IR]
     MySQL[(MySQL 8.4<br/>Project/Experiment)]
     Docs[documents／knowledge／compiler<br/>企劃書 → EventSim-IR]
-    LLM[Modal GPU<br/>vLLM + Qwen]
+    LLM[Modal GPU<br/>vLLM + Qwen<br/>Agent profile]
+    Gemini[Google Gemini API<br/>文件解析]
     Agents[AgentRuntime + AgentWorld<br/>命令列]
     Study[experiments／risks／optimization<br/>命令列]
 
@@ -212,7 +213,7 @@ flowchart LR
     Worker --> Engine
     Worker -->|狀態與結果| MySQL
     API --> Docs
-    Docs -->|HTTP| LLM
+    Docs -->|HTTP 文件解析| Gemini
     Docs -. IR 由使用者送到 experiments .-> API
     Agents -. 人物原型 .-> LLM
     Agents --> Engine
@@ -709,7 +710,7 @@ CORS_ORIGINS=http://localhost:3000
 
 ```text
 企劃書（PDF／Word／Excel／CSV／Markdown／純文字）
-   │  ① 以 LLM 整理（會把文件內容送到 Modal 上的 Qwen）
+   │  ① 以 LLM 整理（預設 Gemini，會把文件內容送到 Google；可改用 Modal 上的 Qwen）
    ▼
 <檔名>.knowledge.md   ← 統一格式，給人檢查、可直接修改
 <檔名>.knowledge.json ← 結構化資料＋LLM 原始輸出＋引文驗證紀錄
@@ -720,9 +721,19 @@ EventSimIR ──③──▶ POST /api/v1/experiments
 
 ### LLM 設定
 
+兩個 LLM 分工：**文件解析**（本節的 ①、`try_compile.py --llm`）用 Google Gemini，
+**Agent profile**（人物原型，`app/agents/archetypes.py`）用 Modal 上的 Qwen。
+程式裡分別用 `document_llm()`、`agent_llm()` 取得（`app/llm/adapter.py`）。
+
 在 `.env` 加上（真正的金鑰只放 `.env`，不可 commit）：
 
 ```bash
+# 文件解析：Google AI Studio 的金鑰。設 DOCUMENT_LLM_PROVIDER=modal 時文件解析也改用 Qwen
+DOCUMENT_LLM_PROVIDER=gemini
+GEMINI_API_KEY=你的 Gemini 金鑰
+GEMINI_MODEL=gemini-3.5-flash
+GEMINI_TIMEOUT_SECONDS=120
+# Agent profile：Modal 上的 Qwen
 LLM_BASE_URL=https://<你的 Modal 網址>/v1
 LLM_API_KEY=與 Modal secret 相同的密碼
 LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
@@ -805,7 +816,7 @@ curl -F "file=@my_plan.knowledge.md" \
 app/documents/   loaders（讀檔）、extractors（規則／LLM 抽取）、export（輸出 JSON）
 app/knowledge/   schema（知識庫格式）、generator（LLM＋引文驗證）、render（輸出 markdown）
 app/compiler/    fields（欄位路徑）、compiler（事實 → EventSimIR、缺值／衝突檢查）
-app/llm/         adapter（Modal OpenAI 相容 API、重試、token 紀錄、重播 log）
+app/llm/         adapter（文件解析用 Gemini、Agent profile 用 Modal Qwen；重試、token 紀錄、重播 log）
 app/api/documents.py   上述兩個 API 端點
 scripts/         build_knowledge.py、try_compile.py
 ```
@@ -816,7 +827,7 @@ scripts/         build_knowledge.py、try_compile.py
 pytest -q
 ```
 
-LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰。
+LLM 相關測試都使用假的回應，不會呼叫 Gemini 或 Modal，也不需要金鑰。
 
 ### 限制與注意事項
 

@@ -15,6 +15,12 @@ LLM_MODEL = os.getenv("LLM_MODEL") or "Qwen/Qwen2.5-7B-Instruct"
 LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS") or "600")
 LLM_LOG_DIR = os.getenv("LLM_LOG_DIR") or None
 
+# 文件解析（企劃書 → 知識庫）用 Gemini；Agent profile 用上面的 Modal Qwen。見 app/llm/adapter.py。
+DOCUMENT_LLM_PROVIDER = (os.getenv("DOCUMENT_LLM_PROVIDER") or "gemini").strip().lower()  # gemini／modal
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash"
+GEMINI_TIMEOUT_SECONDS = float(os.getenv("GEMINI_TIMEOUT_SECONDS") or "120")
+
 # POST /api/v1/documents/knowledge 的請求限制（見 app/api/limits.py）
 KNOWLEDGE_MAX_CONCURRENT = int(os.getenv("KNOWLEDGE_MAX_CONCURRENT") or "2")  # 全 API 同時處理數
 KNOWLEDGE_HOURLY_LIMIT = int(os.getenv("KNOWLEDGE_HOURLY_LIMIT") or "10")  # 每個來源 IP 每小時次數
