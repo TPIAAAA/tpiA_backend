@@ -387,7 +387,7 @@ DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 
 ### 成對 Scenario 比較
 
-Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。相同 seed 可用於成對比較；目前 WorldEngine 是確定性的，不會自行抽樣隨機 Agent 行為。
+Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。執行結果包含活動排程、資源容量、資源忙碌時間和尖峰同時使用量。容量變更必須讓每項資源容量至少為 1。`injected_events` 支援 `ACTIVITY_DELAY`、`DURATION_SCALE`、`CAPACITY_LOSS`，目前整場有效。
 
 ```python
 from app.experiments.scenarios import Scenario, ScenarioGenerator, ScenarioRunner
@@ -398,14 +398,35 @@ scenarios = ScenarioGenerator().generate(baseline)
 results = ScenarioRunner().run(demo_model(), scenarios)
 
 for result in results:
-    print(
-        result.scenario.name,
-        result.simulation.makespan_min,
-        result.resource_capacity,
-        result.resource_busy_min,
-        result.resource_peak_concurrency,
-    )
+    print(f"情境：{result.scenario.name}")
+    print(f"總工期：{result.simulation.makespan_min} 分鐘")
+    print(f"資源容量：{result.resource_capacity}")
+    print(f"資源忙碌時間：{result.resource_busy_min}")
+    print(f"資源尖峰使用量：{result.resource_peak_concurrency}")
 ```
+
+### Agent 行動驗證（ActionValidator）
+
+Agent 只能提出 `ActionProposal`，不得直接修改世界狀態。`ActionValidator` 會檢查 Agent 身分、是否已離場、目的地可達性、是否在活動現場、活動前提與指定資源是否可用。行動目標統一放在 `payload["target"]`（ADR-007）：
+
+```python
+from app.contracts.schemas import ActionProposal, ActionType, AgentState
+from app.simulation.action_validator import ActionValidationContext, ActionValidator
+
+action = ActionProposal(
+    agent_id="participant-1",
+    action_type=ActionType.ATTEND,
+    payload={"target": "keynote", "resource_id": "main_hall"},
+)
+state = AgentState(agent_id="participant-1", location="keynote")
+context = ActionValidationContext(
+    available_resources=frozenset({"main_hall"}),
+    task_preconditions={"keynote": True},
+)
+is_valid = ActionValidator().validate(action, state, context)
+```
+
+`MOVE` 需在 context 提供 `accessible_destinations`；`JOIN`／`ATTEND` 需 Agent 位於 target 並提供 `task_preconditions`。缺少必要的世界資訊時，驗證會拒絕該行動（fail closed）。
 
 ### 情境、風險與最佳化研究
 
@@ -696,3 +717,5 @@ LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰�
 - `EventSimIR` 一個活動只能對應一個場地，因此「多個教室同時進行的闖關輪替」目前無法模擬；擴充需經全組契約審查（ADR）。
 - 上傳的文件、知識庫和假設目前都不會存進資料庫。
 - 企劃書通常含個資：依 `docs/RESEARCH_GUARDRAILS.md` 第 7 點，送到外部 LLM 前須取得團隊核准；企劃書及產生的 `*.knowledge.*`、`*.extraction.json` 不可 commit。
+
+**不要把 `.env`、本機資料庫或密碼加入 Git。** 資料庫 migration 與正式權限機制仍是後續開發任務。
