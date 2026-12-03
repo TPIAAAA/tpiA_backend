@@ -41,3 +41,24 @@ def test_scenario_rejects_invalid_capacity_override():
 
     with pytest.raises(ValueError, match="capacity less than 1"):
         apply_scenario(ir, scenario)
+
+
+def test_study_delays_every_activity_including_chained_ones():
+    """編譯器把單線時程串成依賴鏈後，每個活動仍要有 stress-late 情境，且延誤會往後傳。"""
+    from app.compiler.compiler import SimulationModelCompiler
+    from app.contracts.schemas import EventSimIR
+    from app.experiments.scenarios import study_scenarios
+    from app.simulation.engine import WorldEngine
+    from tests.test_documents_compiler import _timeline
+
+    ir = SimulationModelCompiler().compile(
+        _timeline(("報到", 0, 25), ("始業式", 25, 20), ("分組", 45, 30), ("午餐", 75, 60)))
+    assert [a.depends_on for a in ir.activities][1:] == [["報到"], ["始業式"], ["分組"]]
+
+    scenarios = study_scenarios(ir, Scenario("baseline", 42))
+    late = {s.name: s for s in scenarios if "stress-late" in s.name}
+    assert set(late) == {f"baseline-stress-late-{a.id}" for a in ir.activities}
+
+    base = WorldEngine().run(ir, seed=42).makespan_min
+    delayed = WorldEngine().run(apply_scenario(ir, late["baseline-stress-late-始業式"]), seed=42).makespan_min
+    assert delayed == base + 15  # 中段延誤沿依賴鏈傳到最後一個活動

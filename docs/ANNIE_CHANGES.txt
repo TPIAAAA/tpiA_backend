@@ -5,7 +5,7 @@ Annie 分支改動紀錄
 記錄到　：Annie 3df70e9（2026-12-03）
 規模　　：95 個檔案，新增 69 個、修改 26 個（23798 行新增、216 行刪除；含本檔）。
           不含 .archify/（46 個檔案改名）、.agents/ 與 skills-lock.json（Archify skill 檔案）。
-測試　　：SQLite 444 通過、4 跳過（MySQL 專用，見第二十節）；MySQL 8.4 436 個全部通過（3df70e9 時，Python 3.14）。
+測試　　：SQLite 445 通過、4 跳過（MySQL 專用，見第二十節）；MySQL 8.4 436 個全部通過（3df70e9 時，Python 3.14）。
           3df70e9 的 GitHub CI 三個 job 都通過（Python 3.14、3.15 + SQLite；Python 3.14 + MySQL 8.4）。
 
 作者標示：114306064＝Annie 分支；114306006-rgb＝Helen 分支；JennieTien＝JennieTien 分支
@@ -489,8 +489,15 @@ compile → /experiments → /agent-runs（conference、camp × engine、agents�
      behavior_params 原本就由 AgentRuntime 檢查。
    - 行為改變：含多餘欄位的自訂設定檔現在會載入失敗。
 
+3. 串成依賴鏈後，研究只剩 1 個「延後開始」情境
+   - 現象：study_scenarios 只替沒有前置活動的活動產生 stress-late-*；第 1 點把時程串起來後，
+     實際企劃書（19 個活動）的延後情境從 19 個剩下 1 個（只有報到），看不到中段延誤往後傳的影響。
+   - 修正（app/experiments/scenarios.py）：每個活動都產生 stress-late 情境（延後 15 分鐘開始）。
+     實際企劃書回到 19 個。
+   - 行為改變：文件有寫前置活動的模型，研究的情境數也會增加（有依賴的活動也會測延後）。
+
 測試：tests/test_documents_compiler.py 新增 5 個、test_documents_api.py 1 個、test_population_config.py 5 個、
-test_runs_api.py 1 個；SQLite 444 通過、4 跳過。
+test_runs_api.py 1 個、test_scenarios.py 1 個；SQLite 445 通過、4 跳過。
 
 尚未處理（同一次實測發現）：API 不能傳入已存的 profiles；這份企劃書沒有平行選項，興趣不起作用；
 /agent-runs/{id}/agents 沒有 role；/studies 不含 Agent；休息時段不吸收延誤。

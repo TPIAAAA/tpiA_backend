@@ -152,10 +152,10 @@ def study_scenarios(ir: EventSimIR, baseline: Scenario) -> list[Scenario]:
     out = [baseline, variant("stress-duration-x1.25",
                              {"duration_scale": baseline.overrides.get("duration_scale", 1) * 1.25})]
     current = apply_scenario(ir, baseline)
+    # 每個活動都測延後開始，包含有前置活動的：串成單線的時程裡，延誤要能沿依賴往後傳才看得出影響
     for activity in current.activities:
-        if not activity.depends_on:
-            out.append(variant(f"stress-late-{activity.id}",
-                               events=[{"type": "ACTIVITY_DELAY", "activity_id": activity.id, "minutes": 15}]))
+        out.append(variant(f"stress-late-{activity.id}",
+                           events=[{"type": "ACTIVITY_DELAY", "activity_id": activity.id, "minutes": 15}]))
     used = {a.resource_id for a in current.activities if a.resource_id}
     for resource in current.resources:
         if resource.id not in used:
