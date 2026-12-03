@@ -401,7 +401,7 @@ DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 
 ### 成對 Scenario 比較
 
-Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。相同 seed 可用於成對比較；目前 WorldEngine 是確定性的，不會自行抽樣隨機 Agent 行為。
+Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。執行結果包含活動排程、資源容量、資源忙碌時間和尖峰同時使用量。容量變更必須讓每項資源容量至少為 1。`injected_events` 支援 `ACTIVITY_DELAY`、`DURATION_SCALE`、`CAPACITY_LOSS` 等事件，於執行前套用到模型，整場有效。
 
 ```python
 from app.experiments.scenarios import Scenario, ScenarioGenerator, ScenarioRunner
@@ -412,13 +412,11 @@ scenarios = ScenarioGenerator().generate(baseline)
 results = ScenarioRunner().run(demo_model(), scenarios)
 
 for result in results:
-    print(
-        result.scenario.name,
-        result.simulation.makespan_min,
-        result.resource_capacity,
-        result.resource_busy_min,
-        result.resource_peak_concurrency,
-    )
+    print(f"情境：{result.scenario.name}")
+    print(f"總工期：{result.simulation.makespan_min} 分鐘")
+    print(f"資源容量：{result.resource_capacity}")
+    print(f"資源忙碌時間：{result.resource_busy_min}")
+    print(f"資源尖峰使用量：{result.resource_peak_concurrency}")
 ```
 
 ### 情境、風險與最佳化研究
@@ -437,6 +435,29 @@ python -m app.experiments.study --model my_ir.json --out report.json \
 - 延誤以原計畫的預定開始時間計算。
 - 風險的因果鏈只是候選，反事實結果僅在本模型與假設下成立。
 - 尚未包含 Agent 行為；注入事件整場有效，不支援中途變動。
+
+### Agent 行動驗證
+
+Agent 只能提出 `ActionProposal`，不得直接修改世界狀態。`ActionValidator` 檢查 Agent 身分、目的地可達性、活動前提與指定資源是否可用；行動目標一律放在 `payload["target"]`（ADR-007）：
+
+```python
+from app.contracts.schemas import ActionProposal, ActionType, AgentState
+from app.simulation.action_validator import ActionValidationContext, ActionValidator
+
+action = ActionProposal(
+    agent_id="participant-1",
+    action_type=ActionType.ATTEND,
+    payload={"target": "keynote", "resource_id": "main_hall"},
+)
+state = AgentState(agent_id="participant-1", location="keynote")
+context = ActionValidationContext(
+    available_resources=frozenset({"main_hall"}),
+    task_preconditions={"keynote": True},
+)
+is_valid = ActionValidator().validate(action, state, context)
+```
+
+`MOVE` 需在 context 提供 `accessible_destinations`；`JOIN`／`ATTEND` 需提供 `task_preconditions`，且 Agent 必須已在該活動位置。缺少必要的世界資訊時，驗證會拒絕該行動。
 
 ### Agent 世界（第一版）
 
