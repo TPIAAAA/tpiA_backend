@@ -405,10 +405,15 @@ DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 
 ```bash
 # 暫存 SQLite 測試資料庫，容器退出後即移除
-docker compose run --rm --no-deps   -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro"   -e DATABASE_URL=sqlite:////tmp/plan2sim-test.db -e CELERY_ALWAYS_EAGER=1   api pytest -q tests
+docker compose run --rm --no-deps \
+  -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro" \
+  -e DATABASE_URL=sqlite:////tmp/plan2sim-test.db -e CELERY_ALWAYS_EAGER=1 \
+  api pytest -q tests
 
 # MySQL 整合測試：先啟動上述後端服務；會在本機開發資料庫新增測試紀錄
-docker compose run --rm --no-deps   -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro"   -e CELERY_ALWAYS_EAGER=1 api pytest -q tests
+docker compose run --rm --no-deps \
+  -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro" \
+  -e CELERY_ALWAYS_EAGER=1 api pytest -q tests
 ```
 
 ### 成對 Scenario 比較
@@ -431,26 +436,9 @@ for result in results:
     print(f"資源尖峰使用量：{result.resource_peak_concurrency}")
 ```
 
-### 情境、風險與最佳化研究
+### Agent 行動驗證（ActionValidator）
 
-```bash
-# demo 模型；輸出已存在時不會覆蓋，要覆蓋加 --overwrite
-python -m app.experiments.study --seed 42 --replications 200 --out report.json
-
-# 自己的 EventSimIR，並限制可增加的資源與預算
-python -m app.experiments.study --model my_ir.json --out report.json \
-  --constraints '{"max_added_capacity":{"room":2},"cost_per_unit":{"room":100},"budget":200}' \
-  --goals '{"minimize":"total_delay_min"}'
-```
-
-- 隨機性在執行前抽樣活動時長（lognormal，**未校準**）；各情境用共同亂數，可成對比較。
-- 延誤以原計畫的預定開始時間計算。
-- 風險的因果鏈只是候選，反事實結果僅在本模型與假設下成立。
-- 尚未包含 Agent 行為；注入事件整場有效，不支援中途變動。
-
-### Agent 行動驗證
-
-Agent 只能提出 `ActionProposal`，不得直接修改世界狀態。`ActionValidator` 檢查 Agent 身分、目的地可達性、活動前提與指定資源是否可用；行動目標一律放在 `payload["target"]`（ADR-007）：
+Agent 只能提出 `ActionProposal`，不得直接修改世界狀態。`ActionValidator` 會檢查 Agent 身分、是否已離場、目的地可達性、是否在活動現場、活動前提與指定資源是否可用。行動目標統一放在 `payload["target"]`（ADR-007）：
 
 ```python
 from app.contracts.schemas import ActionProposal, ActionType, AgentState
@@ -469,7 +457,24 @@ context = ActionValidationContext(
 is_valid = ActionValidator().validate(action, state, context)
 ```
 
-`MOVE` 需在 context 提供 `accessible_destinations`；`JOIN`／`ATTEND` 需提供 `task_preconditions`，且 Agent 必須已在該活動位置。缺少必要的世界資訊時，驗證會拒絕該行動。
+`MOVE` 需在 context 提供 `accessible_destinations`；`JOIN`／`ATTEND` 需 Agent 位於 target 並提供 `task_preconditions`。缺少必要的世界資訊時，驗證會拒絕該行動（fail closed）。
+
+### 情境、風險與最佳化研究
+
+```bash
+# demo 模型；輸出已存在時不會覆蓋，要覆蓋加 --overwrite
+python -m app.experiments.study --seed 42 --replications 200 --out report.json
+
+# 自己的 EventSimIR，並限制可增加的資源與預算
+python -m app.experiments.study --model my_ir.json --out report.json \
+  --constraints '{"max_added_capacity":{"room":2},"cost_per_unit":{"room":100},"budget":200}' \
+  --goals '{"minimize":"total_delay_min"}'
+```
+
+- 隨機性在執行前抽樣活動時長（lognormal，**未校準**）；各情境用共同亂數，可成對比較。
+- 延誤以原計畫的預定開始時間計算。
+- 風險的因果鏈只是候選，反事實結果僅在本模型與假設下成立。
+- 尚未包含 Agent 行為；注入事件整場有效，不支援中途變動。
 
 ### Agent 世界（第一版）
 
@@ -526,7 +531,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 
 - 導入 SimPy adapter 或明確保留 heapq 引擎的 ADR。
 - 建立區域圖、移動、資源取得／釋放、事件重播。
-- ✅ Participant／Staff policy、Synthetic Population（Agent 端已完成，見 `docs/AGENTS.md`）；⬜ WorldEngine 接入與 Action Validator 擴充。
+- ✅ Participant／Staff policy、Synthetic Population、Action Validator 與第一版 Agent 世界（見 `docs/AGENTS.md`）。
 - 局部 Observation、群組與 Communication Engine。
 
 ### Phase 3：完成情境、風險與比較
@@ -744,3 +749,5 @@ LLM 相關測試都使用假的回應，不會呼叫 Modal，也不需要金鑰�
 - `EventSimIR` 一個活動只能對應一個場地，因此「多個教室同時進行的闖關輪替」目前無法模擬；擴充需經全組契約審查（ADR）。
 - 上傳的文件、知識庫和假設目前都不會存進資料庫。
 - 企劃書通常含個資：依 `docs/RESEARCH_GUARDRAILS.md` 第 7 點，送到外部 LLM 前須取得團隊核准；企劃書及產生的 `*.knowledge.*`、`*.extraction.json` 不可 commit。
+
+**不要把 `.env`、本機資料庫或密碼加入 Git。** 資料表結構由 Alembic migration 管理，見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)；正式權限機制仍是後續開發任務。
