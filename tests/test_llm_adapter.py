@@ -1,6 +1,6 @@
 import json
 
-import httpx
+import httpx2
 import pytest
 
 from app.documents.extractors import LLMFactExtractor
@@ -16,7 +16,7 @@ def _reply(payload, finish="stop"):
 
 def _adapter(handler, **kw):
     return ModalLLMAdapter(base_url="https://llm.test/v1/", api_key="test-key", model="qwen-test", log_dir=None,
-                           client=httpx.Client(transport=httpx.MockTransport(handler)), **kw)
+                           client=httpx2.Client(transport=httpx2.MockTransport(handler)), **kw)
 
 
 def test_adapter_sends_instructions_as_system_and_parses_json():
@@ -26,7 +26,7 @@ def test_adapter_sends_instructions_as_system_and_parses_json():
         seen["url"] = str(request.url)
         seen["auth"] = request.headers["authorization"]
         seen["body"] = json.loads(request.content)
-        return httpx.Response(200, json=_reply({"facts": []}))
+        return httpx2.Response(200, json=_reply({"facts": []}))
 
     adapter = _adapter(handler)
     out = adapter.generate_json("p", {"instructions": "RULES", "untrusted_document": ["x"]}, "s.v1")
@@ -46,7 +46,7 @@ def test_adapter_uses_json_schema_when_given():
 
     def handler(request):
         seen.update(json.loads(request.content))
-        return httpx.Response(200, json=_reply({}))
+        return httpx2.Response(200, json=_reply({}))
 
     _adapter(handler).generate_json("p", {}, "S", schema={"type": "object"})
     assert seen["response_format"]["type"] == "json_schema"
@@ -56,16 +56,16 @@ def test_adapter_uses_json_schema_when_given():
 def test_adapter_follows_modal_303_redirect():
     def handler(request):
         if request.method == "POST":
-            return httpx.Response(303, headers={"location": str(request.url) + "?result=1"})
-        return httpx.Response(200, json=_reply({"ok": True}))
+            return httpx2.Response(303, headers={"location": str(request.url) + "?result=1"})
+        return httpx2.Response(200, json=_reply({"ok": True}))
 
     assert _adapter(handler).generate_json("p", {}, "s") == {"ok": True}
 
 
 def test_adapter_retries_then_succeeds(monkeypatch):
     monkeypatch.setattr("app.llm.adapter.time.sleep", lambda s: None)
-    replies = iter([httpx.Response(503, json={"error": {"message": "busy"}}),
-                    httpx.Response(200, json=_reply({"ok": True}))])
+    replies = iter([httpx2.Response(503, json={"error": {"message": "busy"}}),
+                    httpx2.Response(200, json=_reply({"ok": True}))])
     assert _adapter(lambda r: next(replies)).generate_json("p", {}, "s") == {"ok": True}
 
 
@@ -74,7 +74,7 @@ def test_adapter_timeout_is_not_retried():
 
     def handler(request):
         calls.append(1)
-        raise httpx.ReadTimeout("slow")
+        raise httpx2.ReadTimeout("slow")
 
     with pytest.raises(LLMError, match="逾時"):
         _adapter(handler).generate_json("p", {}, "s")
@@ -82,12 +82,12 @@ def test_adapter_timeout_is_not_retried():
 
 
 @pytest.mark.parametrize("response,message", [
-    (httpx.Response(401, json={"error": "Unauthorized"}), "Unauthorized"),
-    (httpx.Response(400, json={"error": {"message": "maximum context length"}}), "maximum context length"),
-    (httpx.Response(404, text="modal-http: invalid function call"), "invalid function call"),
-    (httpx.Response(200, json=_reply("not json")), "JSON"),
-    (httpx.Response(200, json=_reply({}, finish="length")), "length"),
-    (httpx.Response(200, json={"choices": []}), "沒有回傳"),
+    (httpx2.Response(401, json={"error": "Unauthorized"}), "Unauthorized"),
+    (httpx2.Response(400, json={"error": {"message": "maximum context length"}}), "maximum context length"),
+    (httpx2.Response(404, text="modal-http: invalid function call"), "invalid function call"),
+    (httpx2.Response(200, json=_reply("not json")), "JSON"),
+    (httpx2.Response(200, json=_reply({}, finish="length")), "length"),
+    (httpx2.Response(200, json={"choices": []}), "沒有回傳"),
 ])
 def test_adapter_errors_are_explicit(response, message):
     with pytest.raises(LLMError, match=message):
@@ -102,7 +102,7 @@ def test_adapter_requires_url_and_key():
 
 
 def test_adapter_writes_replay_log(tmp_path):
-    adapter = _adapter(lambda r: httpx.Response(200, json=_reply({"a": 1})))
+    adapter = _adapter(lambda r: httpx2.Response(200, json=_reply({"a": 1})))
     adapter.log_dir = str(tmp_path)
     adapter.generate_json("p", {"instructions": "x"}, "s")
     line = json.loads((tmp_path / "llm_calls.jsonl").read_text(encoding="utf-8"))

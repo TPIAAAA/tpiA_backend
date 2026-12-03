@@ -1,7 +1,7 @@
 """學生 A/C/E 共用的 LLM Adapter（非 digiRunner 自動整合）。
 
 目前實作：部署在 Modal 的 vLLM（OpenAI 相容 API，見 ``modal_app/llm_server.py``、``docs/MODAL_LLM.md``），
-以專案既有的 httpx 呼叫。設定從環境變數讀取（見 ``app.core.config``）：
+以 httpx2 呼叫（httpx 的後繼套件，Starlette TestClient 也使用它）。設定從環境變數讀取（見 ``app.core.config``）：
 
 - ``LLM_BASE_URL``：需包含 /v1
 - ``LLM_API_KEY``：與 Modal secret 相同，只放在 .env，不可 commit
@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
-import httpx
+import httpx2
 
 from app.core import config
 
@@ -66,7 +66,7 @@ class ModalLLMAdapter:
     timeout_s: float = field(default_factory=lambda: config.LLM_TIMEOUT_SECONDS)
     log_dir: str | None = field(default_factory=lambda: config.LLM_LOG_DIR)
     max_retries: int = 4
-    client: httpx.Client | None = None
+    client: httpx2.Client | None = None
     calls: list[LLMCallRecord] = field(default_factory=list)
 
     def generate_json(self, purpose: str, context: dict, schema_name: str,
@@ -120,15 +120,15 @@ class ModalLLMAdapter:
     def _post(self, body: dict) -> dict:
         url = f"{self.base_url.rstrip('/')}/chat/completions"
         headers = {"Authorization": f"Bearer {self.api_key}"}
-        client = self.client or httpx.Client(timeout=self.timeout_s)
+        client = self.client or httpx2.Client(timeout=self.timeout_s)
         try:
             for attempt in range(self.max_retries + 1):
                 try:
                     resp = client.post(url, headers=headers, json=body,
                                        follow_redirects=True)  # Modal 超過 150 秒會回 303
-                except httpx.TimeoutException as exc:
+                except httpx2.TimeoutException as exc:
                     raise LLMError(f"呼叫逾時（{self.timeout_s} 秒）") from exc
-                except httpx.HTTPError as exc:
+                except httpx2.HTTPError as exc:
                     raise LLMError(f"連線失敗：{type(exc).__name__}") from exc
                 if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                     time.sleep(2 ** (attempt + 1))
@@ -161,7 +161,7 @@ class ModalLLMAdapter:
                                 ensure_ascii=False) + "\n")
 
 
-def _error_message(resp: httpx.Response) -> str:
+def _error_message(resp: httpx2.Response) -> str:
     try:
         data = resp.json()
         error = data.get("error", data)

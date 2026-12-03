@@ -384,3 +384,15 @@ A  tests/test_student_d.py
 - CI：mysql-integration 讀 .python-version；unit-tests 用 3.14 與 3.15 各跑一次，涵蓋用 3.15 的隊友。
 - README 本機安裝改為 python3.14 -m venv。Modal LLM 服務是獨立容器（3.12），不在範圍內。
 - 驗證：3.14 映像檔可建置，容器內 378 通過、4 跳過（MySQL 專用），API health 與 demo 正常。
+
+
+十五、httpx 換成 httpx2（12-03）
+--------------------------------
+- 原因：Starlette 的 TestClient 對 httpx 發出 StarletteDeprecationWarning，要求改用 httpx2
+  （httpx 的後繼套件，Pydantic 維護，原作者相同）。
+- requirements.txt：httpx 換成 httpx2>=2.17,<3；沒有其他套件依賴 httpx，所以直接移除。
+- app/llm/adapter.py、tests/test_llm_adapter.py：改用 httpx2，API 相同（Client、MockTransport、例外類別）。
+- 行為差異：httpx2 預設用作業系統憑證庫（truststore）驗證 HTTPS，不再用 certifi；
+  Modal 是公開 CA 憑證，不受影響。
+- 驗證：測試 378 通過、4 跳過，無棄用警告；乾淨 3.14 映像檔（未安裝 httpx）測試通過，HTTPS 請求正常。
+  尚未對真實 Modal LLM 實測。
