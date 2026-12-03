@@ -90,7 +90,7 @@ Annie 分支改動紀錄
    檔案：app/simulation/engine.py、app/simulation/action_validator.py
    - 引擎重構與註解；以 500 個隨機模型比對，結果與舊版相同。
    - 驗證器檢查目的地、活動前置條件與資源，缺資料一律拒絕。
-   - JennieTien 之後的 f72a631（只改 README）未併入。
+   - JennieTien 之後的 f72a631（只改 README）已於 12-03 併入（見第九節）。
 
 6. 情境、Monte Carlo、KPI、風險、最佳化（deb8a99）
    檔案：app/experiments/（scenarios、monte_carlo、kpi、study）
@@ -132,7 +132,7 @@ Annie 分支改動紀錄
      核對後改標 [p.N]、刪除該列，或以 assumption 指定。API 回 422。
    補報到
    - 改用獨立的 beliefs["late_requested"]，不再看 asked_about；agent_world 會寫入。
-   - 做法與 PR #1（Helen 的 7323d20）相同；沒有帶入它的排隊耐心修改與 sandbox。
+   - 做法與 PR #1（Helen 的 7323d20）相同；排隊耐心修改與 sandbox 已於 12-03 併入（見第九節）。
      目前只記錄申請，引擎還不會受理補報到。
    知識庫 API
    - 未修改程式；README 第 14 節列出部署前要確認的授權、請求限制、背景任務。
@@ -289,10 +289,42 @@ A  tests/test_student_d.py
 
 八、尚未併入
 ------------
-- Helen 分支在 930aef2 之後的 3 個 commit：
-  dd12b67 合併 main、7323d20 Add sandbox simulation loop and fix issues it found、
-  3c3f04b Update README for agent work; make presets need-based per guardrails。
-  其中 late_requested 的修正已在本分支另行套用（第二節第 9 項），合併時可能有小衝突。
-  其中的模擬迴圈可能與 app/simulation/agent_world.py 重複，需先比較再決定保留哪一個。
-- JennieTien 分支的 f72a631（README）。
-- Lele 分支（只有 README 的 Docker 測試指令）。
+（無）所有分支已於 12-03 併入，見第九節。
+
+
+九、12-03 全分支合併
+--------------------
+併入 origin/main、Helen、JennieTien、Lele 的所有 commit（modal 原本就已在本分支）。
+合併後 344 個測試通過（Python 3.15，SQLite）。MySQL 整合測試與 CI 結果未確認。
+
+1. main（3d19471 md更動）：.archify 資料夾改名、docs/MODAL_LLM.md 一行。無衝突。
+
+2. Helen（至 b2fbb28）
+   帶入：app/agents/sandbox.py（整場模擬參考實作）、參與者決策參數可設定、
+         離開／休息依活動時長換算機率（leave_rate_per_hour、rest_rate_per_hour）、
+         preset 改為需求型：family、senior 改為 accompanying_children、mobility_assistance，
+         新增 camp。
+   衝突處理：
+   - app/llm/adapter.py：保留本分支的 ModalLLMAdapter（已有 follow_redirects）。
+   - student_participant_policy.py：說明文字兩邊都保留。
+   - README.md、docs/AGENTS.md：以本分支為準（Agent 已由 agent_world 接上），
+     補上 sandbox、camp preset 與離開率說明。
+   額外修改：sandbox.py 呼叫 ActionValidator 時改傳 ActionValidationContext
+   （議程活動都視為可到達、可參加，可行性仍由 sandbox 的規則判斷）；
+   否則本分支的驗證器會拒絕所有 MOVE／JOIN／ATTEND，16 個測試失敗。
+   待決定：sandbox.py 與 app/simulation/agent_world.py 功能重疊。sandbox 有人龍、調度，
+   Agent 會影響活動延誤；agent_world 先跑引擎，Agent 不影響活動時間。需討論保留或合併。
+
+3. JennieTien（f72a631，README）
+   README 以本分支為準；採用 JennieTien 在 Annie 上的合併（1a91ab7）所寫的
+   ActionValidator 範例（payload.target）與情境結果說明。
+
+4. Lele（48a71f3，Alembic migration）
+   帶入：alembic.ini、app/migrate.py、app/migrations/（0001_initial_schema）、
+         docs/MIGRATIONS.md、tests/test_migrations.py；docker-compose 先跑 migrate 服務，
+         API 啟動時只在 DB_AUTO_MIGRATE 開啟時才建表。
+   衝突處理：
+   - app/main.py：同時保留 documents router 與 DB_AUTO_MIGRATE。
+   - docker-compose.yml：沿用 Lele 的共用 x-backend-env，把 LLM_* 變數移進去。
+   - README.md：補上 migration 說明與 Docker 測試指令。
+   之後新增資料表（文件、知識庫、假設等）都要新增 Alembic migration。

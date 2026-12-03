@@ -4,7 +4,7 @@
 >
 > 本 repository 已打通 API、資料庫、同步／非同步模擬與 CI 骨架，並有第一版的文件理解、模型編譯、Agent 行為、情境實驗、風險分析與最佳化。各模組都未經實測資料校準，前端整合與決策報告仍待實作。
 >
-> 本文件描述 **`Annie` 分支**的現況（已合併 Helen、JennieTien 分支的部分成果）。逐項改動見 [`docs/ANNIE_CHANGES.txt`](docs/ANNIE_CHANGES.txt)。
+> 本文件描述 **`Annie` 分支**的現況（已合併 main、Helen、JennieTien、Lele、modal 所有分支）。逐項改動見 [`docs/ANNIE_CHANGES.txt`](docs/ANNIE_CHANGES.txt)。
 
 產品需求與長期設計以 [Plan2Sim 系統設計文件](https://docs.google.com/document/d/1-bWjf-o2V5uw3KFQVQRwwzUFUH72w_IFCWD_FKGQ6bg/edit) 為基礎。本 README 以 **repository 目前實際程式碼** 為準，將目標設計和已完成能力分開描述。
 
@@ -139,7 +139,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 
 - Social Graph、Communication Graph、`DISPATCH` 轉送與資訊延遲／誤解。
 - Agent 影響活動時間、每人容量與服務時間、空間（需擴充 `EventSimIR`）。
-- 參與者離場機率等門檻仍是常數且未校準；活動多時離場人數會偏高。
+- 參與者離開與休息的每小時發生率已依活動時長換算（議程切得較細不會讓更多人離開），但數值仍是未校準的示意值。
 - 參數資料來源、微觀校準、消融實驗、公平性與無障礙驗證。
 
 ### 3.5 MySQL 與資料持久化
