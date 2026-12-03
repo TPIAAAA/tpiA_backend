@@ -3,13 +3,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import router
 from app.api.documents import router as documents_router
-from app.core.config import CORS_ORIGINS
+from app.core.config import CORS_ORIGINS, DB_AUTO_MIGRATE
 from app.db import init_db
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
+    if DB_AUTO_MIGRATE:
+        init_db()
     yield
 
 

@@ -35,7 +35,13 @@ class Experiment(Base):
 
 
 def init_db():
-    Base.metadata.create_all(engine)  # 教學起始版；正式改 Alembic migration
+    """Bring the schema to the latest Alembic revision (see app/migrate.py).
+
+    Schema changes go through migrations in app/migrations/versions, not create_all().
+    """
+    from app.migrate import upgrade_database
+
+    upgrade_database(engine)
 
 
 def get_db():

@@ -150,12 +150,12 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 - MySQL idle connection 的 `pool_pre_ping` 與 `pool_recycle=3600`。
 - `Project` table。
 - `Experiment` table，保存 seed、model JSON、result JSON、status 與 error。
+- Alembic migration 管理資料表結構（`app/migrations/`）；Docker Compose 會先執行 `migrate` 服務，再啟動 API 與 Worker。流程見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)。
 - MySQL 8.4 Docker service 與 named volume。
 - 測試中檢查 MySQL dialect DDL 及 JSON round-trip。
 
 🟡／⬜ 尚未完成：
 
-- 目前用 `Base.metadata.create_all()` 建表，尚未導入 Alembic migration。
 - 沒有 owner、permission、document、extraction、assumption、model、agent template、scenario、run、event log、metric、risk、recommendation 等正式資料表。
 - 沒有 Object Storage／本機檔案儲存層保存原始文件與大型事件紀錄。
 - 沒有資料保留期限、備份、加密、租戶隔離與刪除流程。
@@ -399,6 +399,18 @@ pip install -r requirements.txt
 DATABASE_URL='sqlite:///./test.db' CELERY_ALWAYS_EAGER=1 pytest -q tests
 ```
 
+資料表結構變更必須新增 Alembic migration，流程見 [`docs/MIGRATIONS.md`](docs/MIGRATIONS.md)。
+
+若本機未安裝 Python，可在後端根目錄用 Docker 執行測試（macOS／Linux shell）：
+
+```bash
+# 暫存 SQLite 測試資料庫，容器退出後即移除
+docker compose run --rm --no-deps   -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro"   -e DATABASE_URL=sqlite:////tmp/plan2sim-test.db -e CELERY_ALWAYS_EAGER=1   api pytest -q tests
+
+# MySQL 整合測試：先啟動上述後端服務；會在本機開發資料庫新增測試紀錄
+docker compose run --rm --no-deps   -v "$PWD/tests:/code/tests:ro" -v "$PWD/pytest.ini:/code/pytest.ini:ro"   -e CELERY_ALWAYS_EAGER=1 api pytest -q tests
+```
+
 ### 成對 Scenario 比較
 
 Scenario 工具會以相同 seed 產生兩個替代情境：所有資源容量加 1，以及所有活動預定開始時間延後 5 分鐘。執行結果包含活動排程、資源容量、資源忙碌時間和尖峰同時使用量。容量變更必須讓每項資源容量至少為 1。`injected_events` 支援 `ACTIVITY_DELAY`、`DURATION_SCALE`、`CAPACITY_LOSS` 等事件，於執行前套用到模型，整場有效。
@@ -507,7 +519,7 @@ SQLite 只用於快速測試，不是開發或正式儲存方案。
 - 文件上傳與基本 PDF／Word／表格解析。
 - EvidenceSpan、Assumption、source mapping 的持久化。
 - `SimulationModelCompiler` 與擴充 EventSim-IR。
-- validation report、model version 與 Alembic migration。
+- validation report 與 model version；新資料表一律以 Alembic migration 新增。
 - 一份真實校園活動資料可從文件走到可執行模型。
 
 ### Phase 2：擴充 World 與 Agent
@@ -599,6 +611,7 @@ CORS_ORIGINS=http://localhost:3000
 - `docs/CONTRACTS.md`
 - `docs/DECISIONS.md`
 - `docs/DIGIRUNNER.md`
+- `docs/MIGRATIONS.md`
 - `docs/MODAL_LLM.md`
 - `docs/RESEARCH_GUARDRAILS.md`
 - `docs/ROADMAP.md`
