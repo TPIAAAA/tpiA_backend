@@ -655,10 +655,41 @@ def find_quote(quote: str | None, lines: list[_Line]) -> list[int] | None:
     for line in lines:
         if needle in _norm(line.text):
             return [line.page] if line.page is not None else []
-    for i in range(len(lines)):  # 跨行
-        window = lines[i:i + 4]
+    for i in range(len(lines)):  # 跨行（名單可能一行一組，例如八個小隊的隊輔）
+        window = lines[i:i + MAX_BLOCK_LINES]
         if needle in _norm("".join(x.text for x in window)):
-            return sorted({x.page for x in window if x.page is not None})
+            end = next(n for n in range(1, len(window) + 1) if needle in _norm("".join(x.text for x in window[:n])))
+            return sorted({x.page for x in window[:end] if x.page is not None})
+    return None
+
+
+_CJK = re.compile(r"[一-鿿]")
+
+
+def find_quote_loose(quote: str | None, lines: list[_Line]) -> tuple[list[int], int] | None:
+    """引文和原文只差幾個中文字（模型抄錯人名，例如「珮辛」寫成「佩辛」）時，回傳（頁碼, 不同的字數）。
+
+    只容許中文字不同，數字與符號必須完全相同；每 25 字最多 1 個字不同。只用在角色名單這類長引文。
+    """
+    needle = _norm(re.sub(r"\[p\d+\]", "", quote or ""))
+    limit = len(needle) // 25 or 1
+    if len(needle) < 8:
+        return None
+    text, pages = "", []
+    for line in lines:
+        part = _norm(line.text)
+        text += part
+        pages += [line.page] * len(part)
+    for at in range(len(text) - len(needle) + 1):
+        diff = 0
+        for a, b in zip(needle, text[at:at + len(needle)]):
+            if a != b:
+                diff += 1
+                if diff > limit or not (_CJK.match(a) and _CJK.match(b)):
+                    break
+        else:
+            if diff:
+                return sorted({p for p in pages[at:at + len(needle)] if p is not None}), diff
     return None
 
 
@@ -697,8 +728,14 @@ def _role_candidates(lines, persons, llm, raw, downgraded) -> dict[str, list[Rol
                 continue
             if r.kind == "participant" and _STAFF_ROLE.search(role):
                 r = r.model_copy(update={"kind": "staff"})  # 「攝影組」「隊輔」不是參加者
-            found.setdefault(role, []).append(_role(role, r, lines))
+            found.setdefault(_role_key(role), []).append(_role(role, r, lines))
     return found
+
+
+def _role_key(role: str) -> str:
+    """同一角色的不同寫法：「隊輔」與「隊輔組」、「策劃組」與「策畫組」。"""
+    key = _norm(role)
+    return key[:-1] if len(key) > 2 and key.endswith("組") and not key.endswith("小組") else key
 
 
 # 名稱看得出是工作人員的角色：模型常把「攝影組」「美宣組」標成參加者（「小組」「小隊」除外，那常是學員分組）
@@ -725,17 +762,28 @@ def _group_size_role(lines: list[_Line]) -> RoleCount | None:
 def _roles(found: dict[str, list[RoleCount]], lines, sections,
            downgraded) -> tuple[list[RoleCount], list[DataIssue]]:
     roles, issues = [], []
-    for role, candidates in found.items():
+    for candidates in found.values():
         best = min(candidates, key=lambda c: STATUS_ORDER[c.status])
-        counts = sorted({c.count for c in candidates if c.status == best.status})
-        if len(counts) > 1:  # 文件中同一角色有不同人數：不替使用者選
-            pages = sorted({p for c in candidates for p in c.pages})
+        top = [c for c in candidates if c.status == best.status]
+        counts = sorted({c.count for c in top})
+        listed = {c.count for c in top if _list_count(c.quote) == c.count}
+        pages = sorted({p for c in candidates for p in c.pages})
+        if len(counts) > 1 and len(listed) == 1 and best.status != "unverified":
+            # 「隊輔(8*2)」與實際名單 25 人：名單是逐一列出的人，比標題的算式可靠；仍列為資料問題讓使用者確認
+            n = listed.pop()
+            best = next(c for c in top if c.count == n and _list_count(c.quote) == n)
+            others = "、".join(str(c) for c in counts if c != n)
+            best = best.model_copy(update={"note": f"{best.note or '依名單人數計算'}；文件另寫 {others} 人，採用名單人數"})
+            issues.append(DataIssue(description=f"{best.role} 人數不一致：{'、'.join(map(str, counts))}"
+                                                f"（採用名單人數 {n}）", pages=pages))
+        elif len(counts) > 1:  # 文件中同一角色有不同人數，且沒有名單可依：不替使用者選
             best = best.model_copy(update={"status": "unverified",
                                            "note": f"文件中有不同人數：{'、'.join(map(str, counts))}"})
-            issues.append(DataIssue(description=f"{role} 人數不一致：{'、'.join(map(str, counts))}", pages=pages))
+            issues.append(DataIssue(description=f"{best.role} 人數不一致：{'、'.join(map(str, counts))}", pages=pages))
         if best.status == "unverified":
-            downgraded.append(f"roles.{role}：{best.note}")
+            downgraded.append(f"roles.{best.role}：{best.note}")
         roles.append(best)
+    roles = _dedupe_staff(roles, lines, issues)
 
     # 只有核對過（confirmed／inferred）的角色才算「已有人數」；未核實的不能擋掉下面的退回規則
     kinds = {r.kind for r in roles if r.status in ("confirmed", "inferred")}
@@ -763,36 +811,136 @@ def _roles(found: dict[str, list[RoleCount]], lines, sections,
     return roles, issues
 
 
-def _listed_count(quote: str) -> int | None:
-    """「攝影組   敏坊、奎銘」「第一小隊:翌琁、秉衡、儒吟」→ 名單人數；看不出是名單就回傳 None。
+# 「所有人員名單:」「工作人員名單：」後面（可跨行）以頓號分開的全名；學員名單不算
+_ROSTER = re.compile(r"^[^\w一-鿿]*(?:所有|全體)?(?:工作)?人員名單\s*[:：]?\s*(.*)$")
+_ROSTER_STOP = re.compile(r"^\s*[●•◆■▲🔺★☆\-*]|[:：]")
 
-    名單是冒號後面、或表格最後一格裡以頓號分開的 1～4 個中文字；其他格式（含數字、括號外的符號）都不算。
+
+def _roster(lines: list[_Line]) -> tuple[list[str], _Line] | None:
+    """全體工作人員名單（每人一項，含職稱如「主任」）；找不到或格式不像名單就回傳 None。"""
+    for i, line in enumerate(lines):
+        m = _ROSTER.match(line.text)
+        if not m:
+            continue
+        text = m.group(1)
+        for nxt in lines[i + 1:i + 1 + MAX_BLOCK_LINES]:
+            if _ROSTER_STOP.search(nxt.text) or not nxt.text.strip():
+                break
+            text += nxt.text  # PDF 會把一個名字拆在兩行（「廖翊」＋「涵」），所以直接接起來
+        text = re.sub(r"[（(][^（）()]*[）)]", "", text)
+        names = [re.sub(r"\s", "", x) for x in re.split(r"[、，,]", text) if x.strip()]
+        if len(names) >= 2 and all(re.fullmatch(r"[一-鿿]{1,6}", n) for n in names):
+            return names, line
+    return None
+
+
+def _dedupe_staff(roles: list[RoleCount], lines: list[_Line], issues: list[DataIssue]) -> list[RoleCount]:
+    """各組名單常列到同一個人（隊輔也在課程組、機動組），加總會重複計算。
+
+    核對過、且引文是名單（名單人數等於人數）的非參加者角色，依人數由多到少，每個人只算在第一個角色；
+    全部都已算過的角色移除，部分重複的扣掉，並列為資料問題。文件有「所有人員名單」時，
+    名單上的人以它為準（不在名單上的人不算），其餘的人列為「其他工作人員」。人名只在這裡比對，不寫入知識庫。
     """
+    roster = _roster(lines)
+    everyone, roster_line = roster if roster else ([], None)
+
+    def person(name: str):
+        """名單上的短名對應到全體名單的哪一位（「昀臻」→「李昀臻」，「敏坊」→「敏坊老師」）。"""
+        if not roster:
+            return name
+        hits = [i for i, full in enumerate(everyone) if full == name or full.endswith(name)
+                or (len(name) >= 2 and name in full)]
+        return hits[0] if len(hits) == 1 else (name if hits else None)  # 同名多位時只用短名比對
+
+    listed = sorted(((r, names) for r in roles if r.kind != "participant" and r.status != "unverified"
+                     and (names := _list_names(r.quote)) and len(names) == r.count),
+                    key=lambda x: -len(x[1]))
+    if not listed and not roster:
+        return roles
+    owner: dict = {}  # 人 → 第一個算到他的角色
+    keep: dict[int, RoleCount] = {}
+    for r, names in listed:
+        people = [person(n) for n in names]
+        outside = sum(p is None for p in people)
+        mine = list(dict.fromkeys(p for p in people if p is not None and p not in owner))
+        shared = sorted({owner[p] for p in people if p is not None and p in owner})
+        for p in mine:
+            owner[p] = r.role
+        notes = []
+        if shared:
+            notes.append(f"扣除已列在{'、'.join(shared)}的 {len(names) - outside - len(mine)} 人")
+        if outside:
+            notes.append(f"{outside} 人不在所有人員名單中，未計")
+        if not mine:
+            issues.append(DataIssue(description=f"{r.role} {r.count} 人都已列在其他角色（{'、'.join(shared) or '無'}），"
+                                                "不重複計算", pages=r.pages))
+            keep[id(r)] = None
+        elif notes:
+            keep[id(r)] = r.model_copy(update={"count": len(mine), "status": "inferred",
+                                               "note": "；".join([r.note or f"名單 {r.count} 人", *notes])})
+            if shared:
+                issues.append(DataIssue(description=f"{r.role} 名單 {r.count} 人中有 {len(names) - outside - len(mine)} 人"
+                                                    f"也在{'、'.join(shared)}，只算一次", pages=r.pages))
+    out = [keep.get(id(r), r) for r in roles if keep.get(id(r), r) is not None]
+    if roster:
+        rest = len(everyone) - sum(1 for p in owner if isinstance(p, int))
+        if rest > 0:
+            name = "其他工作人員" if owner else "工作人員"
+            out.append(RoleCount(role=name, kind="staff", count=rest, status="inferred", quote=roster_line.text[:120],
+                                 pages=[roster_line.page] if roster_line.page is not None else [],
+                                 note=f"所有人員名單 {len(everyone)} 人" +
+                                      (f"，扣除上列角色 {len(everyone) - rest} 人" if owner else "")))
+    return out
+
+
+def _list_names(quote: str) -> list[str] | None:
+    """「攝影組   敏坊、奎銘」「第一小隊:翌琁、秉衡 第二小隊:浤幃、晏軒」→ 名單上的人；看不出是名單就回傳 None。
+
+    名單是冒號後面、或表格最後一格裡以頓號分開的 1～4 個中文字；有多個「○○:」時每段都是名單。
+    其他格式（含數字、括號外的符號）都不算。只在程式內用來數人數與去重複，不寫進知識庫。
+    """
+    quote = re.sub(r"[（(].*?[）)]", "", quote)
     if re.search(r"[：:]", quote):
-        names = re.split(r"[：:]", quote)[-1]
+        # 「第一小隊:甲、乙 第二小隊:丙」：每個冒號後面到下一個「標題:」之前
+        lists = [re.sub(r"\s*\S+$", "", p) if n < len(parts) - 1 else p
+                 for parts in [re.split(r"[：:]", quote)[1:]] for n, p in enumerate(parts)]
     else:
         cells = _cells(quote)
         if len(cells) < 2:
             return None
-        names = cells[-1]
-    parts = [re.sub(r"[（(].*?[）)]", "", p).strip(" 　") for p in re.split(r"[、，,]", names)]
-    if not all(re.fullmatch(r"[一-鿿]{1,4}", p) for p in parts):
+        lists = [cells[-1]]
+    names = [p.strip(" 　") for x in lists for p in re.split(r"[、，,]", x)]
+    if not names or not all(re.fullmatch(r"[一-鿿]{1,4}", p) for p in names):
         return None
-    return len(parts)
+    return names
+
+
+def _list_count(quote: str) -> int | None:
+    names = _list_names(quote)
+    return len(names) if names else None
 
 
 def _role(role: str, r: _RoleRow, lines: list[_Line]) -> RoleCount:
     out = RoleCount(role=role, kind=r.kind, count=r.count, quote=r.quote, note=_blank(r.note) if r.inferred else None)
-    pages = find_quote(r.quote, lines)
+    pages, loose = find_quote(r.quote, lines), None
+    if pages is None and (loose := find_quote_loose(r.quote, lines)):
+        pages = loose[0]
     if pages is None:
         out.status, out.note = "unverified", f"引文找不到「{r.quote[:40]}」"
         return out
     out.pages = pages
+    if loose:
+        # 數字一字不差，只有人名抄錯：人數仍可信，但不算文件逐字寫出
+        out.status = "inferred"
+        out.note = "；".join(x for x in (out.note, f"引文有 {loose[1]} 個字與原文不同（模型抄錯），已依原文核對") if x)
+        if str(r.count) not in _numbers(r.quote) and _list_count(r.quote) != r.count and not r.inferred:
+            out.status, out.note = "unverified", "人數不在引文中"
+        return out
     if r.inferred:
         out.status = "inferred"
         out.note = out.note or "由文件推算"
     elif (r.kind != "participant" and str(r.count) not in _numbers(r.quote) and _in_text(role, [r.quote])
-          and _listed_count(r.quote) == r.count):
+          and _list_count(r.quote) == r.count):
         # 「攝影組   敏坊、奎銘」：模型數了名單卻沒標 inferred；名單人數對得上就當推算值。
         # 只用在工作人員這類角色：參加者通常不列姓名，且模型會把工作組誤標成參加者
         out.status, out.note = "inferred", f"依名單人數計算（{r.count} 人）"

@@ -468,3 +468,66 @@ def test_unverified_roles_do_not_block_checked_headcount(tmp_path):
     md, compiled = _compile_markdown(tmp_path, result.kb)
     assert "| participant | 32 | 學員 32（未採用待查證：始業式 3） | [推算：8 小組 × 4 人] |" in md
     assert {a.role: a.count for a in compiled.ir.agents}["participant"] == 32
+
+
+# ---------------------------------------------------------------- 工作人員名單：重疊、全體名單、抄錯人名
+STAFF_PLAN = CAMP.replace("隊輔共 16 人\n工作人員 7 人\n", "") + "\n".join([
+    "所有人員名單:",
+    "主任、李甲一、王乙二(某大學)、陳丙三、林丁四、張戊五、黃己",  # 名字被 PDF 拆成兩行
+    "六、吳庚七",
+    "●  隊輔(4*2)：",
+    "第一小隊:甲一、乙二",
+    "第二小隊:丙三、丁四",
+    "第三小隊:戊五、己六",
+    "●  機動組：甲一、丙三",
+    "●  美宣組：己六、庚七",
+    "攝影組   主任、外聘",
+]) + "\n"
+TEAM_QUOTE = "第一小隊:甲一、乙二 第二小隊:丙三、丁四 第三小隊:戊五、己六"
+STAFF_ROLES = [
+    {"role": "隊輔", "kind": "staff", "count": 8, "quote": "隊輔(4*2)", "inferred": True, "note": "4 × 2"},
+    {"role": "隊輔組", "kind": "staff", "count": 6, "quote": TEAM_QUOTE, "inferred": True, "note": "數名單"},
+    {"role": "機動組", "kind": "staff", "count": 2, "quote": "機動組：甲一、丙三"},
+    {"role": "美宣組", "kind": "staff", "count": 2, "quote": "美宣組：己六、庚七"},
+    {"role": "攝影組", "kind": "staff", "count": 2, "quote": "攝影組   主任、外聘"},
+]
+
+
+def test_overlapping_staff_lists_count_each_person_once():
+    """真實企劃書：隊輔也列在機動組、美宣組；各組相加會重複計算，應以「所有人員名單」為準。"""
+    _, _, result = _generate(STAFF_PLAN, roles=STAFF_ROLES)
+    staff = {r.role: r for r in result.kb.roles if r.kind == "staff"}
+    # 隊輔與隊輔組是同一角色：標題算式 8 與名單 6 不同時採用名單
+    assert staff["隊輔組"].count == 6 and "採用名單人數" in staff["隊輔組"].note and "隊輔" not in staff
+    assert "機動組" not in staff                                       # 兩人都是隊輔
+    assert staff["美宣組"].count == 1 and "扣除已列在隊輔組的 1 人" in staff["美宣組"].note
+    assert staff["攝影組"].count == 1 and "1 人不在所有人員名單中" in staff["攝影組"].note
+    assert "其他工作人員" not in staff                                  # 全體名單都已列在上面的角色
+    assert sum(r.count for r in staff.values() if r.status != "unverified") == 8  # 全體名單 8 人
+    issues = [d.description for d in result.kb.data_issues]
+    assert "隊輔組 人數不一致：6、8（採用名單人數 6）" in issues
+    assert "機動組 2 人都已列在其他角色（隊輔組），不重複計算" in issues
+    for r in result.kb.roles:  # 人名只用來比對，不寫入
+        assert not any(n in (r.note or "") for n in ("甲一", "庚七", "外聘"))
+
+
+def test_roster_alone_gives_the_staff_count():
+    """模型只列出一部分組別時，全體名單上其餘的人列為「其他工作人員」；完全沒列時就是「工作人員」。"""
+    _, _, result = _generate(STAFF_PLAN, roles=STAFF_ROLES[3:4])
+    staff = {r.role: (r.count, r.status) for r in result.kb.roles if r.kind == "staff"}
+    assert staff == {"美宣組": (2, "inferred"), "其他工作人員": (6, "inferred")}
+    _, _, result = _generate(STAFF_PLAN, roles=[])
+    assert [(r.role, r.count, r.note) for r in result.kb.roles if r.kind == "staff"] == [
+        ("工作人員", 8, "所有人員名單 8 人")]
+
+
+def test_role_quote_with_a_miscopied_name_is_found():
+    """真實企劃書：模型把名單裡的「珮辛」抄成「佩辛」，人數仍可依原文核對；數字不同則不接受。"""
+    plan = CAMP + "第五小隊:千雅、子芃、珮辛、峻旻\n"
+    _, _, result = _generate(plan, roles=[
+        {"role": "第五小隊", "kind": "staff", "count": 4, "quote": "第五小隊:千雅、子芃、佩辛、峻旻"}])
+    role = next(r for r in result.kb.roles if r.role == "第五小隊")
+    assert role.status == "inferred" and "1 個字與原文不同" in role.note
+    _, _, result = _generate(plan, roles=[{"role": "第五小隊", "kind": "staff", "count": 4,
+                                            "quote": "第六小隊:千雅、子芃、佩辛、峻旻"}])  # 差兩字
+    assert next(r for r in result.kb.roles if r.role == "第五小隊").status == "unverified"
