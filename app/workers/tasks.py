@@ -4,7 +4,8 @@ from app.workers.celery_app import celery_app
 from app.db import SessionLocal, Experiment, SimulationRun
 from app.contracts.schemas import EventSimIR
 from app.simulation.engine import WorldEngine
-from app.runs import AGENT_WORLD, STUDY, AgentRunParams, StudyParams, execute_agent_world, execute_study
+from app.runs import (AGENT_WORLD, STUDY, AgentRunParams, StudyParams, execute_agent_world, execute_study,
+                      json_safe)
 
 
 @celery_app.task(name="run_experiment")
@@ -18,12 +19,15 @@ def run_experiment(experiment_id: str) -> None:
         try:
             model = EventSimIR.model_validate(exp.model_json)
             result = WorldEngine().run(model, seed=exp.seed)
-            exp.result_json = result.model_dump(mode="json")
+            exp.result_json = json_safe(result.model_dump(mode="json"))
             exp.status = "DONE"
+            db.commit()  # 在 try 內：寫入失敗也會標 FAILED，不會卡在 RUNNING
         except Exception as exc:
+            db.rollback()
+            exp = db.get(Experiment, experiment_id)
             exp.status = "FAILED"
-            exp.error = f"{type(exc).__name__}: {exc}"
-        db.commit()
+            exp.error = f"{type(exc).__name__}: {exc}"[:2000]
+            db.commit()
 
 
 _EXECUTORS = {

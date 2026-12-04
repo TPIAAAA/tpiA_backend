@@ -12,7 +12,7 @@
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.contracts.schemas import MAX_SEED, EventSimIR
+from app.core.config import TASK_TIME_LIMIT
 from app.db import SimulationRun, get_db
 from app.runs import (AGENT_WORLD, STUDY, AgentRunParams, StudyParams, prepare_agent_world,
                       prepare_study)
@@ -62,9 +63,18 @@ class Page(BaseModel):
     items: list[dict[str, Any]]
 
 
+# RUNNING 超過這段時間就視為 worker 已被終止（硬上限之後任務沒機會自己寫 FAILED）
+STALE_AFTER = timedelta(seconds=TASK_TIME_LIMIT + 300)
+
+
+def _utc(value: datetime | None) -> datetime | None:
+    """MySQL DATETIME 不存時區；存入的都是 UTC，讀回時補上，前端才不會當成本地時間。"""
+    return value.replace(tzinfo=timezone.utc) if value is not None and value.tzinfo is None else value
+
+
 def _info(run: SimulationRun) -> RunInfo:
     return RunInfo(id=run.id, kind=run.kind, status=run.status, seed=run.seed, params=run.params_json,
-                   created_at=run.created_at, finished_at=run.finished_at, error=run.error,
+                   created_at=_utc(run.created_at), finished_at=_utc(run.finished_at), error=run.error,
                    result=run.summary_json)
 
 
@@ -93,6 +103,12 @@ def _get(db: Session, run_id: str, kind: str) -> SimulationRun:
     run = db.get(SimulationRun, run_id)
     if run is None or run.kind != kind:
         raise HTTPException(404, detail="找不到這筆執行")
+    now = datetime.now(timezone.utc)
+    if run.status == "RUNNING" and now - _utc(run.created_at) > STALE_AFTER:
+        run.status = "FAILED"
+        run.error = "執行逾時，worker 已停止"
+        run.finished_at = now
+        db.commit()
     return run
 
 

@@ -23,9 +23,9 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationError, create_model
 
 from app.documents.extractors import _compact, _quote_supported, parse_clock
 from app.documents.loaders import LoadedDocument
@@ -114,7 +114,7 @@ class _Block:
 
 
 def _clock(text: str | None) -> str | None:
-    if text is None:
+    if text is None or not text.strip():
         return None
     m = re.match(r"(上午|下午|早上|中午|晚上|AM|PM)?\s*(.+)", text.strip(), re.I)
     minutes = parse_clock(re.sub(r"\s", "", m.group(2)))
@@ -243,6 +243,24 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+def _cut(n: int) -> BeforeValidator:
+    """超過上限時截斷而不是拒絕：一個欄位太長不該讓整份知識庫失敗（Gemini 不帶 schema 重試時常見）。
+    截斷發生在長度檢查之前；送給模型的 schema 仍有 maxLength。"""
+    return BeforeValidator(lambda v: v[:n] if isinstance(v, (str, list)) else v)
+
+
+def _Text(n: int):
+    return Annotated[str, _cut(n)]
+
+
+def _OptText(n: int):
+    return Annotated[str | None, _cut(n)]
+
+
+def _List(item, n: int):
+    return Annotated[list[item], _cut(n)]
+
+
 def _blank(value: str | None) -> str | None:
     """模型有時把「沒有」寫成文字（例如 null）。"""
     return None if value is None or value.strip().lower() in NULL_TEXT else value.strip()
@@ -254,52 +272,52 @@ class ScheduleError(ValueError):
 
 class _Row(_Strict):
     ref: int
-    activity: str = Field(min_length=1, max_length=40)
-    venues: list[str] = Field(max_length=10)
-    responsible: str | None = Field(max_length=40)
+    activity: _Text(40) = Field(min_length=1, max_length=40)
+    venues: _List(str, 10) = Field(max_length=10)
+    responsible: _OptText(40) = Field(max_length=40)
 
 
 class _FallbackRow(_Strict):
-    line: str = Field(min_length=1, max_length=200)
-    start_text: str = Field(max_length=20)
-    end_text: str | None = Field(max_length=20)
-    activity: str = Field(min_length=1, max_length=40)
-    venues: list[str] = Field(max_length=10)
+    line: _Text(200) = Field(min_length=1, max_length=200)
+    start_text: _Text(20) = Field(max_length=20)
+    end_text: _OptText(20) = Field(max_length=20)
+    activity: _Text(40) = Field(min_length=1, max_length=40)
+    venues: _List(str, 10) = Field(max_length=10)
 
 
 class _Fallback(_Strict):
-    rows: list[_FallbackRow] = Field(max_length=60)
+    rows: _List(_FallbackRow, 60) = Field(max_length=60)
 
 
 class _Answer(_Strict):
     found: bool
-    value: str | None = Field(max_length=200)
-    quote: str | None = Field(max_length=120)
+    value: _OptText(200) = Field(max_length=200)
+    quote: _OptText(120) = Field(max_length=120)
     inferred: bool
-    note: str | None = Field(max_length=100)
+    note: _OptText(100) = Field(max_length=100)
 
 
 class _RoleRow(_Strict):
-    role: str = Field(min_length=1, max_length=30)
+    role: _Text(30) = Field(min_length=1, max_length=30)
     kind: Literal["participant", "staff", "speaker", "security", "volunteer"]
     count: int = Field(ge=1, le=100000)
-    quote: str = Field(min_length=1, max_length=120)
+    quote: _Text(120) = Field(min_length=1, max_length=120)
     inferred: bool
-    note: str | None = Field(max_length=100)
+    note: _OptText(100) = Field(max_length=100)
 
 
 class _Roles(_Strict):
-    roles: list[_RoleRow] = Field(max_length=12)
+    roles: _List(_RoleRow, 12) = Field(max_length=12)
 
 
 class _RiskRow(_Strict):
-    risk: str = Field(min_length=1, max_length=80)
-    mitigation: str | None = Field(max_length=120)
-    quote: str = Field(min_length=1, max_length=120)
+    risk: _Text(80) = Field(min_length=1, max_length=80)
+    mitigation: _OptText(120) = Field(max_length=120)
+    quote: _Text(120) = Field(min_length=1, max_length=120)
 
 
 class _Risks(_Strict):
-    risks: list[_RiskRow] = Field(max_length=8)
+    risks: _List(_RiskRow, 8) = Field(max_length=8)
 
 
 @dataclass

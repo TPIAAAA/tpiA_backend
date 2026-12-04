@@ -28,3 +28,7 @@ KNOWLEDGE_HOURLY_LIMIT = int(os.getenv("KNOWLEDGE_HOURLY_LIMIT") or "10")  # 每
 # Agent 世界與情境研究 API 的規模上限（見 app/runs.py）；超過時建立請求回 422
 MAX_AGENT_RUN_AGENTS = int(os.getenv("MAX_AGENT_RUN_AGENTS") or "5000")  # 每次 Agent 世界的總人數
 MAX_STUDY_REPLICATIONS = int(os.getenv("MAX_STUDY_REPLICATIONS") or "1000")  # 每個情境的 Monte Carlo 次數
+
+# 背景任務的執行時間上限（秒）。超過軟上限時任務自己標 FAILED；硬上限是 worker 被強制終止的保險。
+TASK_SOFT_TIME_LIMIT = int(os.getenv("TASK_SOFT_TIME_LIMIT") or "1800")
+TASK_TIME_LIMIT = TASK_SOFT_TIME_LIMIT + 60

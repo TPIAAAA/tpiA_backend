@@ -24,6 +24,7 @@ finished_activities，見 app/agents/agenda.py），沒有時才用預定時間�
 """
 from __future__ import annotations
 
+import copy
 import re
 from typing import Any, Iterable, Literal
 
@@ -52,6 +53,7 @@ class ScheduledRolePolicy:
         slots = build_slots(activities)
         ordered = [a for s in slots for a in s.activities]
         self.activities = {a.id: a for a in ordered}
+        self.default_pool = assigned is None
         if assigned is None:
             self.pool = [a.id for a in ordered]
         else:
@@ -68,6 +70,20 @@ class ScheduledRolePolicy:
     @classmethod
     def from_model(cls, model: EventSimIR, **kwargs) -> "ScheduledRolePolicy":
         return cls(model.activities, **kwargs)
+
+    def without(self, ids: Iterable[str]) -> "ScheduledRolePolicy":
+        """排除不需要講者的活動（例如報到台）後的副本；只影響預設的分配池。
+
+        沒指定 activities 時預設是議程中所有活動，第一個講者會被輪到報到台，
+        最後一場演講就沒有人講。全部被排除時維持原樣。
+        """
+        drop = set(ids)
+        pool = [aid for aid in self.pool if aid not in drop]
+        if not self.default_pool or not drop or not pool or len(pool) == len(self.pool):
+            return self
+        clone = copy.copy(self)
+        clone.pool = pool
+        return clone
 
     def assignments(self, profile: AgentProfile) -> list[str]:
         own = profile.attributes.get("assigned_activities")

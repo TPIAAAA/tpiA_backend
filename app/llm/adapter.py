@@ -56,6 +56,14 @@ class LLMError(RuntimeError):
     pass
 
 
+def _json_body(resp) -> dict:
+    """200 但內容不是 JSON（例如代理或閘道回的 HTML）時，當成 LLM 錯誤而不是程式錯誤。"""
+    try:
+        return resp.json()
+    except ValueError as exc:
+        raise LLMError(f"LLM 回傳的不是 JSON（{resp.headers.get('content-type', '未知格式')}）") from exc
+
+
 class LLMConfigError(LLMError):
     """金鑰或網址沒有設定（API 回 503，不是上游錯誤）。"""
 
@@ -145,7 +153,7 @@ class ModalLLMAdapter:
                     continue
                 if resp.status_code != 200:
                     raise LLMError(f"LLM API 錯誤 {resp.status_code}：{_error_message(resp)}")
-                return resp.json()
+                return _json_body(resp)
         finally:
             if self.client is None:
                 client.close()
@@ -236,7 +244,7 @@ class GeminiLLMAdapter:
                     raise _SchemaRejected(_error_message(resp))
                 if resp.status_code != 200:
                     raise LLMError(f"Gemini API 錯誤 {resp.status_code}：{_error_message(resp)}")
-                return resp.json()
+                return _json_body(resp)
         finally:
             if self.client is None:
                 client.close()

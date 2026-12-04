@@ -31,6 +31,7 @@ agents：活動時間由世界本身決定，Agent 會影響活動時間（雙�
 from __future__ import annotations
 
 import argparse
+import copy
 import math
 from collections import Counter
 from dataclasses import dataclass, field
@@ -41,6 +42,7 @@ from app.agents.agenda import (
     ATTENDING, FINISHED, IDLE, LEFT, MOVING, PENDING, QUEUING, RESTING, RUNNING, build_slots,
 )
 from app.agents.runtime import AgentRuntime
+from app.agents.scheduled_policy import ScheduledRolePolicy
 from app.contracts.schemas import (
     ActionProposal, ActionType, AgentProfile, AgentState, EventLog, EventSimIR, Observation,
     SimulationResult,
@@ -155,6 +157,19 @@ def _runtime_for(runtime: Any, model: EventSimIR, lead: float) -> Any:
     return AgentRuntime(model, config=config, seed=runtime.seed)
 
 
+def _speakers_skip(runtime: Any, service: set[str]) -> Any:
+    """排程型角色（講者）預設的輪流分配不包含服務台活動；回傳副本，不修改傳入的 runtime。"""
+    if not service or not isinstance(runtime, AgentRuntime):
+        return runtime
+    policies = {k: p.without(service) if isinstance(p, ScheduledRolePolicy) else p
+                for k, p in runtime._policies.items()}
+    if all(policies[k] is runtime._policies[k] for k in policies):
+        return runtime
+    clone = copy.copy(runtime)
+    clone._policies = policies
+    return clone
+
+
 def auto_lead_in(model: EventSimIR, profiles: Iterable[AgentProfile], tick_min: float = 1.0) -> float:
     """讓最早到的人也落在 sim_time_min ≥ 0 所需的前置時間（取 tick 的整數倍）。"""
     slots = build_slots(model.activities)
@@ -226,6 +241,7 @@ class AgentWorld:
         has_staff = any(a.behavior == "staff" for a in self.agents.values())
         slots = build_slots(model.activities)
         service = self.service if self.service is not None else (set(slots[0].ids) if slots and has_staff else set())
+        runtime = self.rt = _speakers_skip(runtime, service)
         self.order = [a.id for a in model.activities]          # IR 順序：與 WorldEngine 分配資源的順序相同
         self.capacity = {r.id: r.capacity for r in model.resources}
         self.used = Counter()
@@ -264,7 +280,12 @@ class AgentWorld:
             limit = lead + engine_result.makespan_min + self.horizon_after
         else:
             n_service = sum(a.kind == SERVICE for a in self.acts.values())
-            limit = lead + engine_result.makespan_min + self.horizon_after + self.max_extension * n_service + 120.0
+            # 每場 session 最多延長「在場講者中最大的 talk_overrun_min」；沒算進來會在議程跑完前停止
+            n_session = len(self.acts) - n_service
+            overrun = max((float(a.profile.attributes.get("talk_overrun_min", 0.0) or 0.0)
+                           for a in self.agents.values() if a.behavior == "scheduled"), default=0.0)
+            limit = (lead + engine_result.makespan_min + self.horizon_after + self.max_extension * n_service
+                     + overrun * n_session + 120.0)
         steps = math.ceil(limit / self.tick - EPS)
         for step in range(steps + 1):
             if self._step(step * self.tick):
