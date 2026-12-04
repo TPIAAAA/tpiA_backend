@@ -121,9 +121,10 @@ def execute_agent_world(model: EventSimIR, seed: int, params: AgentRunParams) ->
         llm = agent_llm()
         archetypes = generate_archetypes(llm, event, counts, choices)
         llm_info = {"model": llm.model, "calls": [c.__dict__ for c in llm.calls]}
-    profiles = None
+    # 和 world.run(None, seed) 內部產生的人口相同，只是先拿出來，才能在結果標上每位 Agent 的角色
+    profiles = world.runtime.generate_population(seed)
     if archetypes is not None:
-        profiles = assign_goals(world.runtime.generate_population(seed), archetypes, seed, population)
+        profiles = assign_goals(profiles, archetypes, seed, population)
     result = world.run(profiles, seed=seed)
 
     data = _AGENT_RESULT.dump_python(result, mode="json")
@@ -132,12 +133,17 @@ def execute_agent_world(model: EventSimIR, seed: int, params: AgentRunParams) ->
     states = [by_id[k] for k in sorted(by_id)]
     summary = {"schema_version": "plan2sim.agent_world.v1", "agent_count": len(states),
                "event_count": len(events), **data}
-    if archetypes is not None:
-        by_agent = {p.agent_id: p for p in profiles}
-        for state in states:
-            p = by_agent[state["agent_id"]]
+    by_agent = {p.agent_id: p for p in profiles}
+    runtime = world.runtime
+    for state in states:
+        p = by_agent[state["agent_id"]]
+        state["role"] = p.role                                    # 模型 agents 的角色名稱（例如「隊輔」）
+        state["behavior"] = runtime.behaviors[runtime.role_of(p)]  # 實際使用的行為（participant、staff…）
+        state["group_id"] = p.attributes.get("group_id") or p.attributes.get("team_id")
+        if archetypes is not None:
             state["profile"] = {"role": p.role, "goals": list(p.goals),
                                 "archetype": p.attributes.get("archetype", {}).get("label")}
+    if archetypes is not None:
         summary["archetypes"] = {"generated": llm_info is not None, "sha256": archetypes.digest,
                                  "set": archetypes.model_dump(mode="json"), "llm": llm_info}
     return json_safe(summary), json_safe({"events": events, "states": states})

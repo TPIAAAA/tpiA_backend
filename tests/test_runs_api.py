@@ -73,6 +73,17 @@ def test_agent_run_final_states_are_paged(client, agent_run):
     assert len(page["items"]) == 5 and {"agent_id", "status"} <= set(page["items"][0])
 
 
+def test_agent_run_states_carry_role_behavior_and_group(client, agent_run):
+    """每位 Agent 標上模型裡的角色、實際使用的行為與所屬小組，不必從 agent_id 前綴猜。"""
+    items = client.get(f"/api/v1/agent-runs/{agent_run['id']}/agents", params={"limit": 2000}).json()["items"]
+    roles = {a["role"] for a in MODEL["agents"]}
+    assert {s["role"] for s in items} == roles
+    counts = {r: sum(s["role"] == r for s in items) for r in roles}
+    assert counts == {a["role"]: a["count"] for a in MODEL["agents"]}
+    assert all(s["behavior"] and "profile" not in s for s in items)  # profile 只在用了人物原型時才有
+    assert any(s["group_id"] for s in items if s["behavior"] == "participant")
+
+
 def test_agent_run_schedule_agents_and_overrides(client):
     r = _post(client, "/api/v1/agent-runs", seed=1, population="campus_open_day", schedule="agents",
               population_overrides={"roles": {"participant": {"behavior_params": {}}}})
