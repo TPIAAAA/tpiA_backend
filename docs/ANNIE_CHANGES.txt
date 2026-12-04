@@ -25,7 +25,8 @@ Annie 分支改動紀錄
 8. 文件、CI 設定、測試
 9. 知識庫來源狀態、補報到判斷（審查意見修正）
 
-沒有改動：app/contracts/schemas.py（共用 schema）、app/api/routes.py、app/db.py、app/workers/
+沒有改動：app/api/routes.py、app/db.py、app/workers/。
+共用 schema（app/contracts/schemas.py）在第二十二節加了選填欄位 ActivitySpec.min_duration_min（ADR-009）。
 
 
 二、逐項改動
@@ -287,7 +288,7 @@ A  tests/test_student_d.py
 - POST /api/v1/documents/knowledge 同步呼叫 LLM，沒有授權；請求限制只有第一版（見第十六節）。
 - 一個活動只能對應一個場地。（角色人數已會自動帶入 agents，見第十一節）
 - 企劃書編譯出的模型：單線時程會推論「依賴前一個活動」（見第二十節）；有平行時段的時程仍沒有依賴，
-  延誤只會在同場地的活動間傳遞。休息時段被當成固定長度的活動，不會吸收延誤。
+  延誤只會在同場地的活動間傳遞。休息時段被當成固定長度的活動，不會吸收延誤（第二十二節已改為可縮短）。
 - 「活動容量」是同時幾個活動，不是人數；預設容量 1 得到的「增加容量」建議沒有實際意義。
 - 最佳化只調整容量，未使用 OR-Tools。
 - Agent 世界與研究的 API 只有第一版（見第十七節）：沒有授權、列表、取消、刪除與保存期限。
@@ -530,3 +531,47 @@ test_runs_api.py 1 個、test_scenarios.py 1 個；SQLite 445 通過、4 跳過�
 
 尚未處理：工作人員只算到 8 人（名單約 32 人）；隊輔那筆因模型抄錯人名（珮辛→佩辛）引文對不上。
 前端 AI 分析（lib/analysis-agent.ts）的 8 次呼叫仍逐一進行。
+
+
+二十二、第二十、二十一節留下的實測問題（12-04）
+-----------------------------------------------
+以 my_plan.pdf 與存下的 Gemini 原始輸出（my_plan.gemini.knowledge.json 的 llm_raw_output）離線重跑核對。
+
+1. 工作人員人數（app/knowledge/generator.py）
+   - 現象：自動結果是隊輔 16（標題「隊輔(8*2)」）＋各組名單；八個小隊的隊輔名單（25 人，8 行）
+     因引文跨行超過 4 行找不到出處；各組名單互相重疊（機動組兩人也是隊輔），直接加總會重複計算。
+     12-03 是人工改成隊輔 25、其他工作人員 7。
+   - 修正：
+     - 引文最多可跨 12 行（MAX_BLOCK_LINES）。
+     - 「隊輔」與「隊輔組」、「策劃組」與「策畫組」視為同一角色。人數不同時，若只有一筆數得出名單（名單人數＝人數），
+       採用名單並列為資料問題「隊輔組 人數不一致：16、25（採用名單人數 25）」；都沒有名單時照舊不替使用者選。
+     - 名單去重複：核對過的名單型角色依人數由多到少，每個人只算在第一個角色；全部重複的角色移除、
+       部分重複的扣掉，都列為資料問題。
+     - 文件有「所有人員名單：」時以它為準：名單上的短名對應到全名（「昀臻」→「李昀臻」、「敏坊」→「敏坊老師」），
+       不在全體名單上的人不計；沒被任何角色涵蓋的人列為「其他工作人員」；模型沒列任何工作人員時就是「工作人員 N」。
+     - 人名只在程式內比對，不寫入知識庫。
+   - 實測：隊輔組 25、策劃組 3、攝影組 1、美宣組 1、活動組 1、其他工作人員 1，共 32 人（與人工核對相同）；
+     機動組 2 人都是隊輔，不另計。
+
+2. 模型抄錯人名，引文對不上（generator.py find_quote_loose）
+   - 角色引文找不到時，容許和原文差幾個中文字（每 25 字 1 個），數字與符號必須完全相同。
+     找到時狀態最多是 inferred，note 寫「引文有 1 個字與原文不同（模型抄錯），已依原文核對」。
+   - 實測：「第五小隊:千雅、子芃、佩辛、峻旻」找到第 1 頁；改一個數字或差兩個字就不接受。
+
+3. /agent-runs/{id}/agents 加上角色（app/runs.py）
+   - 每位 Agent 多 role（模型 agents 的角色名稱，例如「隊輔」）、behavior（participant、staff…）、
+     group_id（參與者的小組或工作人員的團隊）。人口用同一個 seed 先產生，模擬結果不變。
+
+4. 休息吸收延誤（ADR-009）
+   - app/contracts/schemas.py：ActivitySpec 加選填 min_duration_min。
+   - app/simulation/engine.py：effective_duration()；晚開始的可壓縮活動縮短，最短到 min_duration_min。
+     app/simulation/agent_world.py 的 schedule="agents" 用同一個函式；engine 模式本來就跟著 WorldEngine。
+   - app/compiler：名稱是「休息」「下課」「中場休息」「茶敘」的活動（含 HHMM_休息）推論 min_duration_min＝時長一半
+     （inferred_rule，列入 needs_review，未校準）。關閉：SimulationModelCompiler(compress_breaks=False)、
+     POST /documents/compile 的表單欄位 compress_breaks=false；單一活動以 Assumption 設成和 duration_min 相同。
+   - model_hash：沒有可壓縮活動的模型 hash 與之前相同；有休息的模型 hash 會變。
+   - 實測（my_plan.gemini.ir.json，baseline 200 次）：makespan 平均 563.2 → 539.3 分（p95 609.3 → 579.4），
+     total_delay 847.3 → 575.0，max_delay 58.0 → 40.9。不擾動時不變（510 分、延誤 0）。
+
+測試：test_knowledge.py 新增 3 個、test_runs_api.py 1 個、test_engine.py 1 個、test_documents_compiler.py 3 個、
+test_agent_world.py 1 個；SQLite 484 通過、4 跳過。

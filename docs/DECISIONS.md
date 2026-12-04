@@ -22,3 +22,9 @@
   - 取捨：不改 `WorldEngine`、`SimulationResult` 與 API；雙向影響、每人容量、服務時間、空間需擴充 `EventSimIR`，留待另一份 ADR。
   - 回退：移除該檔案，不影響既有模擬。
   - 補充（2026-12-03）：`app/agents/sandbox.py` 的規則（服務台隊伍、座位、DISPATCH、補報到、前置時間）整合進 `agent_world.py`。單向仍是預設；另加選用的 `schedule="agents"`（雙向：服務台延長、講者超時、依賴與資源互斥由世界判斷），不改 `WorldEngine`、`SimulationResult` 與共用 schema。補報到改為預設受理，與 sandbox 一致。
+- ADR-009（提案，2026-12-04，待 B、D 審查）：`ActivitySpec` 加選填 `min_duration_min`，晚開始的活動可縮短（休息吸收延誤）。
+  - 背景：實際企劃書串成依賴鏈後，休息是固定長度，任何超時都一路傳到最後（baseline total_delay 約 850 分）；實務上工作人員會縮短休息趕進度。
+  - 取捨：只加一個選填欄位，`None` 代表固定時長，既有模型與 API 行為不變；`WorldEngine` 與 Agent 世界 `schedule="agents"` 共用 `effective_duration()`。編譯器只對名稱明確是休息的活動推論（時長一半，未校準，inferred）。午餐等不自動壓縮。
+  - 影響：`app/contracts/schemas.py`、`app/simulation/engine.py`、`app/simulation/agent_world.py`、`app/compiler/`、`POST /documents/compile`（新表單欄位 `compress_breaks`）。OpenAPI 只多一個選填欄位，前端不需改。沒設定時 `model_hash` 不變。
+  - 回退：移除欄位與 `effective_duration()`；已存的模型 JSON 若含 `min_duration_min` 需先刪掉該鍵。
+

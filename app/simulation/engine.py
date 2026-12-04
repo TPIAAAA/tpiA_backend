@@ -17,6 +17,13 @@ class ScheduledEvent:
     activity_id: str = field(compare=False)
 
 
+def effective_duration(duration: float, min_duration: float | None, late: float) -> float:
+    """晚開始 late 分鐘的活動實際要多久：可壓縮的活動（min_duration_min）縮短，最短到 min_duration。"""
+    if min_duration is None or late <= 0 or min_duration >= duration:
+        return duration
+    return max(min_duration, duration - late)
+
+
 class WorldEngine:
     """Run an EventSimIR while enforcing dependencies and resource capacity."""
 
@@ -92,7 +99,9 @@ class WorldEngine:
             self.status[activity.id] = "RUNNING"
             self.started_at[activity.id] = self.time
             self._log("ACTIVITY_STARTED", activity.id, activity.resource_id)
-            self.schedule(self.time + activity.duration_min, "DONE", activity.id)
+            duration = effective_duration(activity.duration_min, activity.min_duration_min,
+                                          self.time - activity.planned_start_min)
+            self.schedule(self.time + duration, "DONE", activity.id)
 
     def _finish(self, activity_id: str) -> None:
         activity = self.activity_by_id[activity_id]

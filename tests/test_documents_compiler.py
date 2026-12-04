@@ -523,3 +523,43 @@ def test_assumption_cuts_single_inferred_link():
     deps = {a.id: a.depends_on for a in result.ir.activities}
     assert deps == {"報到": [], "始業式": ["報到"], "午餐": [], "歸賦": ["午餐"]}
     assert result.resolutions["activities.午餐.depends_on"].status == "assumed"
+
+
+# ---------------------------------------------------------------- 休息吸收延誤（ADR-009）
+BREAKS = [("報到", 0, 30), ("1030_休息", 30, 10), ("課程", 40, 40), ("午餐", 80, 60), ("歸賦", 140, 10)]
+
+
+def test_break_is_compressible_and_absorbs_delay():
+    result = SimulationModelCompiler().compile_with_report(_timeline(*BREAKS))
+    mins = {a.id: a.min_duration_min for a in result.ir.activities}
+    assert mins == {"報到": None, "1030_休息": 5.0, "課程": None, "午餐": None, "歸賦": None}
+    res = result.resolutions["activities.1030_休息.min_duration_min"]
+    assert (res.origin, res.status) == ("inferred_rule", "inferred") and "未校準" in res.rationale
+    assert "activities.1030_休息.min_duration_min" in {r.field_path for r in result.needs_review}
+
+    ir = result.ir
+    ir.activities[0].duration_min = 36  # 報到多 6 分鐘：休息縮短 5 分，課程只晚 1 分
+    started = {e.activity_id: e.sim_time_min for e in WorldEngine().run(ir).events if e.event_type == "ACTIVITY_STARTED"}
+    assert started["課程"] == 41
+    fixed = SimulationModelCompiler(compress_breaks=False).compile(_timeline(*BREAKS))
+    fixed.activities[0].duration_min = 36
+    started = {e.activity_id: e.sim_time_min for e in WorldEngine().run(fixed).events if e.event_type == "ACTIVITY_STARTED"}
+    assert started["課程"] == 46 and all(a.min_duration_min is None for a in fixed.activities)
+
+
+def test_assumption_turns_break_compression_off_for_one_break():
+    result = SimulationModelCompiler().compile_with_report(
+        _timeline(*BREAKS), [Assumption("activities.1030_休息.min_duration_min", 10, "這段休息要吃點心，不能縮短")])
+    assert result.ir.activities[1].min_duration_min == 10
+    assert result.resolutions["activities.1030_休息.min_duration_min"].status == "assumed"
+
+
+def test_model_hash_unchanged_without_compressible_activities():
+    from app.compiler.compiler import model_hash
+    fixed = SimulationModelCompiler(compress_breaks=False).compile(_timeline(*BREAKS))
+    import hashlib, json
+    old = fixed.model_dump(mode="json")
+    for a in old["activities"]:
+        del a["min_duration_min"]
+    payload = json.dumps(old, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    assert model_hash(fixed) == "sha256:" + hashlib.sha256(payload.encode()).hexdigest()

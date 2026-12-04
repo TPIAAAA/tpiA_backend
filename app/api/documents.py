@@ -81,7 +81,9 @@ def build_knowledge(request: Request,
 def compile_document(file: UploadFile = File(...),
                      assumptions: str = Form("[]", description="JSON 陣列：[{field_path, value, rationale}]"),
                      infer_dependencies: bool = Form(
-                         True, description="單線時程且文件沒寫前置活動時，推論每個活動依賴前一個（inferred）")):
+                         True, description="單線時程且文件沒寫前置活動時，推論每個活動依賴前一個（inferred）"),
+                     compress_breaks: bool = Form(
+                         True, description="休息時段晚開始時可縮短到一半，吸收前面的延誤（inferred）")):
     try:
         items = _ASSUMPTIONS.validate_json(assumptions)
         parsed = [Assumption(a.field_path, a.value, a.rationale, a.author) for a in items]
@@ -91,7 +93,8 @@ def compile_document(file: UploadFile = File(...),
     document = _load_upload(file)
     facts = DocumentParser().parse_document(document)
     try:
-        result = SimulationModelCompiler(infer_sequential_dependencies=infer_dependencies).compile_with_report(
+        result = SimulationModelCompiler(infer_sequential_dependencies=infer_dependencies,
+                                         compress_breaks=compress_breaks).compile_with_report(
             facts, parsed)
     except CompilationError as exc:
         report = build_report(document, facts, error=exc, assumptions=parsed)

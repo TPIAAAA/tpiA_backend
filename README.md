@@ -62,7 +62,7 @@ Plan2Sim 的完整目標是把活動企劃、時間表、場地、角色及資�
 | `POST` | `/api/v1/agent-runs` | ✅ | 建立 Agent 世界執行（Celery）；回 HTTP 202。見「Agent 世界與情境研究 API」。 |
 | `GET` | `/api/v1/agent-runs/{id}` | ✅ | 狀態與摘要（不含逐筆事件）。 |
 | `GET` | `/api/v1/agent-runs/{id}/events` | ✅ | 逐筆事件，分頁，可依 `agent_id` 篩選。 |
-| `GET` | `/api/v1/agent-runs/{id}/agents` | ✅ | 每位 Agent 的最終狀態，分頁。 |
+| `GET` | `/api/v1/agent-runs/{id}/agents` | ✅ | 每位 Agent 的最終狀態，分頁；含 `role`（模型的角色名稱）、`behavior`、`group_id`。 |
 | `POST` | `/api/v1/studies` | ✅ | 建立情境研究（情境、Monte Carlo、風險、最佳化；Celery）；回 HTTP 202。 |
 | `GET` | `/api/v1/studies/{id}` | ✅ | 狀態與研究報告。 |
 
@@ -791,6 +791,7 @@ curl -F "file=@my_plan.knowledge.md" \
 
 - compile 成功時回傳 `ir`、`model_hash`、`needs_review`（推論／估計／人工假設，需請使用者確認）、`warnings`、`report`。
 - **前置活動推論**：文件沒寫任何前置活動、且時程是單線（依開始時間排序後不重疊）時，每個活動推論為依賴前一個活動（`inferred`，列在 `needs_review`），延誤會沿時程往後傳。時程有重疊時不推論，`warnings` 會有 `dependencies_not_inferred`；文件有寫前置活動時完全照文件。不成立的連結以 assumption 把 `activities.<id>.depends_on` 設為 `[]`；整個關掉用表單欄位 `infer_dependencies=false`。
+- **休息吸收延誤**：名稱是「休息」「下課」「中場休息」「茶敘」的活動推論 `min_duration_min`＝原時長一半（`inferred`，未校準）：前面延誤時休息縮短，最短到這個值（ADR-009）。單一活動不縮短：assumption 把 `activities.<id>.min_duration_min` 設成和 `duration_min` 相同；整個關掉用表單欄位 `compress_breaks=false`。
 - 將 `ir` 作為 `model` 送到 `POST /api/v1/experiments` 即可執行模擬。
 - 錯誤碼：
   - 415：不支援的檔案格式

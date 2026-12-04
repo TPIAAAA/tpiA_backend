@@ -333,3 +333,17 @@ def test_cli_agents_mode(capsys):
     assert main(["--seed", "1", "--schedule", "agents", "--config", "campus_open_day"]) == 0
     out = capsys.readouterr().out
     assert "208 位 Agent" in out and "警告：無" in out
+
+
+def test_agents_mode_shortens_a_late_compressible_activity():
+    """agents 模式與 WorldEngine 同規則：晚開始的可壓縮活動（休息）縮短，最短到 min_duration_min。"""
+    model = demo_model()
+    model = model.model_copy(update={"activities": [
+        a.model_copy(update={"min_duration_min": 10}) if a.id == "keynote" else a for a in model.activities]})
+    r = _run(model, seed=1, schedule="agents")
+    ev = {(e.activity_id, e.event_type): e.sim_time_min for e in r.activities.events}
+    late = r.activities.delays_min["keynote"]
+    planned = next(a.duration_min for a in model.activities if a.id == "keynote")
+    assert late > 0
+    assert ev["keynote", "ACTIVITY_FINISHED"] - ev["keynote", "ACTIVITY_STARTED"] == pytest.approx(
+        max(10, planned - late), abs=1)  # 逐分鐘推進，誤差 1 分內

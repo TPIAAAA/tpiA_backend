@@ -10,16 +10,19 @@
 5. 文件沒有寫任何前置活動、且時程是單線（依開始時間排序後不重疊）時，
    每個活動推論為依賴前一個活動（inferred，列入 needs_review）；有重疊時不推論並給 warning。
    可用 ``SimulationModelCompiler(infer_sequential_dependencies=False)`` 關閉。
+5b. 名稱是休息的活動（「休息」「下課」「中場休息」）沒有指定 min_duration_min 時，推論可壓縮到原本的一半
+   （inferred，列入 needs_review）：前面延誤時縮短休息趕回進度。``compress_breaks=False`` 關閉。
 6. 每個 IR 欄位都留下 provenance（來源 EvidenceSpan 或 Assumption 理由），
    以及 model_hash，方便實驗重現與 UI 顯示「哪些值還需要人工確認」。
 
 ``compile()`` 維持原介面回傳 ``EventSimIR``；需要報告時用 ``compile_with_report()``。
-EventSimIR 契約本身沒有修改。
+EventSimIR 只加了選填的 ``ActivitySpec.min_duration_min``（ADR-009）。
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 
 from pydantic import ValidationError
@@ -30,6 +33,9 @@ from app.contracts.schemas import EventSimIR
 from app.documents.parser import EvidenceSpan, ExtractedFact
 
 STATUS_RANK = {"confirmed": 0, "inferred": 1, "estimated": 2, "unverified": 3}
+# 活動 id 是「HHMM_名稱」或名稱本身；名稱是這些字時視為休息
+BREAK_NAME = re.compile(r"^(?:\d{3,4}_)?(?:休息|下課|中場休息|休息時間|茶敘|break)$", re.I)
+BREAK_MIN_RATIO = 0.5  # 未校準：休息最多縮短一半
 
 
 @dataclass(frozen=True)
@@ -84,9 +90,11 @@ class CompilationResult:
 
 
 class SimulationModelCompiler:
-    def __init__(self, infer_sequential_dependencies: bool = True):
-        """infer_sequential_dependencies：見 ``_infer_sequence``；False 時完全照文件，不推論依賴。"""
+    def __init__(self, infer_sequential_dependencies: bool = True, compress_breaks: bool = True):
+        """infer_sequential_dependencies：見 ``_infer_sequence``；False 時完全照文件，不推論依賴。
+        compress_breaks：見 ``_infer_break_compression``；False 時休息是固定時長。"""
         self.infer_sequential_dependencies = infer_sequential_dependencies
+        self.compress_breaks = compress_breaks
 
     def compile(self, facts: list[ExtractedFact]) -> EventSimIR:
         return self.compile_with_report(facts).ir
@@ -174,6 +182,8 @@ class SimulationModelCompiler:
 
         if self.infer_sequential_dependencies:
             self._infer_sequence(activities, resolutions, warnings)
+        if self.compress_breaks:
+            self._infer_break_compression(activities, resolutions)
 
         ir.update(resources=resources, activities=activities, agents=agents)
         try:
@@ -294,13 +304,37 @@ class SimulationModelCompiler:
                           f"不成立時以 Assumption 把 {path} 設為 []）")
 
     @staticmethod
+    def _infer_break_compression(activities: list[dict], resolutions: dict[str, FieldResolution]) -> None:
+        """休息時段晚開始時縮短（最短一半），讓後面的活動盡量照原訂時間。
+
+        企劃書的休息常是「緩衝」：前一段超時，工作人員會縮短休息讓下一段準時開始。
+        沒有這條規則時，休息是固定長度，延誤會一路傳到最後。只用在名稱明確是休息的活動；
+        文件或 Assumption 已給 min_duration_min 時不改（設成和 duration_min 相同即可關閉單一活動）。
+        """
+        for a in activities:
+            path = make_path("activities", a["id"], "min_duration_min")
+            if not BREAK_NAME.match(a["id"]) or resolutions[path].origin != "default":
+                continue
+            value = round(a["duration_min"] * BREAK_MIN_RATIO, 3)
+            a["min_duration_min"] = value
+            resolutions[path] = FieldResolution(
+                path, value, "inferred_rule", "inferred",
+                sources=list(resolutions[make_path("activities", a["id"], "duration_min")].sources),
+                rationale=f"休息時段：前面延誤時最多縮短一半（{a['duration_min']:g} → {value:g} 分；未校準，"
+                          f"編譯器推論；不壓縮時以 Assumption 把 {path} 設為 {a['duration_min']:g}）")
+
+    @staticmethod
     def _sources(resolutions, path) -> list[EvidenceSpan]:
         r = resolutions.get(path)
         return list(r.sources) if r else []
 
 
 def model_hash(model: EventSimIR) -> str:
-    payload = json.dumps(model.model_dump(mode="json"), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    data = model.model_dump(mode="json")
+    for a in data["activities"]:  # 沒設定可壓縮時長的模型，hash 與加入這個欄位前相同（ADR-009）
+        if a.get("min_duration_min") is None:
+            a.pop("min_duration_min", None)
+    payload = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 

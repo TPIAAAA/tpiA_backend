@@ -3,7 +3,7 @@
 field_path 格式：
 - ``name``
 - ``resources.<resource_id>.capacity``
-- ``activities.<activity_id>.{planned_start_min|duration_min|resource_id|depends_on}``
+- ``activities.<activity_id>.{planned_start_min|duration_min|resource_id|depends_on|min_duration_min}``
 - ``agents.<role>.{count|behavior_modules}``
 
 entity id 可以含有 ``.``；解析時取第一段為 kind、最後一段為屬性。
@@ -20,6 +20,7 @@ FIELD_TYPES: dict[str, dict[str, str]] = {
         "duration_min": "number",
         "resource_id": "str",
         "depends_on": "str_list",
+        "min_duration_min": "number",
     },
     "agents": {"count": "int", "behavior_modules": "str_list"},
 }
@@ -33,7 +34,7 @@ REQUIRED_FIELDS: dict[str, tuple[str, ...]] = {
 # 選填欄位沒有任何來源時使用的預設值（會在報告中標成 origin="default"）
 OPTIONAL_DEFAULTS: dict[str, dict[str, object]] = {
     "resources": {},
-    "activities": {"resource_id": None, "depends_on": []},
+    "activities": {"resource_id": None, "depends_on": [], "min_duration_min": None},
     "agents": {"behavior_modules": []},
 }
 

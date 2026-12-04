@@ -46,7 +46,7 @@ from app.contracts.schemas import (
     SimulationResult,
 )
 from app.simulation.action_validator import ActionValidationContext, ActionValidator
-from app.simulation.engine import WorldEngine
+from app.simulation.engine import WorldEngine, effective_duration
 
 ENGINE, AGENTS = "engine", "agents"
 SERVICE, SESSION = "service", "session"
@@ -131,6 +131,7 @@ class _Activity:
     max_overflow: int = 0
     waits: list[float] = field(default_factory=list)
     overrun: float = 0.0
+    min_duration: float | None = None        # 可壓縮的活動（休息）晚開始時最短的時長
 
 
 def _shifted(model: EventSimIR, lead: float) -> EventSimIR:
@@ -229,7 +230,8 @@ class AgentWorld:
         self.capacity = {r.id: r.capacity for r in model.resources}
         self.used = Counter()
         self.acts = {a.id: _Activity(a.id, SERVICE if a.id in service else SESSION, a.planned_start_min,
-                                     a.duration_min, list(a.depends_on), a.resource_id, self.seats.get(a.id))
+                                     a.duration_min, list(a.depends_on), a.resource_id, self.seats.get(a.id),
+                                     min_duration=a.min_duration_min)
                      for a in model.activities}
         if self.schedule == ENGINE:
             for e in engine_result.events:
@@ -358,6 +360,8 @@ class AgentWorld:
                                 default=0.0)
             for aid in list(a.queue):
                 self._try_seat(a, aid)
+        if self.schedule == AGENTS:  # 和 WorldEngine 相同：晚開始的休息會縮短
+            a.duration = effective_duration(a.duration, a.min_duration, a.start - a.planned_start)
         a.end = a.fixed_end if self.schedule == ENGINE else a.start + a.duration + a.overrun
         self._log_activity("ACTIVITY_STARTED", a, a.start)
 

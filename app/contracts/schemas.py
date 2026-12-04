@@ -15,6 +15,9 @@ class ActivitySpec(BaseModel):
     duration_min: float = Field(gt=0)
     resource_id: str | None = None
     depends_on: list[str] = Field(default_factory=list)
+    # 可壓縮的活動（例如休息）：晚開始時縮短，最短到這個值，讓後面的流程趕回進度（ADR-009）。
+    # None 代表固定時長；大於 duration_min 時（例如 Monte Carlo 把時長縮短）視同不可壓縮。
+    min_duration_min: float | None = Field(None, ge=0)
 
 
 class AgentTemplate(BaseModel):
