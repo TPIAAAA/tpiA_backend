@@ -1,0 +1,171 @@
+{
+  "version": "archetype-v2",
+  "event": "單日科學營，主題是密室脫逃與越獄，學員 32 人分 8 小隊、每隊 4 人，由隊輔帶領。流程：報到、始業式、團康遊戲、劇情導入、時段一、休息、時段二、獄友幫幫忙、午餐、時段三、時段四、大課程、QA問答、頒獎、歸賦",
+  "choices": [
+    "lecture",
+    "workshop",
+    "social"
+  ],
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "archetypes": {
+    "participant": [
+      {
+        "label": "密室解謎高手",
+        "goals": [
+          "體驗密室脫逃的刺激感",
+          "學習解謎技巧"
+        ],
+        "interests": [
+          "lecture",
+          "workshop"
+        ]
+      },
+      {
+        "label": "團隊合作推手",
+        "goals": [
+          "提升團隊合作能力",
+          "享受團康遊戲"
+        ],
+        "interests": [
+          "social",
+          "workshop"
+        ]
+      },
+      {
+        "label": "角色扮演狂熱者",
+        "goals": [
+          "深入角色扮演",
+          "享受劇情導入"
+        ],
+        "interests": [
+          "lecture",
+          "social"
+        ]
+      },
+      {
+        "label": "實踐派學員",
+        "goals": [
+          "親自操作密室設備",
+          "學習越獄技巧"
+        ],
+        "interests": [
+          "workshop",
+          "lecture"
+        ]
+      },
+      {
+        "label": "社交達人",
+        "goals": [
+          "認識新朋友",
+          "享受午餐時間"
+        ],
+        "interests": [
+          "social",
+          "lecture"
+        ]
+      },
+      {
+        "label": "知識探索者",
+        "goals": [
+          "了解密室脫逃背後的科學原理",
+          "參加大課程"
+        ],
+        "interests": [
+          "lecture",
+          "workshop"
+        ]
+      },
+      {
+        "label": "遊戲愛好者",
+        "goals": [
+          "體驗各種遊戲活動",
+          "享受時段一和時段二"
+        ],
+        "interests": [
+          "workshop",
+          "social"
+        ]
+      },
+      {
+        "label": "午餐美食家",
+        "goals": [
+          "享受午餐",
+          "與他人交流"
+        ],
+        "interests": [
+          "social",
+          "lecture"
+        ]
+      },
+      {
+        "label": "問題解決者",
+        "goals": [
+          "提出問題並獲得解答",
+          "參加QA問答"
+        ],
+        "interests": [
+          "lecture",
+          "workshop"
+        ]
+      },
+      {
+        "label": "團隊精神倡導者",
+        "goals": [
+          "鼓勵團隊成員",
+          "參加團康遊戲"
+        ],
+        "interests": [
+          "social",
+          "workshop"
+        ]
+      }
+    ],
+    "staff": [
+      {
+        "label": "場地管理員",
+        "goals": [
+          "確保所有活動區域的安全與順暢運作",
+          "處理現場突發狀況",
+          "維持活動秩序"
+        ],
+        "interests": []
+      },
+      {
+        "label": "技術支援員",
+        "goals": [
+          "確保所有電子設備正常運行",
+          "提供技術問題解決方案",
+          "協助學員進行密室脫逃與越獄遊戲"
+        ],
+        "interests": []
+      },
+      {
+        "label": "遊戲設計師",
+        "goals": [
+          "設計並調整密室脫逃與越獄遊戲的難度",
+          "確保遊戲流程順利進行",
+          "收集學員反饋以改善未來活動"
+        ],
+        "interests": []
+      },
+      {
+        "label": "教育導師",
+        "goals": [
+          "引導學員理解科學原理",
+          "激發學員對科學的興趣",
+          "鼓勵學員積極參與活動"
+        ],
+        "interests": []
+      },
+      {
+        "label": "餐飲服務員",
+        "goals": [
+          "確保午餐及茶點的品質與數量",
+          "維護用餐環境的清潔",
+          "滿足學員的特殊飲食需求"
+        ],
+        "interests": []
+      }
+    ]
+  }
+}

@@ -19,6 +19,13 @@ class AgentPolicy(Protocol):
 
 `Observation` 只放 Agent 有權知道的資訊；`ActionProposal` 不能直接修改 `WorldState`。
 
+### ActionProposal.payload
+
+- `target`：行動對象的**活動 id**。`MOVE`、`JOIN`、`ATTEND` 必填；`ASK`、`WAIT`、`REST` 選填。（ADR-007）
+- `reason`、`trace`：決策原因與當時用到的數值，供追溯，不影響驗證。
+- `resource_id`：只有明確使用資源時才填，會檢查目前是否可用。
+- 世界端目前以活動 id 代表地點；之後有空間模型時，由世界把活動對應到區域，Agent 仍只送活動 id。
+
 ### 不應隨意變更
 
 - `agent_id`, `sim_time_min`, `action_type`, `payload`

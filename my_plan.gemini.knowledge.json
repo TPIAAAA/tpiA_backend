@@ -1,0 +1,1807 @@
+{
+  "schema_version": "plan2sim.knowledge_base.v1",
+  "generated_at": "2026-12-03T18:02:36+00:00",
+  "source": {
+    "file_name": "my_plan.pdf",
+    "document_id": "9f223371cc0c0567e8c32e73dfd2744ebc5df2986bc24b99b2b4ac8ba617bbe7"
+  },
+  "llm": {
+    "model": "gemini-3.5-flash",
+    "prompt_version": "2026-11-30.1",
+    "calls": [
+      {
+        "purpose": "knowledge_base.timeline[0]",
+        "schema_name": "plan2sim_timeline",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "1c5f0911ea2567628a7aa819aa29657a495bcad4e0443fe2389276cf2c2cd742",
+        "latency_s": 8.302,
+        "input_tokens": 1015,
+        "output_tokens": 83
+      },
+      {
+        "purpose": "knowledge_base.timeline[16]",
+        "schema_name": "plan2sim_timeline",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "38fd7b3f1b524b6d19d75e81ac701a3e163e37dc6ea05b5177d71a9d6a362772",
+        "latency_s": 15.25,
+        "input_tokens": 810,
+        "output_tokens": 65
+      },
+      {
+        "purpose": "knowledge_base.timeline[4]",
+        "schema_name": "plan2sim_timeline",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "d2f4a22f58db1d0fab4413ade00b1e949ffbfa8516ade1c3a41c655a54f74aad",
+        "latency_s": 15.329,
+        "input_tokens": 913,
+        "output_tokens": 111
+      },
+      {
+        "purpose": "knowledge_base.timeline[12]",
+        "schema_name": "plan2sim_timeline",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "a6a18a509eb3f2b8bc490acbbdc0781f24a83862e0a4ba1b95b0f9fb177520f0",
+        "latency_s": 22.125,
+        "input_tokens": 973,
+        "output_tokens": 117
+      },
+      {
+        "purpose": "knowledge_base.timeline[8]",
+        "schema_name": "plan2sim_timeline",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "0a222785f06ddfac8f125bfad82353c4f6213d9d0df31dd1f22b2e1f1a51712d",
+        "latency_s": 28.134,
+        "input_tokens": 814,
+        "output_tokens": 213
+      },
+      {
+        "purpose": "knowledge_base.scenario.Equipment Failure",
+        "schema_name": "plan2sim_scenario",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "dc59a54e951d86d9403799bd3c998c6161eb86bd0e39028ae38a98d1da496092",
+        "latency_s": 8.196,
+        "input_tokens": 958,
+        "output_tokens": 36
+      },
+      {
+        "purpose": "knowledge_base.risks[1]",
+        "schema_name": "plan2sim_risks",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "d9aa6a6b67ca6e54d34ae830747d5474c8af8457dd3a7f7c3e0dc97e861bdb3d",
+        "latency_s": 9.72,
+        "input_tokens": 1715,
+        "output_tokens": 147
+      },
+      {
+        "purpose": "knowledge_base.roles[1]",
+        "schema_name": "plan2sim_roles",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "47ffbe6469ca8d929307d37d53cfeda390e099bf30ab17aae2e65f871606e339",
+        "latency_s": 21.951,
+        "input_tokens": 1298,
+        "output_tokens": 460
+      },
+      {
+        "purpose": "knowledge_base.risks[0]",
+        "schema_name": "plan2sim_risks",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "f121665976d7d8e6be8722efd909f2649e91ec79568bd3fafbf44132d618f774",
+        "latency_s": 24.284,
+        "input_tokens": 3589,
+        "output_tokens": 5
+      },
+      {
+        "purpose": "knowledge_base.overview[0]",
+        "schema_name": "plan2sim_items",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "bb6c69ddc5fd6fa3d53df3d5427b7ae9cf633405b8148dc5d17ca476413e0d06",
+        "latency_s": 39.434,
+        "input_tokens": 1379,
+        "output_tokens": 216
+      },
+      {
+        "purpose": "knowledge_base.scenario.Event Delay",
+        "schema_name": "plan2sim_scenario",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "b8f951cac4fd1524812c04273781aaba6346b55c69f6d804cbdd5ec707ba4734",
+        "latency_s": 39.749,
+        "input_tokens": 959,
+        "output_tokens": 158
+      },
+      {
+        "purpose": "knowledge_base.scenario.Rain",
+        "schema_name": "plan2sim_scenario",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "640f2b48d8c625d3b5cd4397ea7269e7cedef0905df5015f51db483dfa04f38c",
+        "latency_s": 40.244,
+        "input_tokens": 957,
+        "output_tokens": 109
+      },
+      {
+        "purpose": "knowledge_base.budget+constraints[0]",
+        "schema_name": "plan2sim_items",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "e8381403f19ea6791df75f2760846b474a3ffbe211e696bb805be4dedf1d9ad9",
+        "latency_s": 40.864,
+        "input_tokens": 633,
+        "output_tokens": 210
+      },
+      {
+        "purpose": "knowledge_base.roles[0]",
+        "schema_name": "plan2sim_roles",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "110b33cf91ddfd589a0c78d3d725f7751678b332026a37e81e80447e1ec4a460",
+        "latency_s": 41.987,
+        "input_tokens": 3731,
+        "output_tokens": 154
+      },
+      {
+        "purpose": "knowledge_base.participant_profiles+contingency[0]",
+        "schema_name": "plan2sim_items",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "8fd3cb127875d95d4f2d72c49f9cbacf7e14556949cdf7f29ca284a1b94bee46",
+        "latency_s": 48.438,
+        "input_tokens": 1701,
+        "output_tokens": 495
+      },
+      {
+        "purpose": "knowledge_base.human_resources+equipment[0]",
+        "schema_name": "plan2sim_items",
+        "model": "gemini-3.5-flash",
+        "model_version": "gemini-3.6-flash",
+        "prompt_version": "2026-11-30.1",
+        "prompt_sha256": "d8dfc47d4acdd90b52b58ecbaecadcf3b552e8b512ab1c390003db5eca6880d2",
+        "latency_s": 53.564,
+        "input_tokens": 2744,
+        "output_tokens": 377
+      }
+    ]
+  },
+  "verification": {
+    "downgraded_to_unverified": [
+      "overview.Event Location：引文沒有提到活動地點",
+      "constraints.Non-negotiable Rules：引文沒有提到一定要遵守的規則",
+      "contingency.Backup Equipment：引文找不到「家政教室碗筷(備用)」",
+      "contingency.Emergency Procedures：引文沒有提到緊急應變程序",
+      "roles.課程組：引文找不到「課程組   子嫻、祐昌、咨涵、梓涵、秉衡」",
+      "roles.隊輔組：引文找不到「第一小隊:翌琁、秉衡、儒吟 第二小隊:浤幃、晏軒、咨涵 第三小隊:貫棋、祐昌、子」"
+    ]
+  },
+  "knowledge_base": {
+    "title": "二中科學營×密室脫逃之越獄風雲",
+    "overview": [
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": "二中科學營×密室脫逃之越獄風雲",
+        "note": null,
+        "label": "Event Name",
+        "value": "二中科學營×密室脫逃之越獄風雲"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": "2026/03/07",
+        "note": null,
+        "label": "Event Date",
+        "value": "2026-03-07"
+      },
+      {
+        "status": "unverified",
+        "pages": [
+          2
+        ],
+        "quote": "崙暉樓",
+        "note": "引文沒有提到活動地點",
+        "label": "Event Location",
+        "value": "崙暉樓"
+      },
+      {
+        "status": "inferred",
+        "pages": [
+          3
+        ],
+        "quote": "8小組(每組4人)",
+        "note": "8小組乘以每組4人計算得出32人",
+        "label": "Expected Participants",
+        "value": "32人"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Maximum Capacity",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Event Objectives",
+        "value": null
+      }
+    ],
+    "timeline": [
+      {
+        "status": "confirmed",
+        "pages": [
+          2
+        ],
+        "quote": "08:00-08:25   報到   中廊   翌琁   統一集合玩破冰遊戲   簽到表、名牌、海   貼指標引導小隊員到崙暉樓",
+        "note": null,
+        "start": "08:00",
+        "end": "08:25",
+        "activity": "報到",
+        "venue": "中廊",
+        "location_detail": "中廊",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "08:25-08:45  始業式   崙暉樓   全體工作   致詞　　　　(1分鐘)   收手機：箱子*1   ★以小隊為單位 🔺8小組(每組4人)",
+        "note": null,
+        "start": "08:25",
+        "end": "08:45",
+        "activity": "始業式",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "08:45-09:15  團康遊戲   崙暉樓   宜峯   PPT   麥克風*2",
+        "note": null,
+        "start": "08:45",
+        "end": "09:15",
+        "activity": "團康遊戲",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "09:15-09:30  劇情導入   崙暉樓   宇勝   口說劇情(5分鐘)   麥克風*2",
+        "note": null,
+        "start": "09:15",
+        "end": "09:30",
+        "activity": "劇情導入",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "佩炘組(A):1 vs 2 (生物實驗室)",
+        "note": null,
+        "start": "09:30",
+        "end": "10:10",
+        "activity": "時段一A關 1vs2",
+        "venue": "生物實驗室",
+        "location_detail": "第1小隊 vs 第2小隊",
+        "responsible": "課程組（佩炘組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "祐昌組(B):3 vs 4 (理化實驗室)",
+        "note": null,
+        "start": "09:30",
+        "end": "10:10",
+        "activity": "時段一B關 3vs4",
+        "venue": "理化實驗室",
+        "location_detail": "第3小隊 vs 第4小隊",
+        "responsible": "課程組（祐昌組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "品昀組(C):5 vs 6 (音樂教室)",
+        "note": null,
+        "start": "09:30",
+        "end": "10:10",
+        "activity": "時段一C關 5vs6",
+        "venue": "音樂教室",
+        "location_detail": "第5小隊 vs 第6小隊",
+        "responsible": "課程組（品昀組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "子芮組(D):7 vs 8 (大會議室)",
+        "note": null,
+        "start": "09:30",
+        "end": "10:10",
+        "activity": "時段一D關 7vs8",
+        "venue": "大會議室",
+        "location_detail": "第7小隊 vs 第8小隊",
+        "responsible": "課程組（子芮組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "10:10-10:20   休息   宇勝   【隊輔】提醒小隊員喝水上廁所,且   麥克風*2   🔺廁所：崙暉樓1F、外面教學樓1F",
+        "note": null,
+        "start": "10:10",
+        "end": "10:20",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "佩炘組(A):3 vs 4 (生物實驗室)",
+        "note": null,
+        "start": "10:20",
+        "end": "11:00",
+        "activity": "時段二A關 3vs4",
+        "venue": "生物實驗室",
+        "location_detail": "第3小隊 vs 第4小隊",
+        "responsible": "課程組（佩炘組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "祐昌組(B):1 vs 2 (理化實驗室)",
+        "note": null,
+        "start": "10:20",
+        "end": "11:00",
+        "activity": "時段二B關 1vs2",
+        "venue": "理化實驗室",
+        "location_detail": "第1小隊 vs 第2小隊",
+        "responsible": "課程組（祐昌組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "品昀組(C):7 vs 8 (音樂教室)",
+        "note": null,
+        "start": "10:20",
+        "end": "11:00",
+        "activity": "時段二C關 7vs8",
+        "venue": "音樂教室",
+        "location_detail": "第7小隊 vs 第8小隊",
+        "responsible": "課程組（品昀組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "子芮組(D):5 vs 6 (大會議室)",
+        "note": null,
+        "start": "10:20",
+        "end": "11:00",
+        "activity": "時段二D關 5vs6",
+        "venue": "大會議室",
+        "location_detail": "第5小隊 vs 第6小隊",
+        "responsible": "課程組（子芮組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "11:00-11:10   休息   宇勝   【隊輔】提醒小隊員喝水上廁所,且   麥克風*2   🔺廁所：崙暉樓1F、外面教學樓1F",
+        "note": null,
+        "start": "11:00",
+        "end": "11:10",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "11:10-12:00  獄友幫幫忙   操場   　宜峯   分組:   麥克風*2",
+        "note": null,
+        "start": "11:10",
+        "end": "12:00",
+        "activity": "獄友幫幫忙",
+        "venue": "操場",
+        "location_detail": "操場",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "12:00-13:00   午餐   崙暉樓   主任   家政教室碗筷(備   【隊輔】12:40督促小隊員",
+        "note": null,
+        "start": "12:00",
+        "end": "13:00",
+        "activity": "午餐",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": "主任"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "佩炘組(A):5 vs 6 (生物實驗室)",
+        "note": null,
+        "start": "13:00",
+        "end": "13:40",
+        "activity": "時段三A關 5vs6",
+        "venue": "生物實驗室",
+        "location_detail": "第5小隊 vs 第6小隊",
+        "responsible": "課程組（佩炘組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "祐昌組(B):3 vs 4 (理化實驗室)",
+        "note": null,
+        "start": "13:00",
+        "end": "13:40",
+        "activity": "時段三B關 3vs4",
+        "venue": "理化實驗室",
+        "location_detail": "第3小隊 vs 第4小隊",
+        "responsible": "課程組（祐昌組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "品昀組(C):1 vs 2 (音樂教室)",
+        "note": null,
+        "start": "13:00",
+        "end": "13:40",
+        "activity": "時段三C關 1vs2",
+        "venue": "音樂教室",
+        "location_detail": "第1小隊 vs 第2小隊",
+        "responsible": "課程組（品昀組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "子芮組(D):7 vs 8 (大會議室)",
+        "note": null,
+        "start": "13:00",
+        "end": "13:40",
+        "activity": "時段三D關 7vs8",
+        "venue": "大會議室",
+        "location_detail": "第7小隊 vs 第8小隊",
+        "responsible": "課程組（子芮組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "13:40-13:50   品君   請帶隊到下一個關卡   音響   🔺飲水機：生科教室外面、1F導師室前面",
+        "note": null,
+        "start": "13:40",
+        "end": "13:50",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "佩炘組(A):7 vs 8 (生物實驗室)",
+        "note": null,
+        "start": "13:50",
+        "end": "14:30",
+        "activity": "時段四A關 7vs8",
+        "venue": "生物實驗室",
+        "location_detail": "第7小隊 vs 第8小隊",
+        "responsible": "課程組（佩炘組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "祐昌組(B):5 vs 6 (理化實驗室)",
+        "note": null,
+        "start": "13:50",
+        "end": "14:30",
+        "activity": "時段四B關 5vs6",
+        "venue": "理化實驗室",
+        "location_detail": "第5小隊 vs 第6小隊",
+        "responsible": "課程組（祐昌組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "品昀組(C):3 vs 4 (音樂教室)",
+        "note": null,
+        "start": "13:50",
+        "end": "14:30",
+        "activity": "時段四C關 3vs4",
+        "venue": "音樂教室",
+        "location_detail": "第3小隊 vs 第4小隊",
+        "responsible": "課程組（品昀組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "子芮組(D):1 vs 2 (大會議室)",
+        "note": null,
+        "start": "13:50",
+        "end": "14:30",
+        "activity": "時段四D關 1vs2",
+        "venue": "大會議室",
+        "location_detail": "第1小隊 vs 第2小隊",
+        "responsible": "課程組（子芮組）"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "14:30-14:40   休息   宇勝   【隊輔】提醒小隊員喝水上廁所,且   麥克風*2   🔺廁所：崙暉樓1F、外面教學樓1F",
+        "note": null,
+        "start": "14:30",
+        "end": "14:40",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": "14:40-15:40   大課程   水泥排球場   子芃   分組:   麥克風 2支   協助人員:祐昌、昀臻、秉衡、梓涵",
+        "note": null,
+        "start": "14:40",
+        "end": "15:40",
+        "activity": "大課程",
+        "venue": null,
+        "location_detail": "水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": "15:40-15:50   休息   宇勝   【隊輔】提醒小隊員喝水上廁所,且   麥克風*2   🔺廁所：崙暉樓1F、外面教學樓1F",
+        "note": null,
+        "start": "15:40",
+        "end": "15:50",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": "15:50-16:05  QA問答   崙暉樓   翌琁   PPT   問答PPT",
+        "note": null,
+        "start": "15:50",
+        "end": "16:05",
+        "activity": "QA問答",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": "16:05-16:15   頒獎   崙暉樓   宇勝   PPT   麥克風*2   罐頭掌聲歡呼聲、頒獎音樂",
+        "note": null,
+        "start": "16:05",
+        "end": "16:15",
+        "activity": "頒獎",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": "16:15   歸賦   全體工作   隊輔帶小隊員到中廊等家長",
+        "note": null,
+        "start": "16:15",
+        "end": null,
+        "activity": "歸賦",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      }
+    ],
+    "timeline_notes": [],
+    "human_resources": [
+      {
+        "status": "inferred",
+        "pages": [
+          1
+        ],
+        "quote": "所有人員名單:\n主任、敏坊老師、李昀臻(逢甲大學 資訊工程學系)、李品君、楊宇勝（淡江大學　企業管理學系）、廖子芮、廖品昀、張晏軒、陳柏君、廖翊",
+        "note": "計算所有人員名單中的人數共為32人",
+        "label": "Total Staff",
+        "value": "32人"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Registration Staff",
+        "value": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": "策畫組：主任、老師、昀臻、品君、宇勝",
+        "note": null,
+        "label": "Event Coordinators",
+        "value": "策畫組"
+      }
+    ],
+    "roles": [
+      {
+        "status": "inferred",
+        "pages": [
+          3
+        ],
+        "quote": "🔺8小組(每組4人)",
+        "note": "8 × 4 = 32",
+        "role": "小隊員",
+        "kind": "participant",
+        "count": 32
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": "第五小隊:千雅、子芃、珮辛、峻旻",
+        "note": "數第 1 頁八個小隊的隊輔名單：3+3+3+3+4+3+3+3 = 25（標題寫 8*2，與名單不符）",
+        "role": "隊輔",
+        "kind": "staff",
+        "count": 25
+      },
+      {
+        "status": "inferred",
+        "pages": [
+          1
+        ],
+        "quote": "●  策畫組：主任、老師、昀臻、品君、宇勝",
+        "note": "所有人員名單 32 人 − 隊輔 25 人 = 7（主任、敏坊老師、昀臻、品君、宇勝、宜峯、佩愉）；其他分組名單與隊輔重疊，不另加",
+        "role": "其他工作人員",
+        "kind": "staff",
+        "count": 7
+      }
+    ],
+    "venues": [
+      {
+        "status": "confirmed",
+        "pages": [
+          2
+        ],
+        "quote": "08:00-08:25   報到   中廊   翌琁   統一集合玩破冰遊戲   簽到表、名牌、海   貼指標引導小隊員到崙暉樓",
+        "note": null,
+        "name": "中廊",
+        "usage": "報到",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          6
+        ],
+        "quote": "08:25-08:45  始業式   崙暉樓   全體工作   致詞　　　　(1分鐘)   收手機：箱子*1   ★以小隊為單位 🔺8小組(每組4人)",
+        "note": null,
+        "name": "崙暉樓",
+        "usage": "始業式、團康遊戲、劇情導入、午餐、QA問答、頒獎",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": "11:10-12:00  獄友幫幫忙   操場   　宜峯   分組:   麥克風*2",
+        "note": null,
+        "name": "操場",
+        "usage": "獄友幫幫忙",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "quote": "佩炘組(A):1 vs 2 (生物實驗室)",
+        "note": null,
+        "name": "生物實驗室",
+        "usage": "時段一～四 分組闖關 A 關（佩炘組）",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "quote": "祐昌組(B):3 vs 4 (理化實驗室)",
+        "note": null,
+        "name": "理化實驗室",
+        "usage": "時段一～四 分組闖關 B 關（祐昌組）",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "quote": "品昀組(C):5 vs 6 (音樂教室)",
+        "note": null,
+        "name": "音樂教室",
+        "usage": "時段一～四 分組闖關 C 關（品昀組）",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "quote": "子芮組(D):7 vs 8 (大會議室)",
+        "note": null,
+        "name": "大會議室",
+        "usage": "時段一～四 分組闖關 D 關（子芮組）",
+        "capacity": null
+      }
+    ],
+    "equipment": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Projectors",
+        "value": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": "麥克風*2",
+        "note": null,
+        "label": "Microphones",
+        "value": "2支"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Computers",
+        "value": null
+      }
+    ],
+    "budget": [
+      {
+        "status": "confirmed",
+        "pages": [
+          7
+        ],
+        "quote": "總金額:66750",
+        "note": null,
+        "label": "Total Budget",
+        "value": "66750"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          7
+        ],
+        "quote": "還剩餘1350可使用",
+        "note": null,
+        "label": "Available Budget",
+        "value": "1350"
+      }
+    ],
+    "constraints": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Maximum Participants",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Venue Capacity",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Fixed Schedule",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Safety Requirements",
+        "value": null
+      },
+      {
+        "status": "unverified",
+        "pages": [
+          9
+        ],
+        "quote": "請做好榜樣",
+        "note": "引文沒有提到一定要遵守的規則",
+        "label": "Non-negotiable Rules",
+        "value": "隊輔需做好榜樣，且非重大情節不能兇小隊員"
+      }
+    ],
+    "participant_profiles": [
+      {
+        "status": "confirmed",
+        "pages": [
+          2
+        ],
+        "quote": "貼指標引導小隊員到崙暉樓",
+        "note": null,
+        "label": "Participant Types",
+        "value": "小隊員"
+      },
+      {
+        "status": "inferred",
+        "pages": [
+          3
+        ],
+        "quote": "8小組(每組4人)",
+        "note": "由8個小組乘以每組4人計算得出",
+        "label": "Expected Attendance",
+        "value": "32人"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Special Requirements",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Potential Behavioral Patterns",
+        "value": null
+      }
+    ],
+    "scenarios": [
+      {
+        "title": "Event Delay",
+        "fields": [
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Trigger Condition",
+            "value": "時程表中的活動（如在中廊的報到或崙暉樓的始業式）未能依預定時間完成而發生延遲。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Initial State",
+            "value": "活動執行進度落後於時程表規劃，致使當前活動尚未結束。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Potential Impact",
+            "value": "導致後續於崙暉樓、生物實驗室、理化實驗室、音樂教室、大會議室及操場等地點進行之活動時間遭到順延。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Affected Processes",
+            "value": "影響報到、始業式、團康遊戲、劇情導入、各時段活動、獄友幫幫忙、午餐、大課程、QA問答及頒獎等後續流程。"
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Resource Changes",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Possible Actions",
+            "value": null
+          }
+        ]
+      },
+      {
+        "title": "Equipment Failure",
+        "fields": [
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Trigger Condition",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Initial State",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Potential Impact",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Affected Processes",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Resource Changes",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Possible Actions",
+            "value": null
+          }
+        ]
+      },
+      {
+        "title": "Rain",
+        "fields": [
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Trigger Condition",
+            "value": "下雨"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Initial State",
+            "value": "活動依原時程進行"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Potential Impact",
+            "value": "於操場進行的「獄友幫幫忙」及於水泥排球場、鐘樓、垃圾場、銅像、PU排球場進行的「大課程」受影響"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Affected Processes",
+            "value": "「獄友幫幫忙」（操場）與「大課程」（水泥排球場、鐘樓、垃圾場、銅像、PU排球場）"
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Resource Changes",
+            "value": null
+          },
+          {
+            "status": "missing",
+            "pages": [],
+            "quote": null,
+            "note": null,
+            "label": "Possible Actions",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "dependencies": [],
+    "risks": [
+      {
+        "status": "confirmed",
+        "pages": [
+          7
+        ],
+        "quote": "金額不夠的話會再用支票形式,請小隊輔要謹慎收好",
+        "note": null,
+        "risk": "獎金金額不夠",
+        "probability": null,
+        "impact": null,
+        "mitigation": "會再用支票形式，請小隊輔謹慎收好"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          9
+        ],
+        "quote": "有突發狀況能自行解決就自行解決，無法再求助敏坊或奎銘",
+        "note": null,
+        "risk": "活動期間發生突發狀況",
+        "probability": null,
+        "impact": null,
+        "mitigation": "能自行解決就自行解決，無法處理再求助相關負責人員"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          10
+        ],
+        "quote": "1. 要有活動規劃、考量場地與雨備方案",
+        "note": null,
+        "risk": "天候影響活動進行",
+        "probability": null,
+        "impact": null,
+        "mitigation": "活動組需考量場地與雨備方案"
+      }
+    ],
+    "contingency": [
+      {
+        "status": "confirmed",
+        "pages": [
+          8
+        ],
+        "quote": "優先使用辦公室電話",
+        "note": null,
+        "label": "Emergency Contact",
+        "value": "優先使用辦公室電話"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Alternative Venue",
+        "value": null
+      },
+      {
+        "status": "unverified",
+        "pages": [],
+        "quote": "家政教室碗筷(備用)",
+        "note": "引文找不到「家政教室碗筷(備用)」",
+        "label": "Backup Equipment",
+        "value": "家政教室碗筷"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Alternative Schedule",
+        "value": null
+      },
+      {
+        "status": "unverified",
+        "pages": [
+          9
+        ],
+        "quote": "有突發狀況能自行解決就自行解決",
+        "note": "引文沒有提到緊急應變程序",
+        "label": "Emergency Procedures",
+        "value": "突發狀況自行解決，無法處理則尋求幹部支援"
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "16:15 歸賦 沒有結束時間",
+        "pages": [
+          6
+        ]
+      },
+      {
+        "description": "隊輔標題寫「8*2」(16 人)，但八個小隊實際列出 25 位隊輔；Agents 表採用名單人數 25",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "description": "闖關輪替：第3、4小隊兩次排到 B 關（時段一、三）且沒去 D 關；第7、8小隊兩次排到 D 關（時段一、三）且沒去 B 關，時段三的 B、D 可能對調。模擬照原文",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "required_data": [
+      {
+        "item": "16:15 歸賦 的結束時間",
+        "purpose": "計算活動時長",
+        "priority": "高"
+      },
+      {
+        "item": "中廊 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      },
+      {
+        "item": "崙暉樓 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      },
+      {
+        "item": "操場 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      }
+    ]
+  },
+  "llm_raw_output": {
+    "timeline[0]": {
+      "rows": [
+        {
+          "ref": 0,
+          "activity": "報到",
+          "venues": [
+            "中廊"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 1,
+          "activity": "始業式",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "全體工作人員"
+        },
+        {
+          "ref": 2,
+          "activity": "團康遊戲",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 3,
+          "activity": "劇情導入",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[4]": {
+      "rows": [
+        {
+          "ref": 4,
+          "activity": "時段一",
+          "venues": [
+            "各關卡",
+            "教室",
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 5,
+          "activity": "休息",
+          "venues": [],
+          "responsible": null
+        },
+        {
+          "ref": 6,
+          "activity": "時段二",
+          "venues": [
+            "各關卡",
+            "教室",
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 7,
+          "activity": "休息",
+          "venues": [],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[8]": {
+      "rows": [
+        {
+          "ref": 8,
+          "activity": "獄友幫幫忙",
+          "venues": [
+            "操場"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 9,
+          "activity": "午餐",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "主任"
+        },
+        {
+          "ref": 10,
+          "activity": "時段三",
+          "venues": [
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 11,
+          "activity": "休息",
+          "venues": [],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[12]": {
+      "rows": [
+        {
+          "ref": 12,
+          "activity": "時段四",
+          "venues": [
+            "各關卡",
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 13,
+          "activity": "休息",
+          "venues": [],
+          "responsible": null
+        },
+        {
+          "ref": 14,
+          "activity": "大課程",
+          "venues": [
+            "水泥排球場",
+            "崙暉樓",
+            "教學樓2樓",
+            "鐘樓",
+            "垃圾場",
+            "銅像",
+            "PU排球場"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 15,
+          "activity": "休息",
+          "venues": [],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[16]": {
+      "rows": [
+        {
+          "ref": 16,
+          "activity": "QA問答",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 17,
+          "activity": "頒獎",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 18,
+          "activity": "歸賦",
+          "venues": [],
+          "responsible": "全體工作人員"
+        }
+      ]
+    },
+    "overview[0]": {
+      "f0": {
+        "found": true,
+        "value": "二中科學營×密室脫逃之越獄風雲",
+        "quote": "二中科學營×密室脫逃之越獄風雲",
+        "inferred": false,
+        "note": null
+      },
+      "f1": {
+        "found": true,
+        "value": "2026-03-07",
+        "quote": "2026/03/07",
+        "inferred": false,
+        "note": null
+      },
+      "f2": {
+        "found": true,
+        "value": "崙暉樓",
+        "quote": "崙暉樓",
+        "inferred": false,
+        "note": null
+      },
+      "f3": {
+        "found": true,
+        "value": "32人",
+        "quote": "8小組(每組4人)",
+        "inferred": true,
+        "note": "8小組乘以每組4人計算得出32人"
+      },
+      "f4": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      }
+    },
+    "human_resources+equipment[0]": {
+      "f0": {
+        "found": true,
+        "value": "32人",
+        "quote": "所有人員名單:\n主任、敏坊老師、李昀臻(逢甲大學 資訊工程學系)、李品君、楊宇勝（淡江大學　企業管理學系）、廖子芮、廖品昀、張晏軒、陳柏君、廖翊",
+        "inferred": true,
+        "note": "計算所有人員名單中的人數共為32人"
+      },
+      "f1": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f2": {
+        "found": true,
+        "value": "策畫組",
+        "quote": "策畫組：主任、老師、昀臻、品君、宇勝",
+        "inferred": false,
+        "note": null
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f4": {
+        "found": true,
+        "value": "2支",
+        "quote": "麥克風*2",
+        "inferred": false,
+        "note": null
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      }
+    },
+    "budget+constraints[0]": {
+      "f0": {
+        "found": true,
+        "value": "66750",
+        "quote": "總金額:66750",
+        "inferred": false,
+        "note": null
+      },
+      "f1": {
+        "found": true,
+        "value": "1350",
+        "quote": "還剩餘1350可使用",
+        "inferred": false,
+        "note": null
+      },
+      "f2": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f4": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f6": {
+        "found": true,
+        "value": "隊輔需做好榜樣，且非重大情節不能兇小隊員",
+        "quote": "請做好榜樣",
+        "inferred": false,
+        "note": null
+      }
+    },
+    "participant_profiles+contingency[0]": {
+      "f0": {
+        "found": true,
+        "value": "小隊員",
+        "quote": "貼指標引導小隊員到崙暉樓",
+        "inferred": false,
+        "note": null
+      },
+      "f1": {
+        "found": true,
+        "value": "32人",
+        "quote": "8小組(每組4人)",
+        "inferred": true,
+        "note": "由8個小組乘以每組4人計算得出"
+      },
+      "f2": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f4": {
+        "found": true,
+        "value": "優先使用辦公室電話",
+        "quote": "優先使用辦公室電話",
+        "inferred": false,
+        "note": null
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f6": {
+        "found": true,
+        "value": "家政教室碗筷",
+        "quote": "家政教室碗筷(備用)",
+        "inferred": false,
+        "note": null
+      },
+      "f7": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": null
+      },
+      "f8": {
+        "found": true,
+        "value": "突發狀況自行解決，無法處理則尋求幹部支援",
+        "quote": "有突發狀況能自行解決就自行解決",
+        "inferred": false,
+        "note": null
+      }
+    },
+    "roles[0]": {
+      "roles": [
+        {
+          "role": "小隊員",
+          "kind": "participant",
+          "count": 32,
+          "quote": "🔺8小組(每組4人)",
+          "inferred": true,
+          "note": "8 × 4 = 32"
+        },
+        {
+          "role": "隊輔",
+          "kind": "staff",
+          "count": 16,
+          "quote": "●  隊輔(8*2)",
+          "inferred": true,
+          "note": "8 × 2 = 16"
+        }
+      ]
+    },
+    "roles[1]": {
+      "roles": [
+        {
+          "role": "策劃組",
+          "kind": "staff",
+          "count": 3,
+          "quote": "策劃組   昀臻、品君、宇勝",
+          "inferred": true,
+          "note": "數名單：昀臻、品君、宇勝共3人"
+        },
+        {
+          "role": "課程組",
+          "kind": "staff",
+          "count": 5,
+          "quote": "課程組   子嫻、祐昌、咨涵、梓涵、秉衡",
+          "inferred": true,
+          "note": "數名單：子嫻、祐昌、咨涵、梓涵、秉衡共5人"
+        },
+        {
+          "role": "隊輔組",
+          "kind": "staff",
+          "count": 25,
+          "quote": "第一小隊:翌琁、秉衡、儒吟 第二小隊:浤幃、晏軒、咨涵 第三小隊:貫棋、祐昌、子嫻 第四小隊:奕婷、佩炘、柏丞 第五小隊:千雅、子芃、珮辛、峻旻 第六小隊:子瑜、品昀、梓涵 第七小隊:翊涵、奕晴、梓瑜 第八小隊:柏君、得禎、子芮",
+          "inferred": true,
+          "note": "數小隊名單合計：3+3+3+3+4+3+3+3=25人"
+        },
+        {
+          "role": "攝影組",
+          "kind": "staff",
+          "count": 2,
+          "quote": "攝影組   敏坊、奎銘",
+          "inferred": true,
+          "note": "數名單：敏坊、奎銘共2人"
+        },
+        {
+          "role": "美宣組",
+          "kind": "staff",
+          "count": 2,
+          "quote": "美宣組   子瑜、佩愉",
+          "inferred": true,
+          "note": "數名單：子瑜、佩愉共2人"
+        },
+        {
+          "role": "活動組",
+          "kind": "staff",
+          "count": 2,
+          "quote": "活動組   宜峯、晏軒",
+          "inferred": true,
+          "note": "數名單：宜峯、晏軒共2人"
+        },
+        {
+          "role": "機動組",
+          "kind": "staff",
+          "count": 2,
+          "quote": "機動組   翊涵、柏君",
+          "inferred": true,
+          "note": "數名單：翊涵、柏君共2人"
+        }
+      ]
+    },
+    "risks[0]": {
+      "risks": []
+    },
+    "risks[1]": {
+      "risks": [
+        {
+          "risk": "獎金金額不夠",
+          "mitigation": "會再用支票形式，請小隊輔謹慎收好",
+          "quote": "金額不夠的話會再用支票形式,請小隊輔要謹慎收好"
+        },
+        {
+          "risk": "活動期間發生突發狀況",
+          "mitigation": "能自行解決就自行解決，無法處理再求助相關負責人員",
+          "quote": "有突發狀況能自行解決就自行解決，無法再求助敏坊或奎銘"
+        },
+        {
+          "risk": "天候影響活動進行",
+          "mitigation": "活動組需考量場地與雨備方案",
+          "quote": "1. 要有活動規劃、考量場地與雨備方案"
+        }
+      ]
+    },
+    "scenario.Event Delay": {
+      "f0": "時程表中的活動（如在中廊的報到或崙暉樓的始業式）未能依預定時間完成而發生延遲。",
+      "f1": "活動執行進度落後於時程表規劃，致使當前活動尚未結束。",
+      "f2": "導致後續於崙暉樓、生物實驗室、理化實驗室、音樂教室、大會議室及操場等地點進行之活動時間遭到順延。",
+      "f3": "影響報到、始業式、團康遊戲、劇情導入、各時段活動、獄友幫幫忙、午餐、大課程、QA問答及頒獎等後續流程。",
+      "f4": null,
+      "f5": null
+    },
+    "scenario.Equipment Failure": {
+      "f0": null,
+      "f1": null,
+      "f2": null,
+      "f3": null,
+      "f4": null,
+      "f5": null
+    },
+    "scenario.Rain": {
+      "f0": "下雨",
+      "f1": "活動依原時程進行",
+      "f2": "於操場進行的「獄友幫幫忙」及於水泥排球場、鐘樓、垃圾場、銅像、PU排球場進行的「大課程」受影響",
+      "f3": "「獄友幫幫忙」（操場）與「大課程」（水泥排球場、鐘樓、垃圾場、銅像、PU排球場）",
+      "f4": null,
+      "f5": null
+    }
+  },
+  "manual_edits": [
+    {
+      "at": "2026-12-03T18:04:30+00:00",
+      "by": "人工核對 PDF 後修改（Claude Code 協助）",
+      "changes": [
+        "roles：改用第 1 頁名單，隊輔 25、其他工作人員 7（共 32 人），移除第 8–10 頁重疊分組",
+        "venues：補上第 3–5 頁的生物實驗室、理化實驗室、音樂教室、大會議室",
+        "data_issues：記錄隊輔 8*2 與名單 25 人不一致"
+      ]
+    },
+    {
+      "at": "2026-12-03T18:07:46+00:00",
+      "by": "人工核對 PDF 後修改（Claude Code 協助）",
+      "changes": [
+        "timeline：時段一～四各拆成 A～D 四關對戰，場地與對戰小隊依第 3–5 頁「闖關順序及地點」",
+        "data_issues：記錄時段三 B、D 關可能對調"
+      ]
+    }
+  ]
+}

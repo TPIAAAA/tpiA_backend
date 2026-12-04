@@ -1,0 +1,229 @@
+[
+  {
+    "field_path": "activities.歸賦.duration_min",
+    "value": 15,
+    "rationale": "原文沒有結束時間，假設 15 分鐘"
+  },
+  {
+    "field_path": "activities.始業式.depends_on",
+    "value": [
+      "報到"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.團康遊戲.depends_on",
+    "value": [
+      "始業式"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.劇情導入.depends_on",
+    "value": [
+      "團康遊戲"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段一A關 1vs2.depends_on",
+    "value": [
+      "劇情導入"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段一B關 3vs4.depends_on",
+    "value": [
+      "劇情導入"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段一C關 5vs6.depends_on",
+    "value": [
+      "劇情導入"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段一D關 7vs8.depends_on",
+    "value": [
+      "劇情導入"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.1010_休息.depends_on",
+    "value": [
+      "時段一A關 1vs2",
+      "時段一B關 3vs4",
+      "時段一C關 5vs6",
+      "時段一D關 7vs8"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段二A關 3vs4.depends_on",
+    "value": [
+      "1010_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段二B關 1vs2.depends_on",
+    "value": [
+      "1010_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段二C關 7vs8.depends_on",
+    "value": [
+      "1010_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段二D關 5vs6.depends_on",
+    "value": [
+      "1010_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.1100_休息.depends_on",
+    "value": [
+      "時段二A關 3vs4",
+      "時段二B關 1vs2",
+      "時段二C關 7vs8",
+      "時段二D關 5vs6"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.獄友幫幫忙.depends_on",
+    "value": [
+      "1100_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.午餐.depends_on",
+    "value": [
+      "獄友幫幫忙"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段三A關 5vs6.depends_on",
+    "value": [
+      "午餐"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段三B關 3vs4.depends_on",
+    "value": [
+      "午餐"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段三C關 1vs2.depends_on",
+    "value": [
+      "午餐"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段三D關 7vs8.depends_on",
+    "value": [
+      "午餐"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.1340_休息.depends_on",
+    "value": [
+      "時段三A關 5vs6",
+      "時段三B關 3vs4",
+      "時段三C關 1vs2",
+      "時段三D關 7vs8"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段四A關 7vs8.depends_on",
+    "value": [
+      "1340_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段四B關 5vs6.depends_on",
+    "value": [
+      "1340_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段四C關 3vs4.depends_on",
+    "value": [
+      "1340_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.時段四D關 1vs2.depends_on",
+    "value": [
+      "1340_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.1430_休息.depends_on",
+    "value": [
+      "時段四A關 7vs8",
+      "時段四B關 5vs6",
+      "時段四C關 3vs4",
+      "時段四D關 1vs2"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.大課程.depends_on",
+    "value": [
+      "1430_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.1540_休息.depends_on",
+    "value": [
+      "大課程"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.QA問答.depends_on",
+    "value": [
+      "1540_休息"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.頒獎.depends_on",
+    "value": [
+      "QA問答"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  },
+  {
+    "field_path": "activities.歸賦.depends_on",
+    "value": [
+      "頒獎"
+    ],
+    "rationale": "全體依時程進行；闖關四關同時進行，下一段等四關都結束（依第 3–5 頁）"
+  }
+]
