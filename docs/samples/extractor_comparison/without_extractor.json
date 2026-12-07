@@ -1,0 +1,706 @@
+{
+  "method": "知識庫 → 事實 → 編譯器（試作，尚未用於產品）",
+  "fact_count": 50,
+  "status_count": {
+    "confirmed": 9,
+    "inferred": 37,
+    "missing": 4
+  },
+  "first_compile_issues": [
+    {
+      "field_path": "activities.歸賦.duration_min",
+      "code": "marked_missing"
+    },
+    {
+      "field_path": "resources.中廊.capacity",
+      "code": "marked_missing"
+    },
+    {
+      "field_path": "resources.崙暉樓.capacity",
+      "code": "marked_missing"
+    },
+    {
+      "field_path": "resources.操場.capacity",
+      "code": "marked_missing"
+    }
+  ],
+  "assumptions": [
+    {
+      "field_path": "activities.歸賦.duration_min",
+      "value": 15,
+      "rationale": "示範用假設值"
+    },
+    {
+      "field_path": "resources.中廊.capacity",
+      "value": 1,
+      "rationale": "示範用假設值"
+    },
+    {
+      "field_path": "resources.崙暉樓.capacity",
+      "value": 1,
+      "rationale": "示範用假設值"
+    },
+    {
+      "field_path": "resources.操場.capacity",
+      "value": 1,
+      "rationale": "示範用假設值"
+    }
+  ],
+  "needs_review_count": 41,
+  "model_hash": "sha256:d2b1250cfb0e9cab977271b5200d549ef801246b1494a5015e9e055cefc210da",
+  "facts": [
+    {
+      "field_path": "name",
+      "value": "二中科學營×密室脫逃之越獄風雲",
+      "status": "confirmed",
+      "source": {
+        "page": null,
+        "text": "二中科學營×密室脫逃之越獄風雲",
+        "locator": "title"
+      }
+    },
+    {
+      "field_path": "activities.報到.planned_start_min",
+      "value": 0.0,
+      "status": "inferred",
+      "source": {
+        "page": 2,
+        "text": "08:00 報到",
+        "locator": "timeline[0]"
+      }
+    },
+    {
+      "field_path": "activities.報到.duration_min",
+      "value": 25.0,
+      "status": "inferred",
+      "source": {
+        "page": 2,
+        "text": "08:00 報到",
+        "locator": "timeline[0]"
+      }
+    },
+    {
+      "field_path": "activities.報到.resource_id",
+      "value": "中廊",
+      "status": "confirmed",
+      "source": {
+        "page": 2,
+        "text": "08:00 報到",
+        "locator": "timeline[0]"
+      }
+    },
+    {
+      "field_path": "activities.始業式.planned_start_min",
+      "value": 25.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "08:25 始業式",
+        "locator": "timeline[1]"
+      }
+    },
+    {
+      "field_path": "activities.始業式.duration_min",
+      "value": 20.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "08:25 始業式",
+        "locator": "timeline[1]"
+      }
+    },
+    {
+      "field_path": "activities.始業式.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 3,
+        "text": "08:25 始業式",
+        "locator": "timeline[1]"
+      }
+    },
+    {
+      "field_path": "activities.團康遊戲.planned_start_min",
+      "value": 45.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "08:45 團康遊戲",
+        "locator": "timeline[2]"
+      }
+    },
+    {
+      "field_path": "activities.團康遊戲.duration_min",
+      "value": 30.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "08:45 團康遊戲",
+        "locator": "timeline[2]"
+      }
+    },
+    {
+      "field_path": "activities.團康遊戲.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 3,
+        "text": "08:45 團康遊戲",
+        "locator": "timeline[2]"
+      }
+    },
+    {
+      "field_path": "activities.劇情導入.planned_start_min",
+      "value": 75.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "09:15 劇情導入",
+        "locator": "timeline[3]"
+      }
+    },
+    {
+      "field_path": "activities.劇情導入.duration_min",
+      "value": 15.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "09:15 劇情導入",
+        "locator": "timeline[3]"
+      }
+    },
+    {
+      "field_path": "activities.劇情導入.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 3,
+        "text": "09:15 劇情導入",
+        "locator": "timeline[3]"
+      }
+    },
+    {
+      "field_path": "activities.時段一.planned_start_min",
+      "value": 90.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "09:30 時段一",
+        "locator": "timeline[4]"
+      }
+    },
+    {
+      "field_path": "activities.時段一.duration_min",
+      "value": 40.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "09:30 時段一",
+        "locator": "timeline[4]"
+      }
+    },
+    {
+      "field_path": "activities.1010_休息.planned_start_min",
+      "value": 130.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "10:10 休息",
+        "locator": "timeline[5]"
+      }
+    },
+    {
+      "field_path": "activities.1010_休息.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 3,
+        "text": "10:10 休息",
+        "locator": "timeline[5]"
+      }
+    },
+    {
+      "field_path": "activities.時段二.planned_start_min",
+      "value": 140.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "10:20 時段二",
+        "locator": "timeline[6]"
+      }
+    },
+    {
+      "field_path": "activities.時段二.duration_min",
+      "value": 40.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "10:20 時段二",
+        "locator": "timeline[6]"
+      }
+    },
+    {
+      "field_path": "activities.1100_休息.planned_start_min",
+      "value": 180.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "11:00 休息",
+        "locator": "timeline[7]"
+      }
+    },
+    {
+      "field_path": "activities.1100_休息.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "11:00 休息",
+        "locator": "timeline[7]"
+      }
+    },
+    {
+      "field_path": "activities.獄友幫幫忙.planned_start_min",
+      "value": 190.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "11:10 獄友幫幫忙",
+        "locator": "timeline[8]"
+      }
+    },
+    {
+      "field_path": "activities.獄友幫幫忙.duration_min",
+      "value": 50.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "11:10 獄友幫幫忙",
+        "locator": "timeline[8]"
+      }
+    },
+    {
+      "field_path": "activities.獄友幫幫忙.resource_id",
+      "value": "操場",
+      "status": "confirmed",
+      "source": {
+        "page": 4,
+        "text": "11:10 獄友幫幫忙",
+        "locator": "timeline[8]"
+      }
+    },
+    {
+      "field_path": "activities.午餐.planned_start_min",
+      "value": 240.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "12:00 午餐",
+        "locator": "timeline[9]"
+      }
+    },
+    {
+      "field_path": "activities.午餐.duration_min",
+      "value": 60.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "12:00 午餐",
+        "locator": "timeline[9]"
+      }
+    },
+    {
+      "field_path": "activities.午餐.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 4,
+        "text": "12:00 午餐",
+        "locator": "timeline[9]"
+      }
+    },
+    {
+      "field_path": "activities.時段三.planned_start_min",
+      "value": 300.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "13:00 時段三",
+        "locator": "timeline[10]"
+      }
+    },
+    {
+      "field_path": "activities.時段三.duration_min",
+      "value": 40.0,
+      "status": "inferred",
+      "source": {
+        "page": 4,
+        "text": "13:00 時段三",
+        "locator": "timeline[10]"
+      }
+    },
+    {
+      "field_path": "activities.1340_休息.planned_start_min",
+      "value": 340.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "13:40 休息",
+        "locator": "timeline[11]"
+      }
+    },
+    {
+      "field_path": "activities.1340_休息.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "13:40 休息",
+        "locator": "timeline[11]"
+      }
+    },
+    {
+      "field_path": "activities.時段四.planned_start_min",
+      "value": 350.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "13:50 時段四",
+        "locator": "timeline[12]"
+      }
+    },
+    {
+      "field_path": "activities.時段四.duration_min",
+      "value": 40.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "13:50 時段四",
+        "locator": "timeline[12]"
+      }
+    },
+    {
+      "field_path": "activities.1430_休息.planned_start_min",
+      "value": 390.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "14:30 休息",
+        "locator": "timeline[13]"
+      }
+    },
+    {
+      "field_path": "activities.1430_休息.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "14:30 休息",
+        "locator": "timeline[13]"
+      }
+    },
+    {
+      "field_path": "activities.大課程.planned_start_min",
+      "value": 400.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "14:40 大課程",
+        "locator": "timeline[14]"
+      }
+    },
+    {
+      "field_path": "activities.大課程.duration_min",
+      "value": 60.0,
+      "status": "inferred",
+      "source": {
+        "page": 5,
+        "text": "14:40 大課程",
+        "locator": "timeline[14]"
+      }
+    },
+    {
+      "field_path": "activities.1540_休息.planned_start_min",
+      "value": 460.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "15:40 休息",
+        "locator": "timeline[15]"
+      }
+    },
+    {
+      "field_path": "activities.1540_休息.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "15:40 休息",
+        "locator": "timeline[15]"
+      }
+    },
+    {
+      "field_path": "activities.QA問答.planned_start_min",
+      "value": 470.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "15:50 QA問答",
+        "locator": "timeline[16]"
+      }
+    },
+    {
+      "field_path": "activities.QA問答.duration_min",
+      "value": 15.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "15:50 QA問答",
+        "locator": "timeline[16]"
+      }
+    },
+    {
+      "field_path": "activities.QA問答.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 6,
+        "text": "15:50 QA問答",
+        "locator": "timeline[16]"
+      }
+    },
+    {
+      "field_path": "activities.頒獎.planned_start_min",
+      "value": 485.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "16:05 頒獎",
+        "locator": "timeline[17]"
+      }
+    },
+    {
+      "field_path": "activities.頒獎.duration_min",
+      "value": 10.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "16:05 頒獎",
+        "locator": "timeline[17]"
+      }
+    },
+    {
+      "field_path": "activities.頒獎.resource_id",
+      "value": "崙暉樓",
+      "status": "confirmed",
+      "source": {
+        "page": 6,
+        "text": "16:05 頒獎",
+        "locator": "timeline[17]"
+      }
+    },
+    {
+      "field_path": "activities.歸賦.planned_start_min",
+      "value": 495.0,
+      "status": "inferred",
+      "source": {
+        "page": 6,
+        "text": "16:15 歸賦",
+        "locator": "timeline[18]"
+      }
+    },
+    {
+      "field_path": "activities.歸賦.duration_min",
+      "value": null,
+      "status": "missing",
+      "source": {
+        "page": 6,
+        "text": "16:15 歸賦",
+        "locator": "timeline[18]"
+      }
+    },
+    {
+      "field_path": "resources.中廊.capacity",
+      "value": null,
+      "status": "missing",
+      "source": {
+        "page": 2,
+        "text": "中廊",
+        "locator": "venues[0]"
+      }
+    },
+    {
+      "field_path": "resources.崙暉樓.capacity",
+      "value": null,
+      "status": "missing",
+      "source": {
+        "page": 3,
+        "text": "崙暉樓",
+        "locator": "venues[1]"
+      }
+    },
+    {
+      "field_path": "resources.操場.capacity",
+      "value": null,
+      "status": "missing",
+      "source": {
+        "page": 4,
+        "text": "操場",
+        "locator": "venues[2]"
+      }
+    }
+  ],
+  "ir": {
+    "name": "二中科學營×密室脫逃之越獄風雲",
+    "resources": [
+      {
+        "id": "中廊",
+        "capacity": 1
+      },
+      {
+        "id": "崙暉樓",
+        "capacity": 1
+      },
+      {
+        "id": "操場",
+        "capacity": 1
+      }
+    ],
+    "activities": [
+      {
+        "id": "報到",
+        "planned_start_min": 0.0,
+        "duration_min": 25.0,
+        "resource_id": "中廊",
+        "depends_on": []
+      },
+      {
+        "id": "始業式",
+        "planned_start_min": 25.0,
+        "duration_min": 20.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "團康遊戲",
+        "planned_start_min": 45.0,
+        "duration_min": 30.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "劇情導入",
+        "planned_start_min": 75.0,
+        "duration_min": 15.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "時段一",
+        "planned_start_min": 90.0,
+        "duration_min": 40.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "1010_休息",
+        "planned_start_min": 130.0,
+        "duration_min": 10.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "時段二",
+        "planned_start_min": 140.0,
+        "duration_min": 40.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "1100_休息",
+        "planned_start_min": 180.0,
+        "duration_min": 10.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "獄友幫幫忙",
+        "planned_start_min": 190.0,
+        "duration_min": 50.0,
+        "resource_id": "操場",
+        "depends_on": []
+      },
+      {
+        "id": "午餐",
+        "planned_start_min": 240.0,
+        "duration_min": 60.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "時段三",
+        "planned_start_min": 300.0,
+        "duration_min": 40.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "1340_休息",
+        "planned_start_min": 340.0,
+        "duration_min": 10.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "時段四",
+        "planned_start_min": 350.0,
+        "duration_min": 40.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "1430_休息",
+        "planned_start_min": 390.0,
+        "duration_min": 10.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "大課程",
+        "planned_start_min": 400.0,
+        "duration_min": 60.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "1540_休息",
+        "planned_start_min": 460.0,
+        "duration_min": 10.0,
+        "resource_id": null,
+        "depends_on": []
+      },
+      {
+        "id": "QA問答",
+        "planned_start_min": 470.0,
+        "duration_min": 15.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "頒獎",
+        "planned_start_min": 485.0,
+        "duration_min": 10.0,
+        "resource_id": "崙暉樓",
+        "depends_on": []
+      },
+      {
+        "id": "歸賦",
+        "planned_start_min": 495.0,
+        "duration_min": 15.0,
+        "resource_id": null,
+        "depends_on": []
+      }
+    ],
+    "agents": []
+  }
+}

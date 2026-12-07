@@ -1,0 +1,1342 @@
+{
+  "schema_version": "plan2sim.knowledge_base.v1",
+  "generated_at": "2026-12-01T11:08:35+00:00",
+  "source": {
+    "file_name": "（已移除）",
+    "document_id": "（已移除）"
+  },
+  "llm": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "prompt_version": "2026-11-30.1",
+    "calls": [
+      {
+        "purpose": "knowledge_base.timeline[0]",
+        "schema_name": "plan2sim_timeline",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 80.891,
+        "input_tokens": 1127,
+        "output_tokens": 168
+      },
+      {
+        "purpose": "knowledge_base.timeline[4]",
+        "schema_name": "plan2sim_timeline",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 8.751,
+        "input_tokens": 1007,
+        "output_tokens": 200
+      },
+      {
+        "purpose": "knowledge_base.timeline[8]",
+        "schema_name": "plan2sim_timeline",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 6.182,
+        "input_tokens": 891,
+        "output_tokens": 159
+      },
+      {
+        "purpose": "knowledge_base.timeline[12]",
+        "schema_name": "plan2sim_timeline",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 7.675,
+        "input_tokens": 1064,
+        "output_tokens": 202
+      },
+      {
+        "purpose": "knowledge_base.timeline[16]",
+        "schema_name": "plan2sim_timeline",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 5.446,
+        "input_tokens": 900,
+        "output_tokens": 131
+      },
+      {
+        "purpose": "knowledge_base.overview[0]",
+        "schema_name": "plan2sim_items",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 12.476,
+        "input_tokens": 1471,
+        "output_tokens": 324
+      },
+      {
+        "purpose": "knowledge_base.human_resources+equipment[0]",
+        "schema_name": "plan2sim_items",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 14.439,
+        "input_tokens": 2873,
+        "output_tokens": 393
+      },
+      {
+        "purpose": "knowledge_base.budget+constraints[0]",
+        "schema_name": "plan2sim_items",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 11.279,
+        "input_tokens": 676,
+        "output_tokens": 314
+      },
+      {
+        "purpose": "knowledge_base.participant_profiles+contingency[0]",
+        "schema_name": "plan2sim_items",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 15.599,
+        "input_tokens": 1797,
+        "output_tokens": 437
+      },
+      {
+        "purpose": "knowledge_base.risks[0]",
+        "schema_name": "plan2sim_risks",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 2.087,
+        "input_tokens": 3737,
+        "output_tokens": 9
+      },
+      {
+        "purpose": "knowledge_base.risks[1]",
+        "schema_name": "plan2sim_risks",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 1.631,
+        "input_tokens": 1740,
+        "output_tokens": 9
+      },
+      {
+        "purpose": "knowledge_base.scenario.Event Delay",
+        "schema_name": "plan2sim_scenario",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 6.84,
+        "input_tokens": 978,
+        "output_tokens": 173
+      },
+      {
+        "purpose": "knowledge_base.scenario.Equipment Failure",
+        "schema_name": "plan2sim_scenario",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 7.288,
+        "input_tokens": 978,
+        "output_tokens": 188
+      },
+      {
+        "purpose": "knowledge_base.scenario.Rain",
+        "schema_name": "plan2sim_scenario",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "model_version": "Qwen/Qwen2.5-7B-Instruct",
+        "prompt_version": "2026-11-30.1",
+        "latency_s": 7.882,
+        "input_tokens": 976,
+        "output_tokens": 207
+      }
+    ]
+  },
+  "verification": {
+    "downgraded_to_unverified": [
+      "timeline 15:50：原文找不到地點「嶽輝樓」，未採用",
+      "timeline 16:05：原文找不到地點「嶽輝樓」，未採用",
+      "human_resources.Event Coordinators：值不在引文中",
+      "equipment.Projectors：引文沒有提到投影機",
+      "equipment.Computers：引文沒有提到電腦"
+    ]
+  },
+  "knowledge_base": {
+    "title": "二中科學營×密室脫逃之越獄風雲",
+    "overview": [
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": null,
+        "note": null,
+        "label": "Event Name",
+        "value": "二中科學營×密室脫逃之越獄風雲"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          1
+        ],
+        "quote": null,
+        "note": null,
+        "label": "Event Date",
+        "value": "2026-03-07"
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Event Location",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Expected Participants",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Maximum Capacity",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Event Objectives",
+        "value": null
+      }
+    ],
+    "timeline": [
+      {
+        "status": "confirmed",
+        "pages": [
+          2
+        ],
+        "quote": null,
+        "note": null,
+        "start": "08:00",
+        "end": "08:25",
+        "activity": "報到",
+        "venue": "中廊",
+        "location_detail": "中廊",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "start": "08:25",
+        "end": "08:45",
+        "activity": "始業式",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "start": "08:45",
+        "end": "09:15",
+        "activity": "團康遊戲",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "start": "09:15",
+        "end": "09:30",
+        "activity": "劇情導入",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "start": "09:30",
+        "end": "10:10",
+        "activity": "時段一",
+        "venue": null,
+        "location_detail": "生物實驗室、理化實驗室、音樂教室、大會議室",
+        "responsible": "課程組"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "start": "10:10",
+        "end": "10:20",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "start": "10:20",
+        "end": "11:00",
+        "activity": "時段二",
+        "venue": null,
+        "location_detail": "生物實驗室、理化實驗室、音樂教室、大會議室",
+        "responsible": "課程組"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "start": "11:00",
+        "end": "11:10",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "start": "11:10",
+        "end": "12:00",
+        "activity": "獄友幫幫忙",
+        "venue": "操場",
+        "location_detail": "操場",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "start": "12:00",
+        "end": "13:00",
+        "activity": "午餐",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": "主任"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "start": "13:00",
+        "end": "13:40",
+        "activity": "時段三",
+        "venue": null,
+        "location_detail": "大會議室、理化實驗室、生物實驗室、音樂教室",
+        "responsible": "課程組"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": null,
+        "note": null,
+        "start": "13:40",
+        "end": "13:50",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": null,
+        "note": null,
+        "start": "13:50",
+        "end": "14:30",
+        "activity": "時段四",
+        "venue": null,
+        "location_detail": "理化實驗室、音樂教室、大會議室、生物實驗室",
+        "responsible": "課程組"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": null,
+        "note": null,
+        "start": "14:30",
+        "end": "14:40",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          5
+        ],
+        "quote": null,
+        "note": null,
+        "start": "14:40",
+        "end": "15:40",
+        "activity": "大課程",
+        "venue": null,
+        "location_detail": "水泥排球場、崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": null,
+        "note": null,
+        "start": "15:40",
+        "end": "15:50",
+        "activity": "休息",
+        "venue": null,
+        "location_detail": null,
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": null,
+        "note": null,
+        "start": "15:50",
+        "end": "16:05",
+        "activity": "QA問答",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": null,
+        "note": null,
+        "start": "16:05",
+        "end": "16:15",
+        "activity": "頒獎",
+        "venue": "崙暉樓",
+        "location_detail": "崙暉樓",
+        "responsible": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          6
+        ],
+        "quote": null,
+        "note": null,
+        "start": "16:15",
+        "end": null,
+        "activity": "歸賦",
+        "venue": null,
+        "location_detail": null,
+        "responsible": "全體工作"
+      }
+    ],
+    "timeline_notes": [],
+    "human_resources": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Total Staff",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": "原文為個人姓名，未寫入",
+        "label": "Registration Staff",
+        "value": null
+      },
+      {
+        "status": "unverified",
+        "pages": [
+          1
+        ],
+        "quote": null,
+        "note": "值不在引文中",
+        "label": "Event Coordinators",
+        "value": "策劃組"
+      }
+    ],
+    "venues": [
+      {
+        "status": "confirmed",
+        "pages": [
+          2
+        ],
+        "quote": null,
+        "note": null,
+        "name": "中廊",
+        "usage": "報到",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3,
+          4,
+          6
+        ],
+        "quote": null,
+        "note": null,
+        "name": "崙暉樓",
+        "usage": "始業式、團康遊戲、劇情導入、午餐、QA問答、頒獎",
+        "capacity": null
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          4
+        ],
+        "quote": null,
+        "note": null,
+        "name": "操場",
+        "usage": "獄友幫幫忙",
+        "capacity": null
+      }
+    ],
+    "equipment": [
+      {
+        "status": "unverified",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": "引文沒有提到投影機",
+        "label": "Projectors",
+        "value": "2"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": null,
+        "label": "Microphones",
+        "value": "2"
+      },
+      {
+        "status": "unverified",
+        "pages": [
+          3
+        ],
+        "quote": null,
+        "note": "引文沒有提到電腦",
+        "label": "Computers",
+        "value": "2"
+      }
+    ],
+    "budget": [
+      {
+        "status": "confirmed",
+        "pages": [
+          7
+        ],
+        "quote": null,
+        "note": null,
+        "label": "Total Budget",
+        "value": "66750"
+      },
+      {
+        "status": "confirmed",
+        "pages": [
+          7
+        ],
+        "quote": null,
+        "note": null,
+        "label": "Available Budget",
+        "value": "1350"
+      }
+    ],
+    "constraints": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Maximum Participants",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Venue Capacity",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Fixed Schedule",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Safety Requirements",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Non-negotiable Rules",
+        "value": null
+      }
+    ],
+    "participant_profiles": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Participant Types",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Expected Attendance",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Special Requirements",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Potential Behavioral Patterns",
+        "value": null
+      }
+    ],
+    "scenarios": [
+      {
+        "title": "Event Delay",
+        "fields": [
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Trigger Condition",
+            "value": "在08:25至08:45之間，始業式的開始時間延遲。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Initial State",
+            "value": "活動按照原定時程進行。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Potential Impact",
+            "value": "始業式後的團康遊戲、劇情導入以及其餘活動可能會因此延遲，具體影響程度視延遲時間而定。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Affected Processes",
+            "value": "團康遊戲、劇情導入、時段一至時段四、大課程、QA問答及頒獎可能會受到影響。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Resource Changes",
+            "value": "可能需要調整各活動所需的資源，例如教具、人員等。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Possible Actions",
+            "value": "根據實際延遲情況，重新安排各活動的順序和時間，確保所有活動能夠順利進行。"
+          }
+        ]
+      },
+      {
+        "title": "Equipment Failure",
+        "fields": [
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Trigger Condition",
+            "value": "在10:10至10:20的休息時間期間，生物實驗室、理化實驗室、音樂教室和大會議室的設備突然出現故障。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Initial State",
+            "value": "所有設備均正常運作，參與者正在進行預定的活動。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Potential Impact",
+            "value": "可能影響參與者的學習體驗和安全，導致活動無法順利進行。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Affected Processes",
+            "value": "團康遊戲、時段一、時段二、時段三、時段四和大課程等活動。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Resource Changes",
+            "value": "生物實驗室、理化實驗室、音樂教室和大會議室的設備需要維修。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Possible Actions",
+            "value": "立即通知維修人員前來檢查並修理設備，同時尋找替代場地或活動方式以確保活動能夠繼續進行。"
+          }
+        ]
+      },
+      {
+        "title": "Rain",
+        "fields": [
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Trigger Condition",
+            "value": "下雨"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Initial State",
+            "value": "08:00-16:15 在崙暉樓進行活動，其他時間在不同地點進行活動。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Potential Impact",
+            "value": "下雨可能會影響報到、始業式、團康遊戲、劇情導入、時段一、時段二、獄友幫幫忙、時段三、時段四、大課程等活動的進行，可能會導致活動延遲或取消。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Affected Processes",
+            "value": "報到、始業式、團康遊戲、劇情導入、時段一、時段二、獄友幫幫忙、時段三、時段四、大課程等活動可能會受到影響。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Resource Changes",
+            "value": "下雨可能會增加雨具、遮陽棚等資源的需求。"
+          },
+          {
+            "status": "inferred",
+            "pages": [],
+            "quote": null,
+            "note": "模型依時程提出的假設",
+            "label": "Possible Actions",
+            "value": "提供雨具、安排遮陽棚、調整活動順序或時間、通知學生準備雨具"
+          }
+        ]
+      }
+    ],
+    "dependencies": [],
+    "risks": [],
+    "contingency": [
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Emergency Contact",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Alternative Venue",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Backup Equipment",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Alternative Schedule",
+        "value": null
+      },
+      {
+        "status": "missing",
+        "pages": [],
+        "quote": null,
+        "note": null,
+        "label": "Emergency Procedures",
+        "value": null
+      }
+    ],
+    "data_issues": [
+      {
+        "description": "16:15 歸賦 沒有結束時間",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "required_data": [
+      {
+        "item": "16:15 歸賦 的結束時間",
+        "purpose": "計算活動時長",
+        "priority": "高"
+      },
+      {
+        "item": "中廊 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      },
+      {
+        "item": "崙暉樓 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      },
+      {
+        "item": "操場 的容量（可同時進行幾個活動）",
+        "purpose": "資源限制",
+        "priority": "高"
+      },
+      {
+        "item": "預計參加人數",
+        "purpose": "設定 Agent 數量",
+        "priority": "高"
+      }
+    ]
+  },
+  "llm_raw_output": {
+    "timeline[0]": {
+      "rows": [
+        {
+          "ref": 0,
+          "activity": "報到",
+          "venues": [
+            "中廊"
+          ],
+          "responsible": "〔姓名〕"
+        },
+        {
+          "ref": 1,
+          "activity": "始業式",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "null"
+        },
+        {
+          "ref": 2,
+          "activity": "團康遊戲",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "〔姓名〕"
+        },
+        {
+          "ref": 3,
+          "activity": "劇情導入",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "〔姓名〕"
+        }
+      ]
+    },
+    "timeline[4]": {
+      "rows": [
+        {
+          "ref": 4,
+          "activity": "時段一",
+          "venues": [
+            "教室",
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 5,
+          "activity": "休息",
+          "venues": [
+            "〔姓名〕",
+            "〔姓名〕"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 6,
+          "activity": "時段二",
+          "venues": [
+            "教室",
+            "生物實驗室",
+            "理化實驗室",
+            "音樂教室",
+            "大會議室"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 7,
+          "activity": "休息",
+          "venues": [
+            "〔姓名〕",
+            "〔姓名〕"
+          ],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[8]": {
+      "rows": [
+        {
+          "ref": 8,
+          "activity": "獄友幫幫忙",
+          "venues": [
+            "操場"
+          ],
+          "responsible": "〔姓名〕"
+        },
+        {
+          "ref": 9,
+          "activity": "午餐",
+          "venues": [
+            "崙暉樓"
+          ],
+          "responsible": "主任"
+        },
+        {
+          "ref": 10,
+          "activity": "時段三",
+          "venues": [
+            "各關卡"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 11,
+          "activity": "休息",
+          "venues": [],
+          "responsible": "〔姓名〕"
+        }
+      ]
+    },
+    "timeline[12]": {
+      "rows": [
+        {
+          "ref": 12,
+          "activity": "闖關",
+          "venues": [
+            "教室",
+            "〔姓名〕組(B):5 vs 6 (理化實驗室)",
+            "〔姓名〕組(C):3 vs 4 (音樂教室)",
+            "〔姓名〕組(D):1 vs 2 (大會議室)"
+          ],
+          "responsible": "課程組"
+        },
+        {
+          "ref": 13,
+          "activity": "休息",
+          "venues": [
+            "〔姓名〕"
+          ],
+          "responsible": null
+        },
+        {
+          "ref": 14,
+          "activity": "大課程",
+          "venues": [
+            "水泥排球場"
+          ],
+          "responsible": "〔姓名〕"
+        },
+        {
+          "ref": 15,
+          "activity": "休息",
+          "venues": [
+            "〔姓名〕"
+          ],
+          "responsible": null
+        }
+      ]
+    },
+    "timeline[16]": {
+      "rows": [
+        {
+          "ref": 16,
+          "activity": "QA問答",
+          "venues": [
+            "嶽輝樓"
+          ],
+          "responsible": "〔姓名〕"
+        },
+        {
+          "ref": 17,
+          "activity": "頒獎",
+          "venues": [
+            "嶽輝樓"
+          ],
+          "responsible": "〔姓名〕, 〔姓名〕"
+        },
+        {
+          "ref": 18,
+          "activity": "歸賦",
+          "venues": [],
+          "responsible": "全體工作"
+        }
+      ]
+    },
+    "overview[0]": {
+      "f0": {
+        "found": true,
+        "value": "二中科學營×密室脫逃之越獄風雲",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f1": {
+        "found": true,
+        "value": "2026-03-07",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f2": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f4": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      }
+    },
+    "human_resources+equipment[0]": {
+      "f0": {
+        "found": true,
+        "value": null,
+        "quote": null,
+        "inferred": true,
+        "note": "根據工作人員名單，共有24名工作人員。"
+      },
+      "f1": {
+        "found": true,
+        "value": "〔姓名〕",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f2": {
+        "found": true,
+        "value": "策劃組",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f3": {
+        "found": true,
+        "value": "2",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f4": {
+        "found": true,
+        "value": "2",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f5": {
+        "found": true,
+        "value": "2",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      }
+    },
+    "budget+constraints[0]": {
+      "f0": {
+        "found": true,
+        "value": "66750",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f1": {
+        "found": true,
+        "value": "1350",
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f2": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f4": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      },
+      "f6": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": ""
+      }
+    },
+    "participant_profiles+contingency[0]": {
+      "f0": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及參加者類型。"
+      },
+      "f1": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及預計出席人數。"
+      },
+      "f2": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及參加者的特殊需求。"
+      },
+      "f3": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及參加者可能的行為。"
+      },
+      "f4": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及緊急聯絡方式。"
+      },
+      "f5": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及備用場地。"
+      },
+      "f6": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及備用器材。"
+      },
+      "f7": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及備用時程。"
+      },
+      "f8": {
+        "found": false,
+        "value": null,
+        "quote": null,
+        "inferred": false,
+        "note": "文件中未提及緊急應變程序。"
+      }
+    },
+    "risks[0]": {
+      "risks": []
+    },
+    "risks[1]": {
+      "risks": []
+    },
+    "scenario.Event Delay": {
+      "f0": "在08:25至08:45之間，始業式的開始時間延遲。",
+      "f1": "活動按照原定時程進行。",
+      "f2": "始業式後的團康遊戲、劇情導入以及其餘活動可能會因此延遲，具體影響程度視延遲時間而定。",
+      "f3": "團康遊戲、劇情導入、時段一至時段四、大課程、QA問答及頒獎可能會受到影響。",
+      "f4": "可能需要調整各活動所需的資源，例如教具、人員等。",
+      "f5": "根據實際延遲情況，重新安排各活動的順序和時間，確保所有活動能夠順利進行。"
+    },
+    "scenario.Equipment Failure": {
+      "f0": "在10:10至10:20的休息時間期間，生物實驗室、理化實驗室、音樂教室和大會議室的設備突然出現故障。",
+      "f1": "所有設備均正常運作，參與者正在進行預定的活動。",
+      "f2": "可能影響參與者的學習體驗和安全，導致活動無法順利進行。",
+      "f3": "團康遊戲、時段一、時段二、時段三、時段四和大課程等活動。",
+      "f4": "生物實驗室、理化實驗室、音樂教室和大會議室的設備需要維修。",
+      "f5": "立即通知維修人員前來檢查並修理設備，同時尋找替代場地或活動方式以確保活動能夠繼續進行。"
+    },
+    "scenario.Rain": {
+      "f0": "下雨",
+      "f1": "08:00-16:15 在崙暉樓進行活動，其他時間在不同地點進行活動。",
+      "f2": "下雨可能會影響報到、始業式、團康遊戲、劇情導入、時段一、時段二、獄友幫幫忙、時段三、時段四、大課程等活動的進行，可能會導致活動延遲或取消。",
+      "f3": "報到、始業式、團康遊戲、劇情導入、時段一、時段二、獄友幫幫忙、時段三、時段四、大課程等活動可能會受到影響。",
+      "f4": "下雨可能會增加雨具、遮陽棚等資源的需求。",
+      "f5": "提供雨具、安排遮陽棚、調整活動順序或時間、通知學生準備雨具"
+    }
+  },
+  "redaction": "人名以〔姓名〕取代；引文 quote、來源檔名與雜湊已移除。"
+}

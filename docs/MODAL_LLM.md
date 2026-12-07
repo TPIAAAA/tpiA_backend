@@ -33,7 +33,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 ## 2. 註冊 Modal 帳號
 
-到 https://modal.com 註冊，可以用 GitHub 或 Google 帳號登入。免費方案每月有 $30 美元額度。預設用的 L4 GPU 大約 $0.8 美元／小時，只有在處理請求時才開機計費。
+到 https://modal.com 註冊，可以用 GitHub 或 Google 帳號登入。免費方案每月有 $30 美元額度。預設依序嘗試 L4、A10、L40S（前面的缺貨才用後面的），L4 大約 $0.8 美元／小時；只有在處理請求時才開機計費。
 
 ## 3. 讓這台電腦登入 Modal
 
@@ -167,8 +167,8 @@ print(response.choices[0].message.content)
 
 - **timeout 至少 600 秒**，不然第一次呼叫會在模型開機途中逾時。
 - **`model` 要完全一樣**：`Qwen/Qwen2.5-7B-Instruct`。
-- **長度上限**：prompt 加回應最多 8192 token（部署檔的 `MAX_MODEL_LEN`）。
-- **同時請求**：一台 GPU 最多同時處理 32 個請求，超過的會排隊。
+- **長度上限**：prompt 加回應最多 32768 token（部署檔的 `MAX_MODEL_LEN`）。
+- **同時請求**：一台 GPU 最多同時處理 32 個請求。部署檔沒有設 `max_containers`，超過時 Modal 會再開新的 GPU 容器，費用跟著增加。後端的 `POST /api/v1/documents/knowledge` 預設同時最多 2 個請求（`KNOWLEDGE_MAX_CONCURRENT`），經後端呼叫不會超過。
 
 ## 9. 用完記得關掉
 
@@ -187,7 +187,7 @@ uvx modal app stop tpia-llm
 | 設定 | 說明 |
 |---|---|
 | `MODEL_NAME` | 換模型（填 Hugging Face 上的模型 ID）。換了之後 `.env` 的 `LLM_MODEL` 也要改成一樣 |
-| `GPU` | 預設 `L4`。14B 以上的模型要換 `L40S`、`A100-80GB` 或 `H100`，費用也會變高 |
+| `GPU` | 預設 `L4,A10,L40S`（依序嘗試，前面的缺貨才用後面的）。14B 以上的模型要換 `L40S`、`A100-80GB` 或 `H100`，費用也會變高 |
 | `MAX_MODEL_LEN` | prompt 很長時調大，會用掉更多 GPU 記憶體 |
 | `scaledown_window` | 閒置幾秒後關機（預設 300） |
 

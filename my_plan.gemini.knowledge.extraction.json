@@ -1,0 +1,4191 @@
+{
+  "schema_version": "plan2sim.extraction-report.v1",
+  "generated_at": "2026-12-03T18:07:58+00:00",
+  "document": {
+    "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+    "file_name": "my_plan.gemini.knowledge.md",
+    "segments": [
+      {
+        "page": null,
+        "locator": "line 1",
+        "text": "---"
+      },
+      {
+        "page": null,
+        "locator": "line 2",
+        "text": "title: 二中科學營×密室脫逃之越獄風雲"
+      },
+      {
+        "page": null,
+        "locator": "line 3",
+        "text": "version: 1.0"
+      },
+      {
+        "page": null,
+        "locator": "line 4",
+        "text": "last_updated: 2026-12-04"
+      },
+      {
+        "page": null,
+        "locator": "line 5",
+        "text": "status: draft"
+      },
+      {
+        "page": null,
+        "locator": "line 6",
+        "text": "language: zh-TW"
+      },
+      {
+        "page": null,
+        "locator": "line 7",
+        "text": "source: my_plan.pdf"
+      },
+      {
+        "page": null,
+        "locator": "line 8",
+        "text": "---"
+      },
+      {
+        "page": null,
+        "locator": "line 10",
+        "text": "# Activity Knowledge Base"
+      },
+      {
+        "page": null,
+        "locator": "line 12",
+        "text": "> **標記說明** `[p.N]` 企劃書第 N 頁明確寫出（confirmed）；`[推算]` 由文件推算，需人工確認（inferred）；"
+      },
+      {
+        "page": null,
+        "locator": "line 13",
+        "text": "> `[待補]` 文件未提供（missing）；`[待查證]` 自動抽取的引文無法在原文找到，請人工核對。"
+      },
+      {
+        "page": null,
+        "locator": "line 14",
+        "text": "> 本檔由程式自動產生，可人工修改後再編譯成模擬模型。"
+      },
+      {
+        "page": null,
+        "locator": "line 16",
+        "text": "# 1. Event Overview"
+      },
+      {
+        "page": null,
+        "locator": "line 18",
+        "text": "- **Event Name**：二中科學營×密室脫逃之越獄風雲 [p.1]"
+      },
+      {
+        "page": null,
+        "locator": "line 19",
+        "text": "- **Event Date**：2026-03-07 [p.1]"
+      },
+      {
+        "page": null,
+        "locator": "line 20",
+        "text": "- **Event Location**：崙暉樓 [待查證]"
+      },
+      {
+        "page": null,
+        "locator": "line 21",
+        "text": "- **Expected Participants**：32人 [推算：8小組乘以每組4人計算得出32人；p.3]"
+      },
+      {
+        "page": null,
+        "locator": "line 22",
+        "text": "- **Maximum Capacity**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 23",
+        "text": "- **Event Objectives**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 25",
+        "text": "# 2. Event Timeline"
+      },
+      {
+        "page": null,
+        "locator": "line 61",
+        "text": "# 3. Resource Allocation"
+      },
+      {
+        "page": null,
+        "locator": "line 63",
+        "text": "## Human Resources"
+      },
+      {
+        "page": null,
+        "locator": "line 65",
+        "text": "- **Total Staff**：32人 [推算：計算所有人員名單中的人數共為32人；p.1]"
+      },
+      {
+        "page": null,
+        "locator": "line 66",
+        "text": "- **Registration Staff**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 67",
+        "text": "- **Event Coordinators**：策畫組 [p.1]"
+      },
+      {
+        "page": null,
+        "locator": "line 69",
+        "text": "## Agents"
+      },
+      {
+        "page": null,
+        "locator": "line 71",
+        "text": "> 編譯成模擬的 Agent 人數。Role 是行為類型（participant／staff／speaker／security／volunteer），同類型的文件角色會加總；修改人數請直接改這張表。"
+      },
+      {
+        "page": null,
+        "locator": "line 78",
+        "text": "## Venues"
+      },
+      {
+        "page": null,
+        "locator": "line 90",
+        "text": "## Equipment"
+      },
+      {
+        "page": null,
+        "locator": "line 92",
+        "text": "- **Projectors**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 93",
+        "text": "- **Microphones**：2支 [p.3]"
+      },
+      {
+        "page": null,
+        "locator": "line 94",
+        "text": "- **Computers**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 96",
+        "text": "## Budget"
+      },
+      {
+        "page": null,
+        "locator": "line 98",
+        "text": "- **Total Budget**：66750 [p.7]"
+      },
+      {
+        "page": null,
+        "locator": "line 99",
+        "text": "- **Available Budget**：1350 [p.7]"
+      },
+      {
+        "page": null,
+        "locator": "line 101",
+        "text": "# 4. Event Constraints"
+      },
+      {
+        "page": null,
+        "locator": "line 103",
+        "text": "- **Maximum Participants**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 104",
+        "text": "- **Venue Capacity**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 105",
+        "text": "- **Fixed Schedule**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 106",
+        "text": "- **Safety Requirements**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 107",
+        "text": "- **Non-negotiable Rules**：隊輔需做好榜樣，且非重大情節不能兇小隊員 [待查證]"
+      },
+      {
+        "page": null,
+        "locator": "line 109",
+        "text": "# 5. Participant Profiles"
+      },
+      {
+        "page": null,
+        "locator": "line 111",
+        "text": "- **Participant Types**：小隊員 [p.2]"
+      },
+      {
+        "page": null,
+        "locator": "line 112",
+        "text": "- **Expected Attendance**：32人 [推算：由8個小組乘以每組4人計算得出；p.3]"
+      },
+      {
+        "page": null,
+        "locator": "line 113",
+        "text": "- **Special Requirements**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 114",
+        "text": "- **Potential Behavioral Patterns**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 116",
+        "text": "# 6. Simulation Scenarios"
+      },
+      {
+        "page": null,
+        "locator": "line 118",
+        "text": "> 情境為模擬假設；Initial State 等欄位依文件填寫，其餘待模擬或待補。"
+      },
+      {
+        "page": null,
+        "locator": "line 120",
+        "text": "## Scenario 01: Event Delay"
+      },
+      {
+        "page": null,
+        "locator": "line 122",
+        "text": "- **Trigger Condition**：時程表中的活動（如在中廊的報到或崙暉樓的始業式）未能依預定時間完成而發生延遲。 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 123",
+        "text": "- **Initial State**：活動執行進度落後於時程表規劃，致使當前活動尚未結束。 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 124",
+        "text": "- **Potential Impact**：導致後續於崙暉樓、生物實驗室、理化實驗室、音樂教室、大會議室及操場等地點進行之活動時間遭到順延。 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 125",
+        "text": "- **Affected Processes**：影響報到、始業式、團康遊戲、劇情導入、各時段活動、獄友幫幫忙、午餐、大課程、QA問答及頒獎等後續流程。 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 126",
+        "text": "- **Resource Changes**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 127",
+        "text": "- **Possible Actions**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 128",
+        "text": "- **Expected Outcome**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 130",
+        "text": "## Scenario 02: Equipment Failure"
+      },
+      {
+        "page": null,
+        "locator": "line 132",
+        "text": "- **Trigger Condition**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 133",
+        "text": "- **Initial State**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 134",
+        "text": "- **Potential Impact**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 135",
+        "text": "- **Affected Processes**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 136",
+        "text": "- **Resource Changes**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 137",
+        "text": "- **Possible Actions**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 138",
+        "text": "- **Expected Outcome**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 140",
+        "text": "## Scenario 03: Rain"
+      },
+      {
+        "page": null,
+        "locator": "line 142",
+        "text": "- **Trigger Condition**：下雨 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 143",
+        "text": "- **Initial State**：活動依原時程進行 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 144",
+        "text": "- **Potential Impact**：於操場進行的「獄友幫幫忙」及於水泥排球場、鐘樓、垃圾場、銅像、PU排球場進行的「大課程」受影響 [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 145",
+        "text": "- **Affected Processes**：「獄友幫幫忙」（操場）與「大課程」（水泥排球場、鐘樓、垃圾場、銅像、PU排球場） [推算：模型依時程提出的假設]"
+      },
+      {
+        "page": null,
+        "locator": "line 146",
+        "text": "- **Resource Changes**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 147",
+        "text": "- **Possible Actions**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 148",
+        "text": "- **Expected Outcome**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 150",
+        "text": "# 7. Event Dependencies"
+      },
+      {
+        "page": null,
+        "locator": "line 156",
+        "text": "# 8. Risk Assessment"
+      },
+      {
+        "page": null,
+        "locator": "line 164",
+        "text": "# 9. Contingency Plans"
+      },
+      {
+        "page": null,
+        "locator": "line 166",
+        "text": "- **Emergency Contact**：優先使用辦公室電話 [p.8]"
+      },
+      {
+        "page": null,
+        "locator": "line 167",
+        "text": "- **Alternative Venue**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 168",
+        "text": "- **Backup Equipment**：家政教室碗筷 [待查證]"
+      },
+      {
+        "page": null,
+        "locator": "line 169",
+        "text": "- **Alternative Schedule**：[待補]"
+      },
+      {
+        "page": null,
+        "locator": "line 170",
+        "text": "- **Emergency Procedures**：突發狀況自行解決，無法處理則尋求幹部支援 [待查證]"
+      },
+      {
+        "page": null,
+        "locator": "line 172",
+        "text": "# 10. AI Simulation Instructions"
+      },
+      {
+        "page": null,
+        "locator": "line 174",
+        "text": "1. Read and understand all event information before simulation."
+      },
+      {
+        "page": null,
+        "locator": "line 175",
+        "text": "2. Use the provided resources and constraints as the initial state."
+      },
+      {
+        "page": null,
+        "locator": "line 176",
+        "text": "3. Simulate possible unexpected events."
+      },
+      {
+        "page": null,
+        "locator": "line 177",
+        "text": "4. Analyze direct and indirect impacts."
+      },
+      {
+        "page": null,
+        "locator": "line 178",
+        "text": "5. Identify affected activities, resources and schedules."
+      },
+      {
+        "page": null,
+        "locator": "line 179",
+        "text": "6. Evaluate the severity of each risk."
+      },
+      {
+        "page": null,
+        "locator": "line 180",
+        "text": "7. Propose feasible mitigation strategies."
+      },
+      {
+        "page": null,
+        "locator": "line 181",
+        "text": "8. Compare outcomes before and after mitigation."
+      },
+      {
+        "page": null,
+        "locator": "line 182",
+        "text": "9. Do not invent missing information."
+      },
+      {
+        "page": null,
+        "locator": "line 183",
+        "text": "10. Clearly distinguish confirmed facts, assumptions and simulated results."
+      },
+      {
+        "page": null,
+        "locator": "line 184",
+        "text": "11. If information is insufficient, identify what additional data is required."
+      },
+      {
+        "page": null,
+        "locator": "line 185",
+        "text": "12. `[推算]` 視為 assumption；`[待補]`、`[待查證]` 不可自行填值，若模擬必須使用，請明確列出採用的假設值。"
+      },
+      {
+        "page": null,
+        "locator": "line 186",
+        "text": "13. 第 11 節的資料不一致釐清前，相關模擬結果必須標註所採用的版本。"
+      },
+      {
+        "page": null,
+        "locator": "line 188",
+        "text": "# 11. Data Quality Issues"
+      },
+      {
+        "page": null,
+        "locator": "line 190",
+        "text": "1. 16:15 歸賦 沒有結束時間 [p.6]"
+      },
+      {
+        "page": null,
+        "locator": "line 191",
+        "text": "2. 隊輔標題寫「8*2」(16 人)，但八個小隊實際列出 25 位隊輔；Agents 表採用名單人數 25 [p.1]"
+      },
+      {
+        "page": null,
+        "locator": "line 192",
+        "text": "3. 闖關輪替：第3、4小隊兩次排到 B 關（時段一、三）且沒去 D 關；第7、8小隊兩次排到 D 關（時段一、三）且沒去 B 關，時段三的 B、D 可能對調。模擬照原文 [p.3, p.4]"
+      },
+      {
+        "page": null,
+        "locator": "line 194",
+        "text": "# 12. Required Additional Data"
+      }
+    ],
+    "tables": [
+      {
+        "page": null,
+        "locator": "table 1",
+        "header": [
+          "Start",
+          "End",
+          "Activity",
+          "Venue",
+          "Location Detail",
+          "Responsible",
+          "Source"
+        ],
+        "rows": [
+          [
+            "08:00",
+            "08:25",
+            "報到",
+            "中廊",
+            "中廊",
+            "—",
+            "[p.2]"
+          ],
+          [
+            "08:25",
+            "08:45",
+            "始業式",
+            "崙暉樓",
+            "崙暉樓",
+            "—",
+            "[p.3]"
+          ],
+          [
+            "08:45",
+            "09:15",
+            "團康遊戲",
+            "崙暉樓",
+            "崙暉樓",
+            "—",
+            "[p.3]"
+          ],
+          [
+            "09:15",
+            "09:30",
+            "劇情導入",
+            "崙暉樓",
+            "崙暉樓",
+            "—",
+            "[p.3]"
+          ],
+          [
+            "09:30",
+            "10:10",
+            "時段一A關 1vs2",
+            "生物實驗室",
+            "第1小隊 vs 第2小隊",
+            "課程組（佩炘組）",
+            "[p.3]"
+          ],
+          [
+            "09:30",
+            "10:10",
+            "時段一B關 3vs4",
+            "理化實驗室",
+            "第3小隊 vs 第4小隊",
+            "課程組（祐昌組）",
+            "[p.3]"
+          ],
+          [
+            "09:30",
+            "10:10",
+            "時段一C關 5vs6",
+            "音樂教室",
+            "第5小隊 vs 第6小隊",
+            "課程組（品昀組）",
+            "[p.3]"
+          ],
+          [
+            "09:30",
+            "10:10",
+            "時段一D關 7vs8",
+            "大會議室",
+            "第7小隊 vs 第8小隊",
+            "課程組（子芮組）",
+            "[p.3]"
+          ],
+          [
+            "10:10",
+            "10:20",
+            "休息",
+            "—",
+            "—",
+            "—",
+            "[p.3]"
+          ],
+          [
+            "10:20",
+            "11:00",
+            "時段二A關 3vs4",
+            "生物實驗室",
+            "第3小隊 vs 第4小隊",
+            "課程組（佩炘組）",
+            "[p.4]"
+          ],
+          [
+            "10:20",
+            "11:00",
+            "時段二B關 1vs2",
+            "理化實驗室",
+            "第1小隊 vs 第2小隊",
+            "課程組（祐昌組）",
+            "[p.4]"
+          ],
+          [
+            "10:20",
+            "11:00",
+            "時段二C關 7vs8",
+            "音樂教室",
+            "第7小隊 vs 第8小隊",
+            "課程組（品昀組）",
+            "[p.4]"
+          ],
+          [
+            "10:20",
+            "11:00",
+            "時段二D關 5vs6",
+            "大會議室",
+            "第5小隊 vs 第6小隊",
+            "課程組（子芮組）",
+            "[p.4]"
+          ],
+          [
+            "11:00",
+            "11:10",
+            "休息",
+            "—",
+            "—",
+            "—",
+            "[p.4]"
+          ],
+          [
+            "11:10",
+            "12:00",
+            "獄友幫幫忙",
+            "操場",
+            "操場",
+            "—",
+            "[p.4]"
+          ],
+          [
+            "12:00",
+            "13:00",
+            "午餐",
+            "崙暉樓",
+            "崙暉樓",
+            "主任",
+            "[p.4]"
+          ],
+          [
+            "13:00",
+            "13:40",
+            "時段三A關 5vs6",
+            "生物實驗室",
+            "第5小隊 vs 第6小隊",
+            "課程組（佩炘組）",
+            "[p.4]"
+          ],
+          [
+            "13:00",
+            "13:40",
+            "時段三B關 3vs4",
+            "理化實驗室",
+            "第3小隊 vs 第4小隊",
+            "課程組（祐昌組）",
+            "[p.4]"
+          ],
+          [
+            "13:00",
+            "13:40",
+            "時段三C關 1vs2",
+            "音樂教室",
+            "第1小隊 vs 第2小隊",
+            "課程組（品昀組）",
+            "[p.4]"
+          ],
+          [
+            "13:00",
+            "13:40",
+            "時段三D關 7vs8",
+            "大會議室",
+            "第7小隊 vs 第8小隊",
+            "課程組（子芮組）",
+            "[p.4]"
+          ],
+          [
+            "13:40",
+            "13:50",
+            "休息",
+            "—",
+            "—",
+            "—",
+            "[p.5]"
+          ],
+          [
+            "13:50",
+            "14:30",
+            "時段四A關 7vs8",
+            "生物實驗室",
+            "第7小隊 vs 第8小隊",
+            "課程組（佩炘組）",
+            "[p.5]"
+          ],
+          [
+            "13:50",
+            "14:30",
+            "時段四B關 5vs6",
+            "理化實驗室",
+            "第5小隊 vs 第6小隊",
+            "課程組（祐昌組）",
+            "[p.5]"
+          ],
+          [
+            "13:50",
+            "14:30",
+            "時段四C關 3vs4",
+            "音樂教室",
+            "第3小隊 vs 第4小隊",
+            "課程組（品昀組）",
+            "[p.5]"
+          ],
+          [
+            "13:50",
+            "14:30",
+            "時段四D關 1vs2",
+            "大會議室",
+            "第1小隊 vs 第2小隊",
+            "課程組（子芮組）",
+            "[p.5]"
+          ],
+          [
+            "14:30",
+            "14:40",
+            "休息",
+            "—",
+            "—",
+            "—",
+            "[p.5]"
+          ],
+          [
+            "14:40",
+            "15:40",
+            "大課程",
+            "—",
+            "水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場",
+            "—",
+            "[p.5]"
+          ],
+          [
+            "15:40",
+            "15:50",
+            "休息",
+            "—",
+            "—",
+            "—",
+            "[p.6]"
+          ],
+          [
+            "15:50",
+            "16:05",
+            "QA問答",
+            "崙暉樓",
+            "崙暉樓",
+            "—",
+            "[p.6]"
+          ],
+          [
+            "16:05",
+            "16:15",
+            "頒獎",
+            "崙暉樓",
+            "崙暉樓",
+            "—",
+            "[p.6]"
+          ],
+          [
+            "16:15",
+            "[待補]",
+            "歸賦",
+            "—",
+            "—",
+            "—",
+            "[p.6]"
+          ]
+        ],
+        "row_locators": [
+          "line 29",
+          "line 30",
+          "line 31",
+          "line 32",
+          "line 33",
+          "line 34",
+          "line 35",
+          "line 36",
+          "line 37",
+          "line 38",
+          "line 39",
+          "line 40",
+          "line 41",
+          "line 42",
+          "line 43",
+          "line 44",
+          "line 45",
+          "line 46",
+          "line 47",
+          "line 48",
+          "line 49",
+          "line 50",
+          "line 51",
+          "line 52",
+          "line 53",
+          "line 54",
+          "line 55",
+          "line 56",
+          "line 57",
+          "line 58",
+          "line 59"
+        ]
+      },
+      {
+        "page": null,
+        "locator": "table 2",
+        "header": [
+          "Role",
+          "Count",
+          "Includes",
+          "Source"
+        ],
+        "rows": [
+          [
+            "participant",
+            "32",
+            "小隊員 32",
+            "[推算：8 × 4 = 32；p.3]"
+          ],
+          [
+            "staff",
+            "32",
+            "隊輔 25、其他工作人員 7",
+            "[推算：隊輔 25 + 其他工作人員 7；p.1]"
+          ]
+        ],
+        "row_locators": [
+          "line 75",
+          "line 76"
+        ]
+      },
+      {
+        "page": null,
+        "locator": "table 3",
+        "header": [
+          "Venue",
+          "Usage",
+          "Capacity",
+          "Source"
+        ],
+        "rows": [
+          [
+            "中廊",
+            "報到",
+            "[待補]",
+            "[p.2]"
+          ],
+          [
+            "崙暉樓",
+            "始業式、團康遊戲、劇情導入、午餐、QA問答、頒獎",
+            "[待補]",
+            "[p.3, p.4, p.6]"
+          ],
+          [
+            "操場",
+            "獄友幫幫忙",
+            "[待補]",
+            "[p.4]"
+          ],
+          [
+            "生物實驗室",
+            "時段一～四 分組闖關 A 關（佩炘組）",
+            "[待補]",
+            "[p.3, p.4, p.5]"
+          ],
+          [
+            "理化實驗室",
+            "時段一～四 分組闖關 B 關（祐昌組）",
+            "[待補]",
+            "[p.3, p.4, p.5]"
+          ],
+          [
+            "音樂教室",
+            "時段一～四 分組闖關 C 關（品昀組）",
+            "[待補]",
+            "[p.3, p.4, p.5]"
+          ],
+          [
+            "大會議室",
+            "時段一～四 分組闖關 D 關（子芮組）",
+            "[待補]",
+            "[p.3, p.4, p.5]"
+          ]
+        ],
+        "row_locators": [
+          "line 82",
+          "line 83",
+          "line 84",
+          "line 85",
+          "line 86",
+          "line 87",
+          "line 88"
+        ]
+      },
+      {
+        "page": null,
+        "locator": "table 4",
+        "header": [
+          "Source Event",
+          "Triggered Event",
+          "Subsequent Impact",
+          "Final Impact",
+          "Source"
+        ],
+        "rows": [
+          [
+            "[待補]",
+            "—",
+            "—",
+            "—",
+            "—"
+          ]
+        ],
+        "row_locators": [
+          "line 154"
+        ]
+      },
+      {
+        "page": null,
+        "locator": "table 5",
+        "header": [
+          "Risk",
+          "Probability",
+          "Impact",
+          "Mitigation",
+          "Source"
+        ],
+        "rows": [
+          [
+            "獎金金額不夠",
+            "[待評估]",
+            "[待評估]",
+            "會再用支票形式，請小隊輔謹慎收好",
+            "[p.7]"
+          ],
+          [
+            "活動期間發生突發狀況",
+            "[待評估]",
+            "[待評估]",
+            "能自行解決就自行解決，無法處理再求助相關負責人員",
+            "[p.9]"
+          ],
+          [
+            "天候影響活動進行",
+            "[待評估]",
+            "[待評估]",
+            "活動組需考量場地與雨備方案",
+            "[p.10]"
+          ]
+        ],
+        "row_locators": [
+          "line 160",
+          "line 161",
+          "line 162"
+        ]
+      },
+      {
+        "page": null,
+        "locator": "table 6",
+        "header": [
+          "項目",
+          "用途",
+          "優先度"
+        ],
+        "rows": [
+          [
+            "16:15 歸賦 的結束時間",
+            "計算活動時長",
+            "高"
+          ],
+          [
+            "中廊 的容量（可同時進行幾個活動）",
+            "資源限制",
+            "高"
+          ],
+          [
+            "崙暉樓 的容量（可同時進行幾個活動）",
+            "資源限制",
+            "高"
+          ],
+          [
+            "操場 的容量（可同時進行幾個活動）",
+            "資源限制",
+            "高"
+          ]
+        ],
+        "row_locators": [
+          "line 198",
+          "line 199",
+          "line 200",
+          "line 201"
+        ]
+      }
+    ]
+  },
+  "extraction": {
+    "facts": [
+      {
+        "field_path": "name",
+        "value": "二中科學營×密室脫逃之越獄風雲",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "title: 二中科學營×密室脫逃之越獄風雲",
+          "locator": "line 2"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "agents.participant.count",
+        "value": 32.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "participant | 32 | 小隊員 32 | [推算：8 × 4 = 32；p.3]",
+          "locator": "line 75"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "agents.staff.count",
+        "value": 32.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "staff | 32 | 隊輔 25、其他工作人員 7 | [推算：隊輔 25 + 其他工作人員 7；p.1]",
+          "locator": "line 76"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "resources.中廊.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "中廊 | 報到 | [待補] | [p.2]",
+          "locator": "line 82"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.崙暉樓.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "崙暉樓 | 始業式、團康遊戲、劇情導入、午餐、QA問答、頒獎 | [待補] | [p.3, p.4, p.6]",
+          "locator": "line 83"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.操場.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "操場 | 獄友幫幫忙 | [待補] | [p.4]",
+          "locator": "line 84"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.生物實驗室.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "生物實驗室 | 時段一～四 分組闖關 A 關（佩炘組） | [待補] | [p.3, p.4, p.5]",
+          "locator": "line 85"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.理化實驗室.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "理化實驗室 | 時段一～四 分組闖關 B 關（祐昌組） | [待補] | [p.3, p.4, p.5]",
+          "locator": "line 86"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.音樂教室.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "音樂教室 | 時段一～四 分組闖關 C 關（品昀組） | [待補] | [p.3, p.4, p.5]",
+          "locator": "line 87"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "resources.大會議室.capacity",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "大會議室 | 時段一～四 分組闖關 D 關（子芮組） | [待補] | [p.3, p.4, p.5]",
+          "locator": "line 88"
+        },
+        "status": "missing"
+      },
+      {
+        "field_path": "activities.報到.planned_start_min",
+        "value": 0.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+          "locator": "line 29"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.報到.duration_min",
+        "value": 25.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+          "locator": "line 29"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.報到.resource_id",
+        "value": "中廊",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+          "locator": "line 29"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.始業式.planned_start_min",
+        "value": 25.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 30"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.始業式.duration_min",
+        "value": 20.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 30"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.始業式.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 30"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.團康遊戲.planned_start_min",
+        "value": 45.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 31"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.團康遊戲.duration_min",
+        "value": 30.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 31"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.團康遊戲.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 31"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.劇情導入.planned_start_min",
+        "value": 75.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 32"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.劇情導入.duration_min",
+        "value": 15.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 32"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.劇情導入.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+          "locator": "line 32"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.planned_start_min",
+        "value": 90.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+          "locator": "line 33"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+          "locator": "line 33"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.resource_id",
+        "value": "生物實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+          "locator": "line 33"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.planned_start_min",
+        "value": 90.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+          "locator": "line 34"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+          "locator": "line 34"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.resource_id",
+        "value": "理化實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+          "locator": "line 34"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.planned_start_min",
+        "value": 90.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+          "locator": "line 35"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+          "locator": "line 35"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.resource_id",
+        "value": "音樂教室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+          "locator": "line 35"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.planned_start_min",
+        "value": 90.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+          "locator": "line 36"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+          "locator": "line 36"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.resource_id",
+        "value": "大會議室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+          "locator": "line 36"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.1010_休息.planned_start_min",
+        "value": 130.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:10 | 10:20 | 休息 | — | — | — | [p.3]",
+          "locator": "line 37"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1010_休息.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:10 | 10:20 | 休息 | — | — | — | [p.3]",
+          "locator": "line 37"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.planned_start_min",
+        "value": 140.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 38"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 38"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.resource_id",
+        "value": "生物實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 38"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.planned_start_min",
+        "value": 140.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 39"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 39"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.resource_id",
+        "value": "理化實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 39"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.planned_start_min",
+        "value": 140.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 40"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 40"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.resource_id",
+        "value": "音樂教室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 40"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.planned_start_min",
+        "value": 140.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 41"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 41"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.resource_id",
+        "value": "大會議室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 41"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.1100_休息.planned_start_min",
+        "value": 180.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "11:00 | 11:10 | 休息 | — | — | — | [p.4]",
+          "locator": "line 42"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1100_休息.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "11:00 | 11:10 | 休息 | — | — | — | [p.4]",
+          "locator": "line 42"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.planned_start_min",
+        "value": 190.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+          "locator": "line 43"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.duration_min",
+        "value": 50.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+          "locator": "line 43"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.resource_id",
+        "value": "操場",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+          "locator": "line 43"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.午餐.planned_start_min",
+        "value": 240.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+          "locator": "line 44"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.午餐.duration_min",
+        "value": 60.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+          "locator": "line 44"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.午餐.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+          "locator": "line 44"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.planned_start_min",
+        "value": 300.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 45"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 45"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.resource_id",
+        "value": "生物實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+          "locator": "line 45"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.planned_start_min",
+        "value": 300.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 46"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 46"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.resource_id",
+        "value": "理化實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+          "locator": "line 46"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.planned_start_min",
+        "value": 300.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 47"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 47"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.resource_id",
+        "value": "音樂教室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+          "locator": "line 47"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.planned_start_min",
+        "value": 300.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 48"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 48"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.resource_id",
+        "value": "大會議室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+          "locator": "line 48"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.1340_休息.planned_start_min",
+        "value": 340.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:40 | 13:50 | 休息 | — | — | — | [p.5]",
+          "locator": "line 49"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1340_休息.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:40 | 13:50 | 休息 | — | — | — | [p.5]",
+          "locator": "line 49"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.planned_start_min",
+        "value": 350.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+          "locator": "line 50"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+          "locator": "line 50"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.resource_id",
+        "value": "生物實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+          "locator": "line 50"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.planned_start_min",
+        "value": 350.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+          "locator": "line 51"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+          "locator": "line 51"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.resource_id",
+        "value": "理化實驗室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+          "locator": "line 51"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.planned_start_min",
+        "value": 350.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+          "locator": "line 52"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+          "locator": "line 52"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.resource_id",
+        "value": "音樂教室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+          "locator": "line 52"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.planned_start_min",
+        "value": 350.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+          "locator": "line 53"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.duration_min",
+        "value": 40.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+          "locator": "line 53"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.resource_id",
+        "value": "大會議室",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+          "locator": "line 53"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.1430_休息.planned_start_min",
+        "value": 390.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "14:30 | 14:40 | 休息 | — | — | — | [p.5]",
+          "locator": "line 54"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1430_休息.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "14:30 | 14:40 | 休息 | — | — | — | [p.5]",
+          "locator": "line 54"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.大課程.planned_start_min",
+        "value": 400.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "14:40 | 15:40 | 大課程 | — | 水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場 | — | [p.5]",
+          "locator": "line 55"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.大課程.duration_min",
+        "value": 60.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "14:40 | 15:40 | 大課程 | — | 水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場 | — | [p.5]",
+          "locator": "line 55"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1540_休息.planned_start_min",
+        "value": 460.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "15:40 | 15:50 | 休息 | — | — | — | [p.6]",
+          "locator": "line 56"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.1540_休息.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "15:40 | 15:50 | 休息 | — | — | — | [p.6]",
+          "locator": "line 56"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.QA問答.planned_start_min",
+        "value": 470.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 57"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.QA問答.duration_min",
+        "value": 15.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 57"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.QA問答.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 57"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.頒獎.planned_start_min",
+        "value": 485.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 58"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.頒獎.duration_min",
+        "value": 10.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 58"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.頒獎.resource_id",
+        "value": "崙暉樓",
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+          "locator": "line 58"
+        },
+        "status": "confirmed"
+      },
+      {
+        "field_path": "activities.歸賦.planned_start_min",
+        "value": 495.0,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "16:15 | [待補] | 歸賦 | — | — | — | [p.6]",
+          "locator": "line 59"
+        },
+        "status": "inferred"
+      },
+      {
+        "field_path": "activities.歸賦.duration_min",
+        "value": null,
+        "source": {
+          "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+          "page": null,
+          "source_text": "16:15 | [待補] | 歸賦 | — | — | — | [p.6]",
+          "locator": "line 59"
+        },
+        "status": "missing"
+      }
+    ],
+    "llm": null
+  },
+  "compilation": {
+    "status": "ok",
+    "assumptions": [
+      {
+        "field_path": "activities.歸賦.duration_min",
+        "value": 15,
+        "rationale": "命令列 --assume 指定",
+        "author": null
+      },
+      {
+        "field_path": "resources.中廊.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.崙暉樓.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.操場.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.生物實驗室.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.理化實驗室.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.音樂教室.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      },
+      {
+        "field_path": "resources.大會議室.capacity",
+        "value": 1,
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動",
+        "author": null
+      }
+    ],
+    "issues": [],
+    "ir": {
+      "name": "二中科學營×密室脫逃之越獄風雲",
+      "resources": [
+        {
+          "id": "中廊",
+          "capacity": 1
+        },
+        {
+          "id": "崙暉樓",
+          "capacity": 1
+        },
+        {
+          "id": "操場",
+          "capacity": 1
+        },
+        {
+          "id": "生物實驗室",
+          "capacity": 1
+        },
+        {
+          "id": "理化實驗室",
+          "capacity": 1
+        },
+        {
+          "id": "音樂教室",
+          "capacity": 1
+        },
+        {
+          "id": "大會議室",
+          "capacity": 1
+        }
+      ],
+      "activities": [
+        {
+          "id": "報到",
+          "planned_start_min": 0.0,
+          "duration_min": 25.0,
+          "resource_id": "中廊",
+          "depends_on": []
+        },
+        {
+          "id": "始業式",
+          "planned_start_min": 25.0,
+          "duration_min": 20.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "團康遊戲",
+          "planned_start_min": 45.0,
+          "duration_min": 30.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "劇情導入",
+          "planned_start_min": 75.0,
+          "duration_min": 15.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "時段一A關 1vs2",
+          "planned_start_min": 90.0,
+          "duration_min": 40.0,
+          "resource_id": "生物實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段一B關 3vs4",
+          "planned_start_min": 90.0,
+          "duration_min": 40.0,
+          "resource_id": "理化實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段一C關 5vs6",
+          "planned_start_min": 90.0,
+          "duration_min": 40.0,
+          "resource_id": "音樂教室",
+          "depends_on": []
+        },
+        {
+          "id": "時段一D關 7vs8",
+          "planned_start_min": 90.0,
+          "duration_min": 40.0,
+          "resource_id": "大會議室",
+          "depends_on": []
+        },
+        {
+          "id": "1010_休息",
+          "planned_start_min": 130.0,
+          "duration_min": 10.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "時段二A關 3vs4",
+          "planned_start_min": 140.0,
+          "duration_min": 40.0,
+          "resource_id": "生物實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段二B關 1vs2",
+          "planned_start_min": 140.0,
+          "duration_min": 40.0,
+          "resource_id": "理化實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段二C關 7vs8",
+          "planned_start_min": 140.0,
+          "duration_min": 40.0,
+          "resource_id": "音樂教室",
+          "depends_on": []
+        },
+        {
+          "id": "時段二D關 5vs6",
+          "planned_start_min": 140.0,
+          "duration_min": 40.0,
+          "resource_id": "大會議室",
+          "depends_on": []
+        },
+        {
+          "id": "1100_休息",
+          "planned_start_min": 180.0,
+          "duration_min": 10.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "獄友幫幫忙",
+          "planned_start_min": 190.0,
+          "duration_min": 50.0,
+          "resource_id": "操場",
+          "depends_on": []
+        },
+        {
+          "id": "午餐",
+          "planned_start_min": 240.0,
+          "duration_min": 60.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "時段三A關 5vs6",
+          "planned_start_min": 300.0,
+          "duration_min": 40.0,
+          "resource_id": "生物實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段三B關 3vs4",
+          "planned_start_min": 300.0,
+          "duration_min": 40.0,
+          "resource_id": "理化實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段三C關 1vs2",
+          "planned_start_min": 300.0,
+          "duration_min": 40.0,
+          "resource_id": "音樂教室",
+          "depends_on": []
+        },
+        {
+          "id": "時段三D關 7vs8",
+          "planned_start_min": 300.0,
+          "duration_min": 40.0,
+          "resource_id": "大會議室",
+          "depends_on": []
+        },
+        {
+          "id": "1340_休息",
+          "planned_start_min": 340.0,
+          "duration_min": 10.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "時段四A關 7vs8",
+          "planned_start_min": 350.0,
+          "duration_min": 40.0,
+          "resource_id": "生物實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段四B關 5vs6",
+          "planned_start_min": 350.0,
+          "duration_min": 40.0,
+          "resource_id": "理化實驗室",
+          "depends_on": []
+        },
+        {
+          "id": "時段四C關 3vs4",
+          "planned_start_min": 350.0,
+          "duration_min": 40.0,
+          "resource_id": "音樂教室",
+          "depends_on": []
+        },
+        {
+          "id": "時段四D關 1vs2",
+          "planned_start_min": 350.0,
+          "duration_min": 40.0,
+          "resource_id": "大會議室",
+          "depends_on": []
+        },
+        {
+          "id": "1430_休息",
+          "planned_start_min": 390.0,
+          "duration_min": 10.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "大課程",
+          "planned_start_min": 400.0,
+          "duration_min": 60.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "1540_休息",
+          "planned_start_min": 460.0,
+          "duration_min": 10.0,
+          "resource_id": null,
+          "depends_on": []
+        },
+        {
+          "id": "QA問答",
+          "planned_start_min": 470.0,
+          "duration_min": 15.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "頒獎",
+          "planned_start_min": 485.0,
+          "duration_min": 10.0,
+          "resource_id": "崙暉樓",
+          "depends_on": []
+        },
+        {
+          "id": "歸賦",
+          "planned_start_min": 495.0,
+          "duration_min": 15.0,
+          "resource_id": null,
+          "depends_on": []
+        }
+      ],
+      "agents": [
+        {
+          "role": "participant",
+          "count": 32,
+          "behavior_modules": []
+        },
+        {
+          "role": "staff",
+          "count": 32,
+          "behavior_modules": []
+        }
+      ]
+    },
+    "model_hash": "sha256:e6bef871d4cac60a198cc638da27c9e10b3ee8606e18a2684818d5b565dc2998",
+    "resolutions": [
+      {
+        "field_path": "name",
+        "value": "二中科學營×密室脫逃之越獄風雲",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "title: 二中科學營×密室脫逃之越獄風雲",
+            "locator": "line 2"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.報到.planned_start_min",
+        "value": 0.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+            "locator": "line 29"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.報到.duration_min",
+        "value": 25.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+            "locator": "line 29"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.報到.resource_id",
+        "value": "中廊",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:00 | 08:25 | 報到 | 中廊 | 中廊 | — | [p.2]",
+            "locator": "line 29"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.報到.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.始業式.planned_start_min",
+        "value": 25.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 30"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.始業式.duration_min",
+        "value": 20.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 30"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.始業式.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:25 | 08:45 | 始業式 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 30"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.始業式.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.團康遊戲.planned_start_min",
+        "value": 45.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 31"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.團康遊戲.duration_min",
+        "value": 30.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 31"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.團康遊戲.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "08:45 | 09:15 | 團康遊戲 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 31"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.團康遊戲.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.劇情導入.planned_start_min",
+        "value": 75.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 32"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.劇情導入.duration_min",
+        "value": 15.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 32"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.劇情導入.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:15 | 09:30 | 劇情導入 | 崙暉樓 | 崙暉樓 | — | [p.3]",
+            "locator": "line 32"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.劇情導入.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.planned_start_min",
+        "value": 90.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+            "locator": "line 33"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+            "locator": "line 33"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.resource_id",
+        "value": "生物實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一A關 1vs2 | 生物實驗室 | 第1小隊 vs 第2小隊 | 課程組（佩炘組） | [p.3]",
+            "locator": "line 33"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一A關 1vs2.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.planned_start_min",
+        "value": 90.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+            "locator": "line 34"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+            "locator": "line 34"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.resource_id",
+        "value": "理化實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.3]",
+            "locator": "line 34"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一B關 3vs4.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.planned_start_min",
+        "value": 90.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+            "locator": "line 35"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+            "locator": "line 35"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.resource_id",
+        "value": "音樂教室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一C關 5vs6 | 音樂教室 | 第5小隊 vs 第6小隊 | 課程組（品昀組） | [p.3]",
+            "locator": "line 35"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一C關 5vs6.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.planned_start_min",
+        "value": 90.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+            "locator": "line 36"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+            "locator": "line 36"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.resource_id",
+        "value": "大會議室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "09:30 | 10:10 | 時段一D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.3]",
+            "locator": "line 36"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段一D關 7vs8.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1010_休息.planned_start_min",
+        "value": 130.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:10 | 10:20 | 休息 | — | — | — | [p.3]",
+            "locator": "line 37"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1010_休息.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:10 | 10:20 | 休息 | — | — | — | [p.3]",
+            "locator": "line 37"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1010_休息.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1010_休息.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.planned_start_min",
+        "value": 140.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 38"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 38"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.resource_id",
+        "value": "生物實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二A關 3vs4 | 生物實驗室 | 第3小隊 vs 第4小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 38"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二A關 3vs4.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.planned_start_min",
+        "value": 140.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 39"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 39"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.resource_id",
+        "value": "理化實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二B關 1vs2 | 理化實驗室 | 第1小隊 vs 第2小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 39"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二B關 1vs2.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.planned_start_min",
+        "value": 140.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 40"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 40"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.resource_id",
+        "value": "音樂教室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二C關 7vs8 | 音樂教室 | 第7小隊 vs 第8小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 40"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二C關 7vs8.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.planned_start_min",
+        "value": 140.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 41"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 41"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.resource_id",
+        "value": "大會議室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "10:20 | 11:00 | 時段二D關 5vs6 | 大會議室 | 第5小隊 vs 第6小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 41"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段二D關 5vs6.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1100_休息.planned_start_min",
+        "value": 180.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "11:00 | 11:10 | 休息 | — | — | — | [p.4]",
+            "locator": "line 42"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1100_休息.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "11:00 | 11:10 | 休息 | — | — | — | [p.4]",
+            "locator": "line 42"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1100_休息.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1100_休息.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.planned_start_min",
+        "value": 190.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+            "locator": "line 43"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.duration_min",
+        "value": 50.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+            "locator": "line 43"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.resource_id",
+        "value": "操場",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "11:10 | 12:00 | 獄友幫幫忙 | 操場 | 操場 | — | [p.4]",
+            "locator": "line 43"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.獄友幫幫忙.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.午餐.planned_start_min",
+        "value": 240.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+            "locator": "line 44"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.午餐.duration_min",
+        "value": 60.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+            "locator": "line 44"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.午餐.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "12:00 | 13:00 | 午餐 | 崙暉樓 | 崙暉樓 | 主任 | [p.4]",
+            "locator": "line 44"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.午餐.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.planned_start_min",
+        "value": 300.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 45"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 45"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.resource_id",
+        "value": "生物實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三A關 5vs6 | 生物實驗室 | 第5小隊 vs 第6小隊 | 課程組（佩炘組） | [p.4]",
+            "locator": "line 45"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三A關 5vs6.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.planned_start_min",
+        "value": 300.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 46"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 46"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.resource_id",
+        "value": "理化實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三B關 3vs4 | 理化實驗室 | 第3小隊 vs 第4小隊 | 課程組（祐昌組） | [p.4]",
+            "locator": "line 46"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三B關 3vs4.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.planned_start_min",
+        "value": 300.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 47"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 47"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.resource_id",
+        "value": "音樂教室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三C關 1vs2 | 音樂教室 | 第1小隊 vs 第2小隊 | 課程組（品昀組） | [p.4]",
+            "locator": "line 47"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三C關 1vs2.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.planned_start_min",
+        "value": 300.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 48"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 48"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.resource_id",
+        "value": "大會議室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:00 | 13:40 | 時段三D關 7vs8 | 大會議室 | 第7小隊 vs 第8小隊 | 課程組（子芮組） | [p.4]",
+            "locator": "line 48"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段三D關 7vs8.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1340_休息.planned_start_min",
+        "value": 340.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:40 | 13:50 | 休息 | — | — | — | [p.5]",
+            "locator": "line 49"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1340_休息.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:40 | 13:50 | 休息 | — | — | — | [p.5]",
+            "locator": "line 49"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1340_休息.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1340_休息.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.planned_start_min",
+        "value": 350.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+            "locator": "line 50"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+            "locator": "line 50"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.resource_id",
+        "value": "生物實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四A關 7vs8 | 生物實驗室 | 第7小隊 vs 第8小隊 | 課程組（佩炘組） | [p.5]",
+            "locator": "line 50"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四A關 7vs8.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.planned_start_min",
+        "value": 350.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+            "locator": "line 51"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+            "locator": "line 51"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.resource_id",
+        "value": "理化實驗室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四B關 5vs6 | 理化實驗室 | 第5小隊 vs 第6小隊 | 課程組（祐昌組） | [p.5]",
+            "locator": "line 51"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四B關 5vs6.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.planned_start_min",
+        "value": 350.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+            "locator": "line 52"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+            "locator": "line 52"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.resource_id",
+        "value": "音樂教室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四C關 3vs4 | 音樂教室 | 第3小隊 vs 第4小隊 | 課程組（品昀組） | [p.5]",
+            "locator": "line 52"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四C關 3vs4.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.planned_start_min",
+        "value": 350.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+            "locator": "line 53"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.duration_min",
+        "value": 40.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+            "locator": "line 53"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.resource_id",
+        "value": "大會議室",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "13:50 | 14:30 | 時段四D關 1vs2 | 大會議室 | 第1小隊 vs 第2小隊 | 課程組（子芮組） | [p.5]",
+            "locator": "line 53"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.時段四D關 1vs2.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1430_休息.planned_start_min",
+        "value": 390.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "14:30 | 14:40 | 休息 | — | — | — | [p.5]",
+            "locator": "line 54"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1430_休息.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "14:30 | 14:40 | 休息 | — | — | — | [p.5]",
+            "locator": "line 54"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1430_休息.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1430_休息.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.大課程.planned_start_min",
+        "value": 400.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "14:40 | 15:40 | 大課程 | — | 水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場 | — | [p.5]",
+            "locator": "line 55"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.大課程.duration_min",
+        "value": 60.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "14:40 | 15:40 | 大課程 | — | 水泥排球場、崙暉樓、教學樓2樓、鐘樓、垃圾場、銅像、PU排球場 | — | [p.5]",
+            "locator": "line 55"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.大課程.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.大課程.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1540_休息.planned_start_min",
+        "value": 460.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "15:40 | 15:50 | 休息 | — | — | — | [p.6]",
+            "locator": "line 56"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1540_休息.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "15:40 | 15:50 | 休息 | — | — | — | [p.6]",
+            "locator": "line 56"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1540_休息.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.1540_休息.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.QA問答.planned_start_min",
+        "value": 470.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 57"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.QA問答.duration_min",
+        "value": 15.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 57"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.QA問答.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "15:50 | 16:05 | QA問答 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 57"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.QA問答.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.頒獎.planned_start_min",
+        "value": 485.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 58"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.頒獎.duration_min",
+        "value": 10.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 58"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.頒獎.resource_id",
+        "value": "崙暉樓",
+        "origin": "fact",
+        "status": "confirmed",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "16:05 | 16:15 | 頒獎 | 崙暉樓 | 崙暉樓 | — | [p.6]",
+            "locator": "line 58"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.頒獎.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.歸賦.planned_start_min",
+        "value": 495.0,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "16:15 | [待補] | 歸賦 | — | — | — | [p.6]",
+            "locator": "line 59"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.歸賦.duration_min",
+        "value": 15.0,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "命令列 --assume 指定"
+      },
+      {
+        "field_path": "activities.歸賦.resource_id",
+        "value": null,
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "activities.歸賦.depends_on",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "resources.中廊.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.崙暉樓.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.操場.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.生物實驗室.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.理化實驗室.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.音樂教室.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "resources.大會議室.capacity",
+        "value": 1,
+        "origin": "assumption",
+        "status": "assumed",
+        "sources": [],
+        "rationale": "測試用：文件未寫容量，假設同時只容納 1 個活動"
+      },
+      {
+        "field_path": "agents.participant.count",
+        "value": 32,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "participant | 32 | 小隊員 32 | [推算：8 × 4 = 32；p.3]",
+            "locator": "line 75"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "agents.participant.behavior_modules",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      },
+      {
+        "field_path": "agents.staff.count",
+        "value": 32,
+        "origin": "fact",
+        "status": "inferred",
+        "sources": [
+          {
+            "document_id": "c970cf64d44694c939bcfa54bdcab1eb33a42e171e35d18c927aa244e0f1dc97",
+            "page": null,
+            "source_text": "staff | 32 | 隊輔 25、其他工作人員 7 | [推算：隊輔 25 + 其他工作人員 7；p.1]",
+            "locator": "line 76"
+          }
+        ],
+        "rationale": null
+      },
+      {
+        "field_path": "agents.staff.behavior_modules",
+        "value": [],
+        "origin": "default",
+        "status": "default",
+        "sources": [],
+        "rationale": null
+      }
+    ],
+    "needs_review": [
+      "activities.報到.planned_start_min",
+      "activities.報到.duration_min",
+      "activities.始業式.planned_start_min",
+      "activities.始業式.duration_min",
+      "activities.團康遊戲.planned_start_min",
+      "activities.團康遊戲.duration_min",
+      "activities.劇情導入.planned_start_min",
+      "activities.劇情導入.duration_min",
+      "activities.時段一A關 1vs2.planned_start_min",
+      "activities.時段一A關 1vs2.duration_min",
+      "activities.時段一B關 3vs4.planned_start_min",
+      "activities.時段一B關 3vs4.duration_min",
+      "activities.時段一C關 5vs6.planned_start_min",
+      "activities.時段一C關 5vs6.duration_min",
+      "activities.時段一D關 7vs8.planned_start_min",
+      "activities.時段一D關 7vs8.duration_min",
+      "activities.1010_休息.planned_start_min",
+      "activities.1010_休息.duration_min",
+      "activities.時段二A關 3vs4.planned_start_min",
+      "activities.時段二A關 3vs4.duration_min",
+      "activities.時段二B關 1vs2.planned_start_min",
+      "activities.時段二B關 1vs2.duration_min",
+      "activities.時段二C關 7vs8.planned_start_min",
+      "activities.時段二C關 7vs8.duration_min",
+      "activities.時段二D關 5vs6.planned_start_min",
+      "activities.時段二D關 5vs6.duration_min",
+      "activities.1100_休息.planned_start_min",
+      "activities.1100_休息.duration_min",
+      "activities.獄友幫幫忙.planned_start_min",
+      "activities.獄友幫幫忙.duration_min",
+      "activities.午餐.planned_start_min",
+      "activities.午餐.duration_min",
+      "activities.時段三A關 5vs6.planned_start_min",
+      "activities.時段三A關 5vs6.duration_min",
+      "activities.時段三B關 3vs4.planned_start_min",
+      "activities.時段三B關 3vs4.duration_min",
+      "activities.時段三C關 1vs2.planned_start_min",
+      "activities.時段三C關 1vs2.duration_min",
+      "activities.時段三D關 7vs8.planned_start_min",
+      "activities.時段三D關 7vs8.duration_min",
+      "activities.1340_休息.planned_start_min",
+      "activities.1340_休息.duration_min",
+      "activities.時段四A關 7vs8.planned_start_min",
+      "activities.時段四A關 7vs8.duration_min",
+      "activities.時段四B關 5vs6.planned_start_min",
+      "activities.時段四B關 5vs6.duration_min",
+      "activities.時段四C關 3vs4.planned_start_min",
+      "activities.時段四C關 3vs4.duration_min",
+      "activities.時段四D關 1vs2.planned_start_min",
+      "activities.時段四D關 1vs2.duration_min",
+      "activities.1430_休息.planned_start_min",
+      "activities.1430_休息.duration_min",
+      "activities.大課程.planned_start_min",
+      "activities.大課程.duration_min",
+      "activities.1540_休息.planned_start_min",
+      "activities.1540_休息.duration_min",
+      "activities.QA問答.planned_start_min",
+      "activities.QA問答.duration_min",
+      "activities.頒獎.planned_start_min",
+      "activities.頒獎.duration_min",
+      "activities.歸賦.planned_start_min",
+      "activities.歸賦.duration_min",
+      "resources.中廊.capacity",
+      "resources.崙暉樓.capacity",
+      "resources.操場.capacity",
+      "resources.生物實驗室.capacity",
+      "resources.理化實驗室.capacity",
+      "resources.音樂教室.capacity",
+      "resources.大會議室.capacity",
+      "agents.participant.count",
+      "agents.staff.count"
+    ],
+    "warnings": [
+      {
+        "field_path": "activities",
+        "code": "dependencies_not_inferred",
+        "message": "時程有重疊的活動（時段一A關 1vs2 與 時段一B關 3vs4、時段一B關 3vs4 與 時段一C關 5vs6、時段一C關 5vs6 與 時段一D關 7vs8…），不是單線流程，未自動推論前置活動；延誤只會在同場地的活動之間傳遞，需要時請以 Assumption 指定 depends_on",
+        "sources": []
+      }
+    ]
+  }
+}
